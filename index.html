@@ -2177,6 +2177,16 @@
     animation: mo-drift 38s ease-in-out infinite alternate; }
   @keyframes mo-drift { from { transform: translate3d(-3vw, -2vh, 0) rotate(0deg); } to { transform: translate3d(3vw, 3vh, 0) rotate(8deg); } }
 </style>
+<style>
+  /* Wide screens: the page uses the full width, with a side margin that grows with the screen. */
+  @media (min-width: 1280px) {
+    .page-wrap { padding-left: clamp(40px, 3.5vw, 72px); padding-right: clamp(40px, 3.5vw, 72px); }
+    .page { max-width: none; }
+    .deal { flex: 1 0 280px; width: auto; max-width: 420px; }
+    .topbar-inner, .topbar.over .topbar-inner { width: auto; max-width: none; margin: 0 clamp(30px, calc(3.5vw - 10px), 62px); }
+  }
+  @media (min-width: 1500px) { .feed-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+</style>
 </head>
 <body>
 
@@ -3449,7 +3459,7 @@
 
         // Show the first cards (4 on phones, 6 on tablets, 8 on desktop); the rest stay in the
         // DOM, hidden by CSS until "Show all" adds .show-all.
-        var limit = window.matchMedia('(min-width: 960px)').matches ? 8 : window.matchMedia('(min-width: 640px)').matches ? 6 : 4;
+        var limit = window.matchMedia('(min-width: 1500px)').matches ? 12 : window.matchMedia('(min-width: 960px)').matches ? 8 : window.matchMedia('(min-width: 640px)').matches ? 6 : 4;
         gygFeed.classList.remove('show-all');
         var more = document.getElementById('gygFeedMore');
         if (more) more.remove();
