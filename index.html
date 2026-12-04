@@ -1013,105 +1013,160 @@
   .activity-row-scroll::-webkit-scrollbar { height: 6px; }
   .activity-row-scroll::-webkit-scrollbar-thumb { background: rgba(245,240,230,0.15); border-radius: 4px; }
 
+  /* Activity cards — tall full-photo cards: price top left, save top right, details on the photo. */
   .activity-card img { -webkit-user-drag: none; user-select: none; }
 
   .activity-card {
     position: relative;
     flex: 0 0 auto;
-    width: 200px;
+    width: 210px;
+    aspect-ratio: 3 / 4;
     scroll-snap-align: start;
-    background: rgba(245,240,230,0.04);
-    border: 1px solid rgba(245,240,230,0.12);
-    border-radius: 4px;
+    border-radius: 20px;
     overflow: hidden;
+    isolation: isolate;
+    background: #1c2b27;
     display: flex;
     flex-direction: column;
+    justify-content: flex-end;
     text-decoration: none;
-    color: inherit;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    color: #fff;
+    box-shadow: 0 18px 36px -22px rgba(0,0,0,0.75);
+    transition: transform 0.35s cubic-bezier(.2,.7,.2,1), box-shadow 0.35s ease;
+  }
+  .activity-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(6,14,12,0.28) 0%, rgba(6,14,12,0) 22%),
+      linear-gradient(180deg, rgba(6,14,12,0) 42%, rgba(6,14,12,0.55) 68%, rgba(6,14,12,0.88) 100%);
   }
   .activity-card:hover, .activity-card:focus-visible {
-    transform: scale(1.06) translateY(-4px);
-    border-color: rgba(245,240,230,0.3);
-    box-shadow: 0 24px 44px -16px rgba(0,0,0,0.6);
+    transform: translateY(-4px);
+    box-shadow: 0 26px 44px -22px rgba(0,0,0,0.85);
     outline: none;
     z-index: 2;
   }
+  .activity-card:focus-visible { box-shadow: 0 0 0 2px var(--sand), 0 26px 44px -22px rgba(0,0,0,0.85); }
 
-  .activity-photo, .activity-photo-fallback { width: 100%; aspect-ratio: 4 / 3; }
-
+  .activity-photo, .activity-photo-fallback { position: absolute; inset: 0; width: 100%; height: 100%; }
   .activity-photo {
     object-fit: cover;
     display: block;
-    background: rgba(245,240,230,0.05);
+    transition: transform 0.9s cubic-bezier(.2,.7,.2,1);
   }
-
+  .activity-card:hover .activity-photo { transform: scale(1.05); }
   .activity-photo-fallback {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 14px;
+    padding: 18px 18px 40%;
     text-align: center;
     font-family: 'Fraunces', serif;
-    font-size: 12.5px;
-    color: rgba(245,240,230,0.4);
-    background: rgba(245,240,230,0.05);
+    font-size: 14px;
+    color: rgba(245,240,230,0.35);
+    background: linear-gradient(160deg, #24413a, #142320);
   }
 
-  .activity-play {
+  .activity-pill {
     position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(14,26,23,0.25);
-    opacity: 0;
-    transition: opacity 0.2s ease;
+    z-index: 2;
+    top: 12px;
+    left: 12px;
+    max-width: calc(100% - 70px);
+    padding: 6px 10px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.86);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #13221e;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .activity-card:hover .activity-play, .activity-card:focus-visible .activity-play { opacity: 1; }
-  .activity-play-dot {
-    width: 32px;
-    height: 32px;
+
+  .activity-save {
+    position: absolute;
+    z-index: 3;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    background: rgba(245,240,230,0.95);
+    background: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px -4px rgba(0,0,0,0.35);
+    transition: transform 0.2s ease;
   }
+  .activity-save svg { width: 16px; height: 16px; fill: none; stroke: #13221e; stroke-width: 2; transition: fill 0.2s ease, stroke 0.2s ease; }
+  .activity-save:hover { transform: scale(1.08); }
+  .activity-save:focus-visible { outline: 2px solid var(--sand); outline-offset: 2px; }
+  .activity-save.on svg { fill: #e2553f; stroke: #e2553f; }
+  .activity-save.pop { animation: savePop 0.35s ease; }
+  @keyframes savePop { 40% { transform: scale(1.25); } }
 
-  .activity-category {
-    position: absolute;
-    top: 8px;
-    left: 8px;
-    background: rgba(14,26,23,0.75);
-    color: var(--sand-dim);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+  .activity-body { position: relative; z-index: 2; padding: 0 14px 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+  .activity-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #f0932b;
+    color: #fff;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-    padding: 3px 7px;
-    border-radius: 20px;
-    backdrop-filter: blur(2px);
+  }
+  .activity-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    color: #fff;
+    text-shadow: 0 1px 12px rgba(0,0,0,0.3);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .activity-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.86);
+  }
+  .activity-meta svg { flex: 0 0 auto; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .activity-meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .activity-chip {
+    margin-top: 3px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: #23a594;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
-  .activity-body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-  .activity-title { font-family: 'Fraunces', serif; font-size: 13px; font-weight: 500; line-height: 1.3; }
-  .activity-meta { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--stone); }
-  .activity-meta .star { color: var(--clay); }
-  .activity-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 2px; gap: 8px; }
-  .activity-price { font-size: 10.5px; color: var(--stone); white-space: nowrap; }
-  .activity-price b { color: var(--sand); font-size: 12.5px; font-weight: 600; }
+  [data-row-key="gyg-trending"] .activity-flag { display: none; } /* every card in that row is a pick */
+  .feed-grid .activity-title { font-size: 14px; }
+  .feed-grid .activity-body { padding: 0 12px 12px; }
 
-  .activity-card.skeleton { pointer-events: none; }
-  .activity-card.skeleton .activity-photo-fallback,
-  .activity-card.skeleton .activity-title,
-  .activity-card.skeleton .activity-meta,
-  .activity-card.skeleton .activity-price {
-    background: rgba(245,240,230,0.06);
-    color: transparent;
-    border-radius: 3px;
-    animation: shimmer 1.6s ease-in-out infinite;
-  }
+  .activity-card.skeleton { pointer-events: none; box-shadow: none; background: rgba(245,240,230,0.06); animation: shimmer 1.6s ease-in-out infinite; }
+  .activity-card.skeleton::after { display: none; }
   @keyframes shimmer {
     0%, 100% { opacity: 0.5; }
     50% { opacity: 1; }
@@ -1671,10 +1726,9 @@
 
   @media (prefers-reduced-motion: reduce) {
     .itin-submit { transition: none; }
-    .activity-card.skeleton .activity-photo-fallback,
-    .activity-card.skeleton .activity-title,
-    .activity-card.skeleton .activity-meta,
-    .activity-card.skeleton .activity-price { animation: none; }
+    .activity-card.skeleton { animation: none; }
+    .activity-card, .activity-photo { transition: none; }
+    .activity-card:hover .activity-photo { transform: none; }
   }
 
   /* ================= TABLET — 640px+ ================= */
@@ -1684,7 +1738,7 @@
     .routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .route-card { height: 100%; }
 
-    .activity-card { width: 220px; }
+    .activity-card { width: 230px; }
   }
 
   /* ================= DESKTOP — 960px+ ================= */
@@ -1710,7 +1764,7 @@
 
     .routes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 
-    .activity-card { width: 240px; }
+    .activity-card { width: 260px; }
     .activity-row-scroll { gap: 18px; }
 
     .itin-form { width: 100%; max-width: 460px; padding: 26px; }
@@ -2276,10 +2330,10 @@
         <div class="activity-row">
           <div class="activity-row-head"><span class="activity-row-title">Loading activities…</span></div>
           <div class="activity-row-scroll">
-            <div class="activity-card skeleton"><div class="activity-photo-fallback">Loading…</div><div class="activity-body"><div class="activity-title">Loading activity</div><div class="activity-meta">Loading</div><div class="activity-foot"><div class="activity-price">from €0.00</div></div></div></div>
-            <div class="activity-card skeleton"><div class="activity-photo-fallback">Loading…</div><div class="activity-body"><div class="activity-title">Loading activity</div><div class="activity-meta">Loading</div><div class="activity-foot"><div class="activity-price">from €0.00</div></div></div></div>
-            <div class="activity-card skeleton"><div class="activity-photo-fallback">Loading…</div><div class="activity-body"><div class="activity-title">Loading activity</div><div class="activity-meta">Loading</div><div class="activity-foot"><div class="activity-price">from €0.00</div></div></div></div>
-            <div class="activity-card skeleton"><div class="activity-photo-fallback">Loading…</div><div class="activity-body"><div class="activity-title">Loading activity</div><div class="activity-meta">Loading</div><div class="activity-foot"><div class="activity-price">from €0.00</div></div></div></div>
+            <div class="activity-card skeleton" aria-hidden="true"></div>
+            <div class="activity-card skeleton" aria-hidden="true"></div>
+            <div class="activity-card skeleton" aria-hidden="true"></div>
+            <div class="activity-card skeleton" aria-hidden="true"></div>
           </div>
         </div>
       </div>
@@ -2645,11 +2699,11 @@
     var typeFilterBar = document.getElementById('activitiesTypeFilter');
     if (!rowsWrap || !wrap) return;
 
-    // adult_price is stored in cents.
-    function fmtPrice(cents) {
-      var n = parseFloat(cents);
-      if (isNaN(n)) return null;
-      return '€' + (n / 100).toFixed(2);
+    // adult_price is stored in rupees.
+    function fmtPrice(rupees) {
+      var n = parseFloat(rupees);
+      if (isNaN(n) || n <= 0) return null;
+      return 'Rs ' + Math.round(n).toLocaleString('en-GB');
     }
 
     // Digits-only, at least 7 of them — good enough to rule out blank/junk phone fields
@@ -2711,6 +2765,20 @@
       return post.file || null;
     }
 
+    // Saved (heart) cards live in this browser only.
+    var SAVE_KEY = 'md_saved_activities';
+    function savedIds() {
+      try { return JSON.parse(localStorage.getItem(SAVE_KEY) || '[]') || []; } catch (e) { return []; }
+    }
+    function setSaved(id, on) {
+      var ids = savedIds().filter(function (x) { return x !== id; });
+      if (on) ids.push(id);
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(ids)); } catch (e) { }
+    }
+
+    var PIN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+    var HEART_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 3.9 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.3 0 5.6 3.1 4.4 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>';
+
     function buildCard(activity) {
       var kind = providerKind(activity);
       var canBookDirect = !!(activity.external_booking && activity.url) &&
@@ -2741,8 +2809,8 @@
         imgEl.alt = activity.title;
         imgEl.loading = 'lazy';
         imgEl.decoding = 'async';
-        imgEl.width = 400;
-        imgEl.height = 300;
+        imgEl.width = 300;
+        imgEl.height = 400;
         imgEl.draggable = false;
         imgEl.onerror = function () { imgEl.replaceWith(photoFallback(activity)); };
         a.appendChild(imgEl);
@@ -2750,55 +2818,74 @@
         a.appendChild(photoFallback(activity));
       }
 
-      var play = document.createElement('div');
-      play.className = 'activity-play';
-      play.innerHTML = '<div class="activity-play-dot"><svg width="12" height="12" viewBox="0 0 24 24" fill="#0E1A17"><path d="M8 5v14l11-7z"/></svg></div>';
-      a.appendChild(play);
+      // Top left: the price, or how to get one. Andeor prices in the database are often
+      // out of date, so those cards don't show one.
+      var pill = document.createElement('span');
+      pill.className = 'activity-pill';
+      var price = kind === 'andeor' ? null : fmtPrice(activity.adult_price);
+      pill.textContent = price ? 'From ' + price : (canBookDirect ? 'See prices' : 'On request');
+      a.appendChild(pill);
 
-      if (activity.category) {
-        var cat = document.createElement('span');
-        cat.className = 'activity-category';
-        cat.textContent = activity.badge_label || activity.category;
-        a.appendChild(cat);
+      // Top right: save for later (this browser only).
+      var save = document.createElement('span');
+      save.className = 'activity-save';
+      save.setAttribute('role', 'button');
+      save.setAttribute('tabindex', '0');
+      save.innerHTML = HEART_SVG;
+      function paintSave(on) {
+        save.classList.toggle('on', on);
+        save.setAttribute('aria-pressed', on ? 'true' : 'false');
+        save.setAttribute('aria-label', (on ? 'Saved: ' : 'Save ') + activity.title);
       }
+      paintSave(savedIds().indexOf(activity.id) !== -1);
+      function toggleSave(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var on = !save.classList.contains('on');
+        setSaved(activity.id, on);
+        paintSave(on);
+        save.classList.remove('pop'); void save.offsetWidth; save.classList.add('pop');
+        if (window.trackEvent) window.trackEvent(on ? 'activity_save' : 'activity_unsave', activity.title, { provider: kind, category: activity.category || null });
+      }
+      save.addEventListener('click', toggleSave);
+      save.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') toggleSave(e); });
+      a.appendChild(save);
 
       var body = document.createElement('div');
       body.className = 'activity-body';
+
+      if (activity.is_trending) {
+        var flag = document.createElement('span');
+        flag.className = 'activity-flag';
+        flag.textContent = '★ Moris pick';
+        body.appendChild(flag);
+      }
 
       var title = document.createElement('div');
       title.className = 'activity-title';
       title.textContent = activity.title;
       body.appendChild(title);
 
-      var provider = providerName(activity);
-      var meta = document.createElement('div');
-      meta.className = 'activity-meta';
-      meta.textContent = provider || activity.category || 'Mauritius';
-      body.appendChild(meta);
-
-      var foot = document.createElement('div');
-      foot.className = 'activity-foot';
-
-      var tag = document.createElement('span');
-      tag.className = 'provider-tag tag-' + kind;
-      tag.textContent = PROVIDER_LABEL[kind];
-      foot.appendChild(tag);
-
-      var priceEl = document.createElement('div');
-      priceEl.className = 'activity-price';
-      // Andeor prices in the database are often out of date, so those cards don't show one.
-      var price = kind === 'andeor' ? null : fmtPrice(activity.adult_price);
-      if (price) {
-        priceEl.innerHTML = 'from ';
-        var b = document.createElement('b');
-        b.textContent = price;
-        priceEl.appendChild(b);
-      } else {
-        priceEl.textContent = kind === 'andeor' && !canBookDirect ? 'Ask for price' : 'See price';
+      var place = activity.posts && activity.posts.points_of_interest && activity.posts.points_of_interest.name;
+      var where = (place || '').trim() || providerName(activity);
+      if (where) {
+        var meta = document.createElement('div');
+        meta.className = 'activity-meta';
+        meta.innerHTML = PIN_SVG;
+        var w = document.createElement('span');
+        w.textContent = where;
+        meta.appendChild(w);
+        body.appendChild(meta);
       }
-      foot.appendChild(priceEl);
 
-      body.appendChild(foot);
+      var type = activity.badge_label || activity.category;
+      if (type) {
+        var chip = document.createElement('span');
+        chip.className = 'activity-chip';
+        chip.textContent = type;
+        body.appendChild(chip);
+      }
+
       a.appendChild(body);
       return a;
     }
@@ -2905,7 +2992,7 @@
 
       function updateNav() {
         var ref = scrolls[0];
-        var atStart = ref.scrollLeft <= 1;
+        var atStart = ref.scrollLeft <= 4; // scroll-snap can rest a couple of px in
         var atEnd = ref.scrollLeft + ref.clientWidth >= ref.scrollWidth - 1;
         prev.disabled = atStart;
         next.disabled = atEnd;
