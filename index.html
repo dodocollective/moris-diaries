@@ -2123,6 +2123,60 @@
   .sl-web { background: var(--clay); }
   .sl-web:hover { background: #b14a19; color: #fff; }
 </style>
+<style>
+  /* ---- Island motion. Everything here waits for html.mo, which the motion script adds only
+     when the visitor hasn't asked for reduced motion. */
+
+  /* Photo cards uncover with the hero's misty wipe, and the photo settles. */
+  .mo .mo-wait { clip-path: inset(0 0 0 100% round 20px); }
+  .mo .mo-in { animation: mo-wipe .95s cubic-bezier(.65,0,.35,1) backwards; animation-delay: var(--d, 0ms); }
+  .mo .mo-in > img, .mo .mo-in .sa-pic img, .mo .mo-in .activity-photo { animation: mo-settle 1.6s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--d, 0ms); }
+  .mo-mist { position: absolute; top: -10%; bottom: -10%; left: 100%; width: 70%; z-index: 4; pointer-events: none; translate: -50% 0;
+    background: linear-gradient(90deg, rgba(243,249,249,0) 0%, rgba(243,249,249,0.95) 38%, rgba(221,241,242,0.95) 55%, rgba(133,206,209,0.35) 75%, rgba(243,249,249,0) 100%);
+    filter: blur(8px); opacity: 0; }
+  .mo-in .mo-mist { animation: mo-mist .95s cubic-bezier(.65,0,.35,1) both; animation-delay: var(--d, 0ms); }
+  @keyframes mo-wipe { from { clip-path: inset(0 0 0 100% round 20px); } to { clip-path: inset(0 0 0 0 round 20px); } }
+  @keyframes mo-settle { from { scale: 1.22; } to { scale: 1; } }
+  @keyframes mo-mist { 0% { left: 100%; opacity: 0; } 15% { opacity: 1; } 75% { opacity: .9; } 100% { left: 0%; opacity: 0; } }
+
+  /* White cards surface like something rising through clear water. */
+  .mo .mo-float { opacity: 0; translate: 0 26px; filter: blur(6px); }
+  .mo .mo-up { animation: mo-up .9s cubic-bezier(.2,.75,.2,1) backwards; animation-delay: var(--d, 0ms); }
+  @keyframes mo-up { from { opacity: 0; translate: 0 26px; filter: blur(6px); } 60% { filter: blur(0); } to { opacity: 1; translate: 0 0; filter: none; } }
+
+  /* Mouse only: photo cards lean toward the pointer and catch the light. */
+  .mo-tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-5px) !important; transition: transform .18s ease-out, box-shadow .35s !important; }
+  .mo-glint { position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .35s;
+    background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,255,255,0.34), rgba(133,206,209,0.14) 35%, rgba(255,255,255,0) 62%); mix-blend-mode: screen; }
+  .mo-tilt .mo-glint { opacity: 1; }
+
+  /* Photos drift a little inside their frames as the page scrolls. */
+  .mo .mo-par > img, .mo .mo-par .sa-pic img, .mo .mo-par .activity-photo { translate: 0 var(--py, 0px); }
+
+  /* Menu: the logo fills with Aqua Splash as you go down the page; the section you're in is lit. */
+  .topbar-wordmark { position: relative; }
+  .mo-ring { position: absolute; left: -4px; top: 50%; width: 46px; height: 46px; margin-top: -23px; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(from -90deg, var(--aqua-deep) 0turn, var(--aqua) calc(var(--p, 0) * 1turn), rgba(16,38,46,0.07) calc(var(--p, 0) * 1turn));
+    -webkit-mask: radial-gradient(circle, transparent 20px, #000 20.5px, #000 23px, transparent 23.5px); mask: radial-gradient(circle, transparent 20px, #000 20.5px, #000 23px, transparent 23.5px); }
+  @media (max-width: 959px) { .mo-ring { left: -3px; width: 40px; height: 40px; margin-top: -20px; -webkit-mask: radial-gradient(circle, transparent 17.5px, #000 18px, #000 20px, transparent 20.5px); mask: radial-gradient(circle, transparent 17.5px, #000 18px, #000 20px, transparent 20.5px); } }
+  .topbar nav a.mo-on:not(.nav-wa) { background: var(--aqua-soft); box-shadow: inset 0 0 0 1px rgba(31,124,128,0.22); }
+  .topbar nav a.mo-on:not(.nav-wa)::before { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 7px 1px 0; border-radius: 50%; background: var(--aqua-deep); vertical-align: middle; animation: mo-dot .5s cubic-bezier(.2,.9,.3,1.4) both; }
+  @keyframes mo-dot { from { scale: 0; } }
+
+  /* Taps make a small Aqua Splash. */
+  .mo-splash { position: fixed; z-index: 9999; width: 0; height: 0; pointer-events: none; }
+  .mo-splash::before, .mo-splash::after { content: ''; position: absolute; left: -32px; top: -32px; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--aqua); animation: mo-ring .6s cubic-bezier(.2,.7,.2,1) both; }
+  .mo-splash::after { border-width: 1.5px; border-color: var(--aqua-deep); animation-delay: .08s; }
+  .mo-splash i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--aqua); animation: mo-drop .55s cubic-bezier(.2,.7,.3,1) both; }
+  @keyframes mo-ring { from { scale: .1; opacity: .9; } to { scale: 1; opacity: 0; } }
+  @keyframes mo-drop { from { translate: 0 0; scale: 1; opacity: 1; } to { translate: var(--x) var(--y); scale: .3; opacity: 0; } }
+
+  /* Soft aqua light drifting behind the page. */
+  .mo body::before { content: ''; position: fixed; inset: -20vh -20vw; z-index: -1; pointer-events: none;
+    background: radial-gradient(38vmax 30vmax at 12% 30%, rgba(133,206,209,0.20), transparent 70%), radial-gradient(34vmax 28vmax at 88% 70%, rgba(133,206,209,0.16), transparent 70%), radial-gradient(26vmax 22vmax at 60% 10%, rgba(201,85,31,0.05), transparent 70%);
+    animation: mo-drift 38s ease-in-out infinite alternate; }
+  @keyframes mo-drift { from { transform: translate3d(-3vw, -2vh, 0) rotate(0deg); } to { transform: translate3d(3vw, 3vh, 0) rotate(8deg); } }
+</style>
 </head>
 <body>
 
@@ -4961,6 +5015,149 @@
       }, { rootMargin: '0px 0px -18% 0px', threshold: 1 });
       sio.observe(mood.parentNode);
     }
+  })();
+</script>
+
+<script>
+  // Island motion — photo cards uncover with the hero's misty wipe, white cards rise in, photos
+  // lean toward the mouse and drift as you scroll, the logo ring fills with Aqua Splash as you go
+  // down the page, the menu lights the section you're in, and taps splash. Off with reduced motion.
+  // Event: scroll_depth (label 25/50/75/100, once each per page view; metadata.section).
+  (function () {
+    if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('mo');
+    var PHOTO = '.pick, .sa-tiles .sa-card, .activity-card:not(.skeleton)';
+    var FLOAT = '.card, .deal, .sl-card, .stay-card, .collection-tile, .flights-bar, .itin-form, .sa-rc';
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var done = new WeakSet(), live = new Set(), current = '';
+
+    // Things come in once, in reading order, a beat apart.
+    function batch(entries, cls) {
+      entries.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left); })
+        .forEach(function (e, i) {
+          var el = e.target;
+          this.unobserve(el);
+          el.style.setProperty('--d', Math.min(i, 6) * 95 + 'ms');
+          el.classList.add(cls);
+          el.classList.remove('mo-wait', 'mo-float');
+          var d = Math.min(i, 6) * 95;
+          setTimeout(function () {
+            el.classList.remove(cls);
+            var m = el.querySelector(':scope > .mo-mist'); if (m) m.remove();
+          }, d + 1700);
+        }, this);
+    }
+    var seenOpts = { rootMargin: '20000px 0px -6% 0px' };
+    var photoIO = new IntersectionObserver(function (es) { batch.call(photoIO, es, 'mo-in'); }, seenOpts);
+    var floatIO = new IntersectionObserver(function (es) { batch.call(floatIO, es, 'mo-up'); }, seenOpts);
+    // Photos only move while they're on screen.
+    var parIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) live.add(e.target); else live.delete(e.target); });
+      parallax();
+    }, { rootMargin: '80px 0px' });
+
+    function photoCard(el) {
+      if (done.has(el)) return; done.add(el);
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      var mist = document.createElement('i'); mist.className = 'mo-mist'; mist.setAttribute('aria-hidden', 'true'); el.appendChild(mist);
+      el.classList.add('mo-wait', 'mo-par');
+      photoIO.observe(el); parIO.observe(el);
+      if (fine) {
+        var g = document.createElement('i'); g.className = 'mo-glint'; g.setAttribute('aria-hidden', 'true'); el.appendChild(g);
+        el.addEventListener('pointermove', function (e) {
+          if (e.pointerType !== 'mouse') return;
+          var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          el.style.setProperty('--ry', ((x - 0.5) * 9).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', ((0.5 - y) * 7).toFixed(2) + 'deg');
+          el.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+          el.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+          el.classList.add('mo-tilt');
+        });
+        el.addEventListener('pointerleave', function () { el.classList.remove('mo-tilt'); });
+      }
+    }
+    function floatCard(el) {
+      if (done.has(el)) return; done.add(el);
+      el.classList.add('mo-float');
+      floatIO.observe(el);
+    }
+    function scan(root) {
+      if (!root.querySelectorAll) return;
+      if (root.matches && root.matches(PHOTO)) photoCard(root);
+      else if (root.matches && root.matches(FLOAT)) floatCard(root);
+      [].forEach.call(root.querySelectorAll(PHOTO), photoCard);
+      [].forEach.call(root.querySelectorAll(FLOAT), function (el) { if (!el.matches(PHOTO)) floatCard(el); });
+    }
+    scan(document.body);
+    // Cards drawn later (live data, filters) join in as they arrive.
+    new MutationObserver(function (ms) {
+      ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && !/^mo-/.test(n.className)) scan(n); }); });
+    }).observe(document.body, { childList: true, subtree: true });
+
+    // Scroll: photo drift, the logo ring and the depth events.
+    var ring = document.createElement('span'); ring.className = 'mo-ring'; ring.setAttribute('aria-hidden', 'true');
+    var mark = document.querySelector('.topbar-wordmark'); if (mark) mark.insertBefore(ring, mark.firstChild);
+    var marks = [25, 50, 75, 100], hit = {}, ticking = false;
+    function parallax() {
+      var vh = window.innerHeight;
+      live.forEach(function (el) {
+        var r = el.getBoundingClientRect(), k = ((r.top + r.height / 2) / vh - 0.5) * 2;
+        el.style.setProperty('--py', (Math.max(-1, Math.min(1, k)) * -10).toFixed(1) + 'px');
+      });
+    }
+    function onScroll() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight, p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      ring.style.setProperty('--p', p.toFixed(4));
+      parallax();
+      marks.forEach(function (m) {
+        if (hit[m] || p * 100 < m - 0.5) return;
+        hit[m] = true;
+        if (window.trackEvent) window.trackEvent('scroll_depth', String(m), { section: current || null });
+      });
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    // The menu lights the section in the middle of the screen.
+    var links = [].slice.call(document.querySelectorAll('#topNav a[href^="#"]'));
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        current = spyMap.get(e.target) || '';
+        links.forEach(function (a) { a.classList.toggle('mo-on', a.getAttribute('href') === '#' + current); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    var spyMap = new Map();
+    links.forEach(function (a) {
+      var id = a.getAttribute('href').slice(1), t = id && document.getElementById(id);
+      if (!t || id === 'downloads') return;
+      // A heading anchor stands for the whole section it opens.
+      var sec = t.closest('section'), box = sec && !links.some(function (o) { var x = o.getAttribute('href').slice(1); return x !== id && x && sec.querySelector('#' + x); }) ? sec : t;
+      spyMap.set(box, id); spy.observe(box);
+    });
+    var hero = document.getElementById('hero');
+    if (hero) new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { current = ''; links.forEach(function (a) { a.classList.remove('mo-on'); }); }
+    }, { rootMargin: '-45% 0px -50% 0px' }).observe(hero);
+
+    // Taps splash.
+    var TAP = 'a, button, [role="button"], .chip, select, summary';
+    document.addEventListener('pointerdown', function (e) {
+      if (e.button || !e.target.closest || !e.target.closest(TAP)) return;
+      var s = document.createElement('span'); s.className = 'mo-splash'; s.setAttribute('aria-hidden', 'true');
+      s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px';
+      for (var i = 0; i < 6; i++) {
+        var d = document.createElement('i'), a = i / 6 * Math.PI * 2 + Math.random() * 0.5, r = 22 + Math.random() * 14;
+        d.style.setProperty('--x', (Math.cos(a) * r).toFixed(1) + 'px'); d.style.setProperty('--y', (Math.sin(a) * r).toFixed(1) + 'px');
+        s.appendChild(d);
+      }
+      document.body.appendChild(s);
+      setTimeout(function () { s.remove(); }, 750);
+    }, { passive: true });
   })();
 </script>
 
