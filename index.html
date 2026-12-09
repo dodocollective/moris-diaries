@@ -339,6 +339,33 @@
     .rental-sheet-inner { border-radius: 14px 14px 0 0; padding-bottom: 26px; }
   }
 
+  /* Picks reserve sheet: details, date and guests, then WhatsApp. Reuses the rental sheet's dialog, close button, fields and green button. */
+  .pick-sheet .rental-sheet-inner { max-height: 88vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .ps-photo { width: 100%; height: 150px; object-fit: cover; border-radius: 14px; display: block; background: #DDF1F2; }
+  .ps-title { font-family: 'Fraunces', serif; font-weight: 500; font-size: 22px; line-height: 1.15; margin: 2px 0 0; }
+  .ps-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ps-chips span { font-size: 12px; font-weight: 600; background: var(--aqua-soft); color: var(--aqua-deep); padding: 5px 10px; border-radius: 999px; }
+  .ps-desc { margin: 0; font-size: 13px; line-height: 1.45; color: var(--sand-dim); }
+  .ps-label { font-size: 13px; font-weight: 700; }
+  .ps-days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .ps-days button { height: 52px; border-radius: 12px; border: 1.5px solid rgba(16,38,46,0.14); background: #fff; color: var(--sand); font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 0; }
+  .ps-days button small { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .ps-days button b { font-size: 16px; }
+  .ps-days button[aria-pressed="true"] { background: var(--aqua-deep); border-color: var(--aqua-deep); color: #fff; }
+  .ps-other { margin: 8px 0 0; }
+  .ps-guests { display: flex; align-items: center; justify-content: space-between; }
+  .ps-stepper { display: flex; align-items: center; gap: 4px; background: var(--ink); border-radius: 999px; padding: 3px; }
+  .ps-stepper button { width: 40px; height: 40px; border-radius: 999px; border: 0; background: #fff; color: var(--sand); font-size: 20px; cursor: pointer; box-shadow: 0 1px 3px rgba(16,38,46,0.15); }
+  .ps-stepper output { min-width: 28px; text-align: center; font-size: 17px; font-weight: 700; }
+  .ps-step { display: flex; flex-direction: column; gap: 12px; }
+  .ps-step[hidden] { display: none; }
+  .ps-divider { height: 1px; background: rgba(16,38,46,0.1); }
+  .pick-sheet .field, .pick-sheet .itin-submit { margin: 0; }
+  .wa-msg { background: var(--ink); border-radius: 12px; padding: 12px 14px; font-size: 12.5px; line-height: 1.45; color: var(--sand-dim); white-space: pre-line; margin: 0; }
+  .wa-return-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .wa-return-actions button { height: 46px; border-radius: 999px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; border: 1.5px solid rgba(16,38,46,0.18); background: #fff; color: var(--sand); }
+  .wa-return-actions button.yes { border: 0; background: var(--aqua-soft); color: var(--aqua-deep); font-weight: 700; }
+
   /* Travel deals */
   .deals-wrap { margin: -28px 0 48px; }
   .deals-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 2px 10px; }
@@ -2437,6 +2464,57 @@
     </form>
   </dialog>
 
+  <dialog class="rental-sheet pick-sheet" id="pickSheet" aria-labelledby="psTitle">
+    <div class="rental-sheet-inner">
+      <button type="button" class="rental-close" id="psClose" aria-label="Close">×</button>
+      <div class="ps-step" id="psStep1">
+        <img class="ps-photo" id="psPhoto" alt="">
+        <div>
+          <div class="rental-sheet-kicker" id="psCat"></div>
+          <h3 class="ps-title" id="psTitle"></h3>
+        </div>
+        <div class="ps-chips" id="psChips"></div>
+        <p class="ps-desc" id="psDesc"></p>
+        <div class="ps-divider"></div>
+        <div>
+          <div class="ps-label" id="psWhenLabel">When would you like to go?</div>
+          <div class="ps-days" id="psDays" role="group" aria-labelledby="psWhenLabel"></div>
+          <div class="field ps-other" id="psOtherWrap" hidden>
+            <label for="psOther">Pick a date</label>
+            <input type="date" id="psOther">
+          </div>
+        </div>
+        <div class="ps-guests">
+          <span class="ps-label" id="psGuestsLabel">Guests</span>
+          <div class="ps-stepper" role="group" aria-labelledby="psGuestsLabel">
+            <button type="button" id="psLess" aria-label="One fewer guest">−</button>
+            <output id="psGuests" aria-live="polite">2</output>
+            <button type="button" id="psMore" aria-label="One more guest">+</button>
+          </div>
+        </div>
+        <button type="button" class="itin-submit" id="psNext">Send request on WhatsApp</button>
+        <div class="itin-form-fine">We'll reply with times and prices. Nothing is booked until you confirm.</div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="rental-sheet" id="waReturn" aria-labelledby="waReturnTitle">
+    <div class="rental-sheet-inner" style="display: flex; flex-direction: column; gap: 14px;">
+      <button type="button" class="rental-close" id="waReturnClose" aria-label="Close">×</button>
+      <div style="padding-right: 36px;">
+        <h3 class="ps-title" id="waReturnTitle" style="font-size: 20px;">Did your request send?</h3>
+        <span class="ps-desc" id="waReturnLine"></span>
+      </div>
+      <p class="wa-msg" id="waReturnMsg"></p>
+      <button type="button" class="itin-submit" id="waReturnAgain" style="margin: 0;">Open WhatsApp again</button>
+      <div class="wa-return-actions">
+        <button type="button" id="waReturnCopy">Copy message</button>
+        <button type="button" class="yes" id="waReturnSent">Yes, it's sent</button>
+      </div>
+      <div class="itin-form-fine" id="waReturnFine" style="margin: 0;"></div>
+    </div>
+  </dialog>
+
   <div class="after-picks">
     <div id="trip-concierge">
     <div class="module-eyebrow">✦ Trip Concierge</div>
@@ -2731,6 +2809,81 @@
 </script>
 
 <script>
+  // Opening WhatsApp, and noticing when someone comes back without sending.
+  // window.openWhatsApp(url, ctx): inside the Facebook / Instagram in-app browsers a new tab
+  // often lands on wa.me's "Continue to chat" page instead of the app, so there we go in the
+  // same tab. The message is kept in sessionStorage; when the visitor returns to the site
+  // (tab shown again, or the page reloaded after a same-tab visit) within 10 minutes, a card
+  // asks whether it sent, with Open again / Copy message / Yes, it's sent.
+  // Events: whatsapp_return (label = ctx.source, metadata seconds_away), whatsapp_return_action
+  // (label again | copy | sent | close).
+  (function () {
+    var KEY = 'md_wa_pending';
+    var left = false;
+    var inApp = /FBAN|FBAV|FB_IAB|Instagram/i.test(navigator.userAgent || '');
+    function track(e, l, m) { if (window.trackEvent) window.trackEvent(e, l, m); }
+    function read() { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+    function clear() { try { sessionStorage.removeItem(KEY); } catch (e) {} }
+
+    window.openWhatsApp = function (url, ctx) {
+      ctx = ctx || {};
+      try { sessionStorage.setItem(KEY, JSON.stringify({ url: url, msg: ctx.msg || '', line: ctx.line || '', source: ctx.source || null, at: Date.now() })); } catch (e) {}
+      left = false;
+      if (inApp) { location.href = url; return; }
+      var w = window.open(url, '_blank');
+      if (!w) location.href = url;
+    };
+
+    var dlg, current;
+    function show(p) {
+      dlg = dlg || document.getElementById('waReturn');
+      if (!dlg) return;
+      current = p;
+      document.getElementById('waReturnMsg').textContent = p.msg;
+      document.getElementById('waReturnLine').textContent = p.line;
+      document.getElementById('waReturnCopy').textContent = 'Copy message';
+      document.getElementById('waReturnMsg').hidden = !p.msg;
+      var num = (/wa\.me\/(\d+)/.exec(p.url) || [])[1];
+      document.getElementById('waReturnFine').textContent = num && p.msg ? 'Or message +' + num + ' on WhatsApp and paste the text above.' : '';
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    }
+    function check(fromLoad) {
+      var p = read();
+      if (!p) return;
+      var away = Math.round((Date.now() - p.at) / 1000);
+      if (away > 600) { clear(); return; }
+      if (!fromLoad && !left) return;
+      clear();
+      left = false;
+      track('whatsapp_return', p.source, { seconds_away: away, in_app: inApp });
+      show(p);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') left = true; else check(false);
+    });
+    window.addEventListener('blur', function () { if (read()) left = true; });
+    window.addEventListener('focus', function () { check(false); });
+    window.addEventListener('pageshow', function (e) { check(true); });
+
+    function act(how) {
+      if (current) track('whatsapp_return_action', how, { source: current.source });
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!dlg || !current || !t.closest) return;
+      if (t.closest('#waReturnAgain')) { act('again'); dlg.close(); window.openWhatsApp(current.url, current); }
+      else if (t.closest('#waReturnCopy')) {
+        act('copy');
+        var btn = document.getElementById('waReturnCopy');
+        if (navigator.clipboard) navigator.clipboard.writeText(current.msg).then(function () { btn.textContent = 'Copied'; }, function () {});
+      }
+      else if (t.closest('#waReturnSent')) { act('sent'); dlg.close(); }
+      else if (t.closest('#waReturnClose') || t === dlg) { act('close'); dlg.close(); }
+    });
+  })();
+</script>
+
+<script>
   (function() {
     var ua = navigator.userAgent || navigator.vendor || window.opera;
     var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
@@ -2943,7 +3096,8 @@
 
       var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
       if (window.trackEvent) window.trackEvent('whatsapp_submit', route);
-      window.open(url, "_blank");
+      if (window.openWhatsApp) window.openWhatsApp(url, { source: 'trip-form', msg: msg, line: route + ' · ' + guests + ' · ' + days });
+      else window.open(url, "_blank");
     });
   }
 </script>
@@ -4216,23 +4370,46 @@
 
 <script>
   // Moris Diaries Picks — every activity with pick_order set (lowest first), labelled with
-  // its short pick_title / pick_subtitle. Each tile is a Reserve on WhatsApp link for that
-  // one activity (full title + operator in the message), tracked as whatsapp_click with
-  // label pick-reserve.
+  // its short pick_title / pick_subtitle. Tapping a tile opens the reserve sheet (#pickSheet):
+  // photo, length, meeting point and a short description from bodyHtml, then a date and a
+  // guest count, then WhatsApp with both filled in. Nothing personal is stored. The tile
+  // keeps its wa.me link, used if the sheet can't open.
+  // Events: pick_open (label = activity), pick_sheet_close (closed without sending),
+  // whatsapp_click (label pick-reserve; metadata activity, date, guests, position).
   (function () {
     var SUPABASE_URL = "https://uyavmmgignbwbfhzwyjl.supabase.co";
     var SUPABASE_ANON_KEY = "sb_publishable_LIKG4Yp7PQ7oCHPzGepuBA_aBsHvsN8";
     var WHATSAPP_NUMBER = "447507822532";
 
     var CATEGORY_LABEL = { Air: 'By air', Water: 'On the water', Outdoor: 'On foot & wheels' };
+    var WHEN_LABEL = { Air: 'When would you like to fly?' };
 
     var grid = document.getElementById('picksGrid');
     if (!grid) return;
+    function track(e, l, m) { if (window.trackEvent) window.trackEvent(e, l, m); }
+    function $(id) { return document.getElementById(id); }
 
-    function reserveText(p) {
+    function reserveText(p, date, guests) {
       return "Hi Moris Diaries! I'd like to reserve:\n" +
         '• ' + p.title + (p.provider ? ' (' + p.provider + ')' : '') +
-        "\n\nPreferred date: \nGuests: ";
+        "\n\nPreferred date: " + (date || '') + "\nGuests: " + (guests || '');
+    }
+
+    // Short facts from the activity's bodyHtml: first paragraph, meeting point, length.
+    // Parsed inertly (DOMParser runs no scripts) and used only as text.
+    function readBody(p, html) {
+      p.desc = ''; p.meet = ''; p.length = '';
+      if (!html || !window.DOMParser) return;
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var paras = Array.prototype.map.call(doc.querySelectorAll('p'), function (el) { return el.textContent.trim(); });
+      paras.forEach(function (t) {
+        var m = /^Meeting point:\s*(.+)$/i.exec(t);
+        if (m && !p.meet) p.meet = m[1].split(',')[0].trim();
+        else if (!p.desc && t && !/^[A-Z][a-z ]+:/.test(t)) p.desc = t;
+      });
+      if (p.desc.length > 230) p.desc = p.desc.slice(0, 227).replace(/\s+\S*$/, '') + '…';
+      var d = /(\d+(?:\.\d+)?)[\s-]*(minute|min|hour|hr)s?\b/i.exec(doc.body.textContent || '');
+      if (d) p.length = 'About ' + d[1] + (/^h/i.test(d[2]) ? (d[1] === '1' ? ' hour' : ' hours') : ' min');
     }
 
     function buildTile(p, n) {
@@ -4241,7 +4418,7 @@
       el.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(reserveText(p));
       el.target = '_blank';
       el.rel = 'noopener';
-      el.setAttribute('aria-label', 'Reserve ' + p.name + ' on WhatsApp');
+      el.setAttribute('aria-label', 'Reserve ' + p.name);
       if (p.photo) {
         var img = document.createElement('img');
         img.src = p.photo;
@@ -4257,14 +4434,117 @@
       el.querySelector('.pick-cat').textContent = CATEGORY_LABEL[p.category] || 'Experience';
       el.querySelector('.pick-title').textContent = p.name;
       el.querySelector('.pick-meta').textContent = p.meta;
-      el.addEventListener('click', function () {
-        if (window.trackEvent) window.trackEvent('whatsapp_click', 'pick-reserve', { activity: p.title, provider: p.provider || null, position: n + 1 });
+      el.addEventListener('click', function (e) {
+        if (!sheet || !sheet.showModal) return; // no <dialog>: the wa.me link does the job
+        e.preventDefault();
+        open(p, n + 1);
       });
       return el;
     }
 
+    // ---- Sheet ----
+    var sheet = $('pickSheet');
+    var cur = null, pos = null, sent = false, guests = 2, dayIdx = 0, days = [];
+
+    function niceDate(d) { return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
+    function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+
+    function drawDays() {
+      var box = $('psDays');
+      box.textContent = '';
+      days.forEach(function (d, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', i === dayIdx ? 'true' : 'false');
+        b.innerHTML = '<small></small><b></b>';
+        b.querySelector('small').textContent = d ? d.toLocaleDateString('en-GB', { weekday: 'short' }) : 'Other';
+        b.querySelector('b').textContent = d ? d.getDate() : '…';
+        if (d) b.setAttribute('aria-label', niceDate(d));
+        b.addEventListener('click', function () {
+          dayIdx = i; drawDays();
+          $('psOtherWrap').hidden = !!d;
+          if (!d) $('psOther').focus();
+        });
+        box.appendChild(b);
+      });
+    }
+    function chosenDate() {
+      var d = days[dayIdx];
+      if (d) return { label: niceDate(d), iso: iso(d) };
+      var v = $('psOther').value;
+      if (!v) return null;
+      return { label: niceDate(new Date(v + 'T00:00:00')), iso: v };
+    }
+    function setGuests(g) { guests = Math.max(1, Math.min(20, g)); $('psGuests').value = guests; $('psGuests').textContent = guests; }
+
+    function open(p, position) {
+      cur = p; pos = position; sent = false;
+      $('psPhoto').src = p.photo || '';
+      $('psPhoto').hidden = !p.photo;
+      $('psCat').textContent = CATEGORY_LABEL[p.category] || 'Experience';
+      $('psTitle').textContent = p.name;
+      $('psWhenLabel').textContent = WHEN_LABEL[p.category] || 'When would you like to go?';
+      var chips = $('psChips');
+      chips.textContent = '';
+      [p.length, p.subtitle, p.meet].forEach(function (t) {
+        if (!t) return;
+        var s = document.createElement('span'); s.textContent = t; chips.appendChild(s);
+      });
+      $('psDesc').textContent = p.desc || '';
+      $('psDesc').hidden = !p.desc;
+      // Tomorrow plus the next four days, then "Other".
+      days = [];
+      for (var i = 1; i <= 5; i++) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); days.push(d); }
+      days.push(null);
+      dayIdx = 0;
+      var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+      $('psOther').min = iso(tomorrow);
+      $('psOther').value = '';
+      $('psOtherWrap').hidden = true;
+      drawDays();
+      setGuests(2);
+      sheet.querySelector('.rental-sheet-inner').scrollTop = 0;
+      track('pick_open', p.title, { position: position });
+      sheet.showModal();
+    }
+
+    function dismiss(how) {
+      if (!sent && cur) track('pick_sheet_close', cur.title, { how: how });
+      sheet.close();
+    }
+    $('psClose').addEventListener('click', function () { dismiss('button'); });
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) dismiss('outside'); });
+    sheet.addEventListener('cancel', function (e) { e.preventDefault(); dismiss('escape'); });
+    $('psLess').addEventListener('click', function () { setGuests(guests - 1); });
+    $('psMore').addEventListener('click', function () { setGuests(guests + 1); });
+
+    $('psNext').addEventListener('click', function () {
+      var date = chosenDate();
+      if (!date) {
+        var other = $('psOther');
+        other.setCustomValidity('Pick a date');
+        other.reportValidity();
+        other.addEventListener('input', function () { other.setCustomValidity(''); }, { once: true });
+        return;
+      }
+      send(date);
+    });
+
+    function send(date) {
+      var msg = reserveText(cur, date.label, guests);
+      sent = true;
+      track('whatsapp_click', 'pick-reserve', { activity: cur.title, provider: cur.provider || null, position: pos, date: date.iso, guests: guests });
+      sheet.close();
+      if (window.openWhatsApp) {
+        window.openWhatsApp('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg),
+          { source: 'pick-reserve', msg: msg, line: cur.name + ' · ' + date.label + ' · ' + guests + (guests === 1 ? ' guest' : ' guests') });
+      } else {
+        window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+      }
+    }
+
     var params = new URLSearchParams({
-      select: 'id,title,pick_title,pick_subtitle,category,posts(file,filetype,posterFile),providers(name)',
+      select: 'id,title,pick_title,pick_subtitle,category,bodyHtml,posts(file,filetype,posterFile),providers(name)',
       pick_order: 'not.is.null',
       order: 'pick_order.asc'
     });
@@ -4284,9 +4564,11 @@
             name: r.pick_title || r.title,
             provider: r.providers && r.providers.name,
             category: r.category,
-            photo: post.filetype === 'video' ? post.posterFile : post.file
+            photo: post.filetype === 'video' ? post.posterFile : post.file,
+            subtitle: r.pick_subtitle || null
           };
           p.meta = r.pick_subtitle || p.provider || '';
+          readBody(p, r.bodyHtml);
           grid.appendChild(buildTile(p, n));
         });
       })
@@ -4434,8 +4716,10 @@
         "To: " + nice(to.value) + " (" + days + (days === 1 ? " day" : " days") + ")";
       sent = true;
       track('whatsapp_submit', 'Car rental', { car: current.name, type: current.type, name: name, from: from.value, to: to.value, days: days, partner: 'AC Car Rental' });
-      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+      var waUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(msg);
       sheet.close();
+      if (window.openWhatsApp) window.openWhatsApp(waUrl, { source: 'car-rental', msg: msg, line: current.name + ' · ' + nice(from.value) + ' to ' + nice(to.value) });
+      else window.open(waUrl, '_blank');
     });
 
     // Seen: once per page view.
