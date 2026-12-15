@@ -2323,13 +2323,23 @@
   @keyframes rv-drop { from { opacity: 0; transform: translateY(-14px) rotate(-3deg); } to { opacity: 1; transform: rotate(-0.6deg); } }
   @keyframes rv-send { 0% { transform: rotate(-0.6deg); } 40% { transform: translateY(8px) rotate(2deg) scale(0.98); } 100% { transform: translate(-8%, -120%) rotate(-10deg) scale(0.55); opacity: 0; } }
   .rv-write h3 { margin: 0; font-family: 'Fraunces', serif; font-weight: 500; font-size: 21px; }
-  .rv-rate { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .rv-rate > span { font-size: 13px; font-weight: 700; }
-  .rv-rate div { display: flex; gap: 5px; }
-  .rv-rate button { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 4px; background: #E9E2D4; outline: 2px dotted #fff; outline-offset: -5px; cursor: pointer; transition: transform 0.2s, background 0.2s; }
-  .rv-rate button.on { background: var(--clay); }
-  .rv-rate button.pick { transform: rotate(-8deg) scale(1.12); }
+  .rv-rate { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 10px 10px; border: 1.5px dashed rgba(201,101,58,0.45); border-radius: 8px; background: rgba(201,101,58,0.05); transition: border-color 0.3s, background 0.3s; }
+  .rv-rate.done { border-color: transparent; background: transparent; }
+  .rv-rate > span { font-size: 14px; font-weight: 700; }
+  .rv-rate div { display: flex; gap: 8px; }
+  .rv-rate button { width: 46px; height: 46px; padding: 0; border: 0; border-radius: 5px; background: #E9E2D4; outline: 2px dotted #fff; outline-offset: -5px; cursor: pointer; transition: transform 0.2s, background 0.2s; font-size: 22px; line-height: 46px; color: #fff; text-align: center; }
+  .rv-rate button::before { content: '★'; opacity: 0.9; }
+  .rv-rate button.on, .rv-rate div.hov button.hv { background: var(--clay); }
+  .rv-rate div.hov button:not(.hv) { background: #E9E2D4; }
+  .rv-rate button.pick { transform: rotate(-8deg) scale(1.14); }
   .rv-rate button:focus-visible { box-shadow: 0 0 0 3px var(--aqua-deep); }
+  .rv-rate .rv-say { font: 600 20px/1.1 'Caveat', cursive; color: var(--clay); min-height: 22px; }
+  .rv-rate.wave button { animation: rv-wave 0.9s ease-in-out both; }
+  .rv-rate.wave button:nth-child(2) { animation-delay: 0.08s; } .rv-rate.wave button:nth-child(3) { animation-delay: 0.16s; }
+  .rv-rate.wave button:nth-child(4) { animation-delay: 0.24s; } .rv-rate.wave button:nth-child(5) { animation-delay: 0.32s; }
+  @keyframes rv-wave { 0%, 100% { transform: none; } 35% { transform: translateY(-7px) rotate(-6deg); background: var(--clay); } 70% { transform: translateY(1px); } }
+  .rv-rate.nudge { animation: rv-nudge 0.5s; border-color: #B23A1E; }
+  @keyframes rv-nudge { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
   .rv-text { width: 100%; box-sizing: border-box; resize: none; border: 0; outline: none; padding: 0; height: 112px; background: repeating-linear-gradient(180deg, transparent 0 27px, rgba(16,38,46,0.13) 27px 28px); line-height: 28px; font: 500 22px/28px 'Caveat', cursive; color: #1D3A44; }
   .rv-text:focus-visible { box-shadow: 0 2px 0 var(--aqua-deep); }
   .rv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -2906,9 +2916,10 @@
         <p class="rv-fine" id="rvOpenFine">Takes a minute. We read every one before it goes up.</p>
         <form class="rv-write closed" id="write-review" novalidate aria-labelledby="rvWriteTitle">
           <h3 id="rvWriteTitle">Write us a postcard</h3>
-          <div class="rv-rate">
+          <div class="rv-rate" id="rvRateBox">
             <span id="rvRateLabel">How was it?</span>
             <div role="radiogroup" aria-labelledby="rvRateLabel" id="rvRate"></div>
+            <span class="rv-say" id="rvSay" aria-live="polite">Tap a stamp to rate</span>
           </div>
           <label for="rvText" class="rv-hp">Your postcard</label>
           <textarea id="rvText" class="rv-text" maxlength="600" placeholder="Dear Moris Diaries…" aria-label="Your postcard"></textarea>
@@ -5944,14 +5955,38 @@
       var b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
       b.setAttribute('aria-label', n + (n === 1 ? ' stamp' : ' stamps') + ' out of 5');
       b.addEventListener('click', function () { setRate(n); });
+      b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover(n); });
       b.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { setRate(Math.min(5, (rate || 0) + 1)); rateBox.children[rate - 1].focus(); e.preventDefault(); }
         if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { setRate(Math.max(1, (rate || 2) - 1)); rateBox.children[rate - 1].focus(); e.preventDefault(); }
       });
       rateBox.appendChild(b);
     })(i);
+    var SAY = ['Tap a stamp to rate', 'Not for us', 'It was okay', 'Good day', 'Really great', 'Loved it!'];
+    var rateWrap = $('rvRateBox');
+    function hover(n) {
+      rateBox.classList.toggle('hov', n > 0);
+      [].forEach.call(rateBox.children, function (b, j) { b.classList.toggle('hv', j < n); });
+      $('rvSay').textContent = SAY[n || rate];
+    }
+    rateBox.addEventListener('pointerleave', function () { hover(0); });
+    function wave() {
+      if (still || rate) return;
+      rateWrap.classList.remove('wave'); void rateWrap.offsetWidth; rateWrap.classList.add('wave');
+      setTimeout(function () { rateWrap.classList.remove('wave'); }, 1400);
+    }
+    // Wave once when the form first comes into view (desktop shows it without a button).
+    if ('IntersectionObserver' in window) {
+      var wio = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { setTimeout(wave, 300); wio.disconnect(); }
+      }, { threshold: 0.6 });
+      wio.observe(rateWrap);
+    }
     function setRate(n) {
       rate = n;
+      rateWrap.classList.toggle('done', n > 0);
+      rateWrap.classList.remove('nudge');
+      $('rvSay').textContent = SAY[n];
       [].forEach.call(rateBox.children, function (b, j) {
         b.classList.toggle('on', j < n); b.classList.toggle('pick', j === n - 1);
         b.setAttribute('aria-checked', j === n - 1 ? 'true' : 'false'); b.tabIndex = j === n - 1 ? 0 : -1;
@@ -5981,6 +6016,7 @@
       $('rvOpen').setAttribute('aria-expanded', 'true');
       $('rvOpen').hidden = true; $('rvOpenFine').hidden = true;
       if (was && !still) { form.classList.remove('show'); void form.offsetWidth; form.classList.add('show'); }
+      if (was) setTimeout(wave, 500);
       if (from) track('review_write_open', null, { from: from });
     }
     $('rvOpen').addEventListener('click', function () {
@@ -6011,7 +6047,11 @@
       var body = $('rvText').value.trim(), name = $('rvName').value.trim(), from = $('rvFrom').value.trim();
       var exp = form.querySelector('input[name="rvExp"]:checked');
       if ($('rvSite').value) return; // filled only by bots
-      if (!rate) return fail('Tap the stamps to rate it first.', 'stars', rateBox.children[0]);
+      if (!rate) {
+        rateWrap.classList.remove('nudge'); void rateWrap.offsetWidth; rateWrap.classList.add('nudge');
+        rateWrap.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+        return fail('Tap a stamp to rate it first.', 'stars', rateBox.children[0]);
+      }
       if (body.length < 10) return fail('Write a few more words on the postcard.', 'text', $('rvText'));
       if (!name) return fail('Add your first name.', 'name', $('rvName'));
       if (!exp) return fail('Pick which experience it was.', 'experience', $('rvExp0'));
