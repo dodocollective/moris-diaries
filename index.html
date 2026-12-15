@@ -5854,10 +5854,17 @@
       $('rvPos').textContent = n ? (idx + 1) + ' of ' + n + ' · tap to turn over' : '';
       $('rvNav').hidden = n < 2;
     }
-    function go(step) {
+    // Browsing: one event on the first move, one more if they go through every card.
+    var moves = 0, sawAll = false, seen = {};
+    function go(step, via) {
       if (list.length < 2) return;
+      if (!moves) seen[list[idx].id] = 1;
       idx = (idx + step + list.length) % list.length;
       layout();
+      moves++;
+      seen[list[idx].id] = 1;
+      if (moves === 1) track('review_browse', via || null, { of: list.length });
+      if (!sawAll && list.every(function (r) { return seen[r.id]; })) { sawAll = true; track('review_browse_all', via || null, { of: list.length, moves: moves }); }
     }
     function draw() {
       list = group === 'All' ? all : all.filter(function (r) { return expOf(r.experience).g === group; });
@@ -5891,7 +5898,7 @@
         if (moved && Math.abs(dx) > 70 && list.length > 1) {
           c.style.setProperty('--x', (dx > 0 ? 1 : -1) * 420 + 'px');
           c.style.setProperty('--r', (dx > 0 ? 24 : -24) + 'deg');
-          setTimeout(function () { go(dx < 0 ? 1 : -1); }, still ? 0 : 180);
+          setTimeout(function () { go(dx < 0 ? 1 : -1, 'swipe'); }, still ? 0 : 180);
         } else if (moved) layout();
       }
       c.addEventListener('pointerup', end);
@@ -5902,11 +5909,11 @@
         if (c.classList.contains('flip')) track('review_flip', null, { position: idx + 1 });
       });
     }
-    $('rvPrev').addEventListener('click', function () { go(-1); });
-    $('rvNext').addEventListener('click', function () { go(1); });
+    $('rvPrev').addEventListener('click', function () { go(-1, 'arrow'); });
+    $('rvNext').addEventListener('click', function () { go(1, 'arrow'); });
     stack.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { go(1); focusTop(); e.preventDefault(); }
-      if (e.key === 'ArrowLeft') { go(-1); focusTop(); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { go(1, 'key'); focusTop(); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { go(-1, 'key'); focusTop(); e.preventDefault(); }
     });
     function focusTop() { var t = cards.filter(function (c) { return c.tabIndex === 0; })[0]; if (t) t.focus({ preventScroll: true }); }
 
@@ -5954,16 +5961,26 @@
     for (var i = 1; i <= 5; i++) (function (n) {
       var b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
       b.setAttribute('aria-label', n + (n === 1 ? ' stamp' : ' stamps') + ' out of 5');
-      b.addEventListener('click', function () { setRate(n); });
+      b.addEventListener('click', function () { setRate(n); rated(); });
       b.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover(n); });
       b.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { setRate(Math.min(5, (rate || 0) + 1)); rateBox.children[rate - 1].focus(); e.preventDefault(); }
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { setRate(Math.max(1, (rate || 2) - 1)); rateBox.children[rate - 1].focus(); e.preventDefault(); }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { setRate(Math.min(5, (rate || 0) + 1)); rateBox.children[rate - 1].focus(); rated(); e.preventDefault(); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { setRate(Math.max(1, (rate || 2) - 1)); rateBox.children[rate - 1].focus(); rated(); e.preventDefault(); }
       });
       rateBox.appendChild(b);
     })(i);
     var SAY = ['Tap a stamp to rate', 'Not for us', 'It was okay', 'Good day', 'Really great', 'Loved it!'];
     var rateWrap = $('rvRateBox');
+    // Rating: sent once they settle (so arrow-keying 1→5 is one event), and again only if it changes.
+    var rateT = 0, rateSent = 0;
+    function rated() {
+      clearTimeout(rateT);
+      rateT = setTimeout(function () {
+        if (!rate || rate === rateSent) return;
+        track('review_rate', String(rate), { changed: rateSent > 0 });
+        rateSent = rate;
+      }, 1200);
+    }
     function hover(n) {
       rateBox.classList.toggle('hov', n > 0);
       [].forEach.call(rateBox.children, function (b, j) { b.classList.toggle('hv', j < n); });
@@ -6071,7 +6088,7 @@
         if (!still) form.classList.add('sent');
         setTimeout(function () {
           pm.remove(); form.classList.remove('sent', 'show'); form.hidden = true; form.reset();
-          setRate(0); [].forEach.call(rateBox.children, function (b, j) { b.tabIndex = j === 0 ? 0 : -1; });
+          setRate(0); rateSent = 0; [].forEach.call(rateBox.children, function (b, j) { b.tabIndex = j === 0 ? 0 : -1; });
           $('rvThanks').hidden = false; $('rvThanks').focus({ preventScroll: true });
         }, still ? 900 : 1500);
       }).catch(function (err) {
