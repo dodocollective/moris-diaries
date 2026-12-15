@@ -30,7 +30,7 @@
 <link rel="preload" as="image" href="assets/hero/1-t.jpg" media="(max-width: 700px)">
 <link rel="preload" as="image" href="assets/hero/1-w.jpg" media="(min-width: 701px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Caveat:wght@500;600&family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
 {
@@ -2270,6 +2270,102 @@
   /* ?vp — the screen size badge for measuring a device. */
   .vp-badge { position: fixed; left: 10px; bottom: 10px; z-index: 10000; padding: 8px 12px; border-radius: 12px; background: rgba(16,38,46,0.92); color: #fff; font: 600 13px/1.35 'Urbanist', 'Inter', sans-serif; white-space: pre; pointer-events: none; }
 </style>
+<style>
+  /* ================= REVIEWS — postcards (Supabase `web_reviews`) ================= */
+  .rv { margin: 8px 0 40px; scroll-margin-top: 80px; }
+  .rv-sum { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 14px; }
+  .rv-sum[hidden], .rv [hidden] { display: none !important; }
+  .rv-sum b { font-family: 'Fraunces', serif; font-weight: 500; font-size: 30px; }
+  .rv-sum span { font-size: 13px; color: var(--stone); }
+  .rv-stars { display: inline-flex; gap: 3px; }
+  .rv-stars i { width: 14px; height: 14px; border-radius: 3px; background: #E9E2D4; outline: 2px dotted rgba(255,255,255,0.9); outline-offset: -4px; }
+  .rv-stars i.on { background: var(--clay); }
+  .rv-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 6px; padding: 2px 20px; }
+  .rv-chips::-webkit-scrollbar { display: none; }
+  .rv-chips button { flex: none; height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid rgba(16,38,46,0.16); background: #fff; color: var(--sand); font: 700 13px 'Urbanist', 'Inter', sans-serif; cursor: pointer; }
+  .rv-chips button[aria-pressed="true"] { background: var(--sand); border-color: var(--sand); color: #fff; }
+  .rv-layout { display: flex; flex-direction: column; gap: 18px; }
+  .rv-stack { position: relative; height: 290px; perspective: 1400px; touch-action: pan-y; outline: none; }
+  .rv-card { position: absolute; left: 50%; top: 14px; width: min(336px, calc(100% - 24px)); height: 226px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: grab; perspective: 1200px;
+    transform: translateX(-50%) translate(var(--x, 0px), var(--y, 0px)) rotate(var(--r, 0deg)); transition: transform 0.5s cubic-bezier(.2,.8,.2,1), opacity 0.35s ease; }
+  .rv-card.drag { transition: none; cursor: grabbing; }
+  .rv-card.away { opacity: 0; pointer-events: none; }
+  .rv-card:focus-visible { outline: none; }
+  .rv-card:focus-visible .rv-face { box-shadow: 0 0 0 3px var(--aqua-deep), 0 18px 34px -18px rgba(16,38,46,0.55); }
+  .rv-in { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(.2,.8,.2,1); }
+  .rv-card.flip .rv-in { transform: rotateY(180deg); }
+  .rv-face { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; background: #FFFDF7; border-radius: 6px; box-shadow: 0 18px 34px -18px rgba(16,38,46,0.55), 0 1px 0 rgba(16,38,46,0.06); box-sizing: border-box; overflow: hidden; }
+  .rv-front { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; padding: 16px 14px 14px 16px; }
+  .rv-msg { display: flex; flex-direction: column; gap: 8px; border-right: 1px solid rgba(16,38,46,0.14); padding-right: 12px; min-width: 0; }
+  .rv-msg .rv-stars i { width: 11px; height: 11px; border-radius: 2px; outline: 0; }
+  .rv-hand { font-family: 'Caveat', cursive; font-size: 21px; line-height: 1.12; color: #1D3A44; overflow-wrap: anywhere; }
+  .rv-addr { position: relative; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; min-width: 0; }
+  .rv-stamp { width: 62px; height: 76px; object-fit: cover; border: 4px solid #fff; outline: 2px dashed #D6CCB8; outline-offset: -2px; box-shadow: 0 2px 6px rgba(16,38,46,0.2); background: var(--aqua-soft); }
+  .rv-pm { position: absolute; right: 38px; top: 28px; width: 78px; height: 78px; opacity: 0.75; pointer-events: none; }
+  .rv-lines { margin-top: auto; width: 100%; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--sand-dim); }
+  .rv-lines span { border-bottom: 1px solid rgba(16,38,46,0.14); padding-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rv-lines b { color: var(--sand); }
+  .rv-back { transform: rotateY(180deg); padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .rv-back .rv-hand { overflow-y: auto; }
+  .rv-kick { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #A8461A; }
+  .rv-sign { margin-top: auto; font-size: 12px; color: var(--stone); }
+  .rv-empty { position: absolute; left: 50%; top: 14px; width: min(336px, calc(100% - 24px)); height: 226px; transform: translateX(-50%) rotate(-2deg); background: #FFFDF7; border-radius: 6px; box-shadow: 0 18px 34px -18px rgba(16,38,46,0.55); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 20px; box-sizing: border-box; }
+  .rv-empty .rv-hand { font-size: 26px; }
+  .rv-nav { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .rv-nav button { width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid rgba(16,38,46,0.18); background: #fff; color: var(--sand); font-size: 20px; line-height: 1; cursor: pointer; }
+  .rv-nav span { font-size: 13px; color: var(--stone); min-width: 160px; text-align: center; }
+  .rv-open { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 52px; border: 0; border-radius: 999px; background: var(--aqua-deep); color: #fff; font: 700 15px 'Urbanist', 'Inter', sans-serif; cursor: pointer; }
+  .rv-fine { font-size: 12px; color: var(--stone); text-align: center; margin: 6px 0 0; }
+  .rv-write { position: relative; background: #FFFDF7; border-radius: 6px; box-shadow: 0 18px 34px -18px rgba(16,38,46,0.5); padding: 18px; display: flex; flex-direction: column; gap: 12px; transform: rotate(-0.6deg); scroll-margin-top: 90px; }
+  .rv-write.closed { display: none; }
+  .rv-write.show { animation: rv-drop 0.45s cubic-bezier(.2,.8,.2,1) both; }
+  .rv-write.sent { animation: rv-send 0.9s cubic-bezier(.5,0,.2,1) 0.55s both; }
+  @keyframes rv-drop { from { opacity: 0; transform: translateY(-14px) rotate(-3deg); } to { opacity: 1; transform: rotate(-0.6deg); } }
+  @keyframes rv-send { 0% { transform: rotate(-0.6deg); } 40% { transform: translateY(8px) rotate(2deg) scale(0.98); } 100% { transform: translate(-8%, -120%) rotate(-10deg) scale(0.55); opacity: 0; } }
+  .rv-write h3 { margin: 0; font-family: 'Fraunces', serif; font-weight: 500; font-size: 21px; }
+  .rv-rate { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .rv-rate > span { font-size: 13px; font-weight: 700; }
+  .rv-rate div { display: flex; gap: 5px; }
+  .rv-rate button { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 4px; background: #E9E2D4; outline: 2px dotted #fff; outline-offset: -5px; cursor: pointer; transition: transform 0.2s, background 0.2s; }
+  .rv-rate button.on { background: var(--clay); }
+  .rv-rate button.pick { transform: rotate(-8deg) scale(1.12); }
+  .rv-rate button:focus-visible { box-shadow: 0 0 0 3px var(--aqua-deep); }
+  .rv-text { width: 100%; box-sizing: border-box; resize: none; border: 0; outline: none; padding: 0; height: 112px; background: repeating-linear-gradient(180deg, transparent 0 27px, rgba(16,38,46,0.13) 27px 28px); line-height: 28px; font: 500 22px/28px 'Caveat', cursive; color: #1D3A44; }
+  .rv-text:focus-visible { box-shadow: 0 2px 0 var(--aqua-deep); }
+  .rv-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rv-write .field { margin: 0; }
+  .rv-exp { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 0; }
+  .rv-exp legend { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--stone); margin-bottom: 6px; padding: 0; }
+  .rv-exp label { position: relative; }
+  .rv-exp input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .rv-exp span { display: flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid rgba(16,38,46,0.16); background: #fff; font-size: 13px; font-weight: 600; }
+  .rv-exp input:checked + span { background: var(--sand); border-color: var(--sand); color: #fff; }
+  .rv-exp input:focus-visible + span { box-shadow: 0 0 0 3px var(--aqua-deep); }
+  .rv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .rv-send { height: 50px; border: 0; border-radius: 999px; background: var(--aqua-deep); color: #fff; font: 700 15px 'Urbanist', 'Inter', sans-serif; cursor: pointer; }
+  .rv-send:disabled { opacity: 0.6; cursor: wait; }
+  .rv-err { margin: 0; font-size: 13px; color: #B23A1E; text-align: center; min-height: 0; }
+  .rv-posted { position: absolute; right: 16px; top: 40px; width: 104px; height: 104px; pointer-events: none; animation: rv-stamp 0.5s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes rv-stamp { 0% { transform: scale(2.4) rotate(-30deg); opacity: 0; } 60% { transform: scale(0.92) rotate(-12deg); opacity: 1; } 100% { transform: scale(1) rotate(-14deg); opacity: 0.85; } }
+  .rv-thanks { background: #FFFDF7; border-radius: 6px; box-shadow: 0 18px 34px -18px rgba(16,38,46,0.5); padding: 22px; text-align: center; display: flex; flex-direction: column; gap: 6px; animation: rv-drop 0.45s cubic-bezier(.2,.8,.2,1) both; }
+  .rv-thanks .rv-hand { font-size: 28px; }
+  .rv-thanks p { margin: 0; font-size: 13.5px; color: var(--stone); }
+  .rv-thanks button { margin: 8px auto 0; background: none; border: 0; font: 600 14px 'Urbanist', 'Inter', sans-serif; color: var(--aqua-deep); height: 44px; cursor: pointer; }
+  @media (min-width: 960px) {
+    .rv-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+    .rv-stack { height: 360px; }
+    .rv-card, .rv-empty { width: 420px; height: 280px; }
+    .rv-hand { font-size: 24px; }
+    .rv-stamp { width: 76px; height: 94px; }
+    .rv-open, #rvOpenFine { display: none; }
+    .rv-write.closed { display: flex; }
+    .rv-chips { justify-content: center; }
+  }
+  .duo-open .rv-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .duo-open .rv-open, .duo-open #rvOpenFine { display: none; }
+  .duo-open .rv-write.closed { display: flex; }
+  @media (prefers-reduced-motion: reduce) { .rv * { transition: none !important; animation: none !important; } }
+</style>
 </head>
 <body>
 
@@ -2783,6 +2879,57 @@
     <div class="sl-line"><span id="slCount" aria-live="polite"></span></div>
     <div class="sl-rail" id="slRail"></div>
     <p class="sl-fine">Opening days change, so check with the place before you go.</p>
+  </section>
+
+  <!-- Reviews — postcards from travellers (Supabase `web_reviews`). Direct links: #reviews, and
+       #write-review opens the blank postcard. New postcards wait for approval before they show. -->
+  <section class="rv" id="reviews" aria-labelledby="rvTitle">
+    <div class="module-eyebrow">✦ From our travellers</div>
+    <h2 class="module-h2" id="rvTitle">Postcards from the <span class="ink-u">Island</span></h2>
+    <p class="rv-sum" id="rvSum" hidden><b id="rvAvg"></b><span class="rv-stars" id="rvAvgStars" aria-hidden="true"></span><span id="rvCount"></span></p>
+    <div class="rv-chips" id="rvChips" role="group" aria-label="Filter postcards" hidden></div>
+    <div class="rv-layout">
+      <div>
+        <div class="rv-stack" id="rvStack" tabindex="-1" aria-roledescription="postcard stack" aria-label="Postcards from travellers">
+          <div class="rv-empty" id="rvEmpty"><span class="rv-hand">No postcards yet</span><span class="rv-sign">Been on one of our days? Be the first to write.</span></div>
+        </div>
+        <div class="rv-nav" id="rvNav" hidden>
+          <button type="button" id="rvPrev" aria-label="Previous postcard">‹</button>
+          <span id="rvPos" aria-live="polite"></span>
+          <button type="button" id="rvNext" aria-label="Next postcard">›</button>
+        </div>
+      </div>
+      <div>
+        <button type="button" class="rv-open" id="rvOpen" aria-controls="write-review" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>
+          Write us a postcard</button>
+        <p class="rv-fine" id="rvOpenFine">Takes a minute. We read every one before it goes up.</p>
+        <form class="rv-write closed" id="write-review" novalidate aria-labelledby="rvWriteTitle">
+          <h3 id="rvWriteTitle">Write us a postcard</h3>
+          <div class="rv-rate">
+            <span id="rvRateLabel">How was it?</span>
+            <div role="radiogroup" aria-labelledby="rvRateLabel" id="rvRate"></div>
+          </div>
+          <label for="rvText" class="rv-hp">Your postcard</label>
+          <textarea id="rvText" class="rv-text" maxlength="600" placeholder="Dear Moris Diaries…" aria-label="Your postcard"></textarea>
+          <div class="rv-row">
+            <div class="field"><label for="rvName">First name</label><input type="text" id="rvName" maxlength="40" autocomplete="given-name" placeholder="e.g. Sarah"></div>
+            <div class="field"><label for="rvFrom">From (optional)</label><input type="text" id="rvFrom" maxlength="60" autocomplete="country-name" placeholder="e.g. France"></div>
+          </div>
+          <fieldset class="rv-exp" id="rvExp"><legend>Which experience?</legend></fieldset>
+          <div class="field"><label for="rvWhen">When were you here?</label><select id="rvWhen"></select></div>
+          <div class="rv-hp" aria-hidden="true"><label for="rvSite">Website</label><input type="text" id="rvSite" tabindex="-1" autocomplete="off"></div>
+          <p class="rv-err" id="rvErr" role="alert"></p>
+          <button type="submit" class="rv-send" id="rvSend">Post it</button>
+          <p class="rv-fine" style="margin: 0;">Only your first name, country and the experience go up with it. No email or phone needed.</p>
+        </form>
+        <div class="rv-thanks" id="rvThanks" hidden tabindex="-1">
+          <span class="rv-hand">Posted, thank you!</span>
+          <p>We'll pin it up once we've read it.</p>
+          <button type="button" id="rvAgain">Write another</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div class="section-divider">
@@ -5598,6 +5745,308 @@
       document.body.appendChild(s);
       setTimeout(function () { s.remove(); }, 750);
     }, { passive: true });
+  })();
+</script>
+
+<script>
+  // Reviews — postcards from travellers. Reads approved rows of Supabase `web_reviews` (the
+  // public key can read approved rows and post new ones, which arrive unapproved; it can't
+  // read waiting ones or change anything). Cards stack; drag or flick the top one, or use the
+  // arrows, to shuffle; tap to turn it over for the full text. The blank postcard posts a new
+  // one. #reviews scrolls here; #write-review also opens the blank postcard.
+  // Events: section_view (label reviews, once), review_flip, review_filter, review_write_open
+  // (metadata from: button | link), review_post (metadata stars, experience),
+  // review_post_blocked (label = first missing field), review_post_error.
+  (function () {
+    var SUPABASE_URL = "https://uyavmmgignbwbfhzwyjl.supabase.co";
+    var SUPABASE_ANON_KEY = "sb_publishable_LIKG4Yp7PQ7oCHPzGepuBA_aBsHvsN8";
+    var wrap = document.getElementById('reviews');
+    if (!wrap) return;
+    function $(id) { return document.getElementById(id); }
+    function track(e, l, m) { if (window.trackEvent) window.trackEvent(e, l, m); }
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Experiences: what the postcard asks, which filter it falls under, and which pick photo
+    // becomes its stamp (matched on the pick's title).
+    var EXP = [
+      { k: 'Helicopter', g: 'By air', m: /helicopter/i },
+      { k: 'Catamaran', g: 'On the water', m: /catamaran/i },
+      { k: 'Submarine', g: 'On the water', m: /submarine/i },
+      { k: 'Le Morne hike', g: 'On foot', m: /le morne/i },
+      { k: 'E-bike', g: 'On foot', m: /e-bike/i },
+      { k: 'A stay', g: 'Stays', m: null },
+      { k: 'Something else', g: null, m: null }
+    ];
+    var GROUPS = ['By air', 'On the water', 'On foot', 'Stays'];
+    var STAMP = 'assets/stamp.jpg', stamps = {};
+    function expOf(k) { return EXP.filter(function (e) { return e.k === k; })[0] || EXP[EXP.length - 1]; }
+
+    var all = [], list = [], idx = 0, group = 'All', cards = [];
+    var stack = $('rvStack');
+    var POS = [{ x: 0, y: 0, r: -2 }, { x: 14, y: 10, r: 5 }, { x: -12, y: 18, r: -6 }];
+
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function starsEl(n) { var s = el('span', 'rv-stars'); for (var i = 1; i <= 5; i++) s.appendChild(el('i', i <= n ? 'on' : '')); return s; }
+    function postmark() {
+      var NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 78 78'); svg.setAttribute('class', 'rv-pm'); svg.setAttribute('aria-hidden', 'true');
+      svg.innerHTML = '<circle cx="39" cy="39" r="30" fill="none" stroke="#C9551F" stroke-width="2"/><circle cx="39" cy="39" r="22" fill="none" stroke="#C9551F" stroke-width="1"/>' +
+        '<path d="M2 34 C 12 30, 22 38, 32 34 S 52 30, 62 34 S 72 38, 77 34 M2 44 C 12 40, 22 48, 32 44 S 52 40, 62 44 S 72 48, 77 44" fill="none" stroke="#C9551F" stroke-width="1.5"/>';
+      return svg;
+    }
+    function short(t, n) { return t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, '') + '…'; }
+
+    function card(r) {
+      var b = el('button', 'rv-card');
+      b.type = 'button';
+      var by = r.name + (r.country ? ', ' + r.country : '');
+      b.setAttribute('aria-label', 'Postcard from ' + by + ', ' + r.stars + ' out of 5. Tap to turn over.');
+      var inn = el('span', 'rv-in');
+      var f = el('span', 'rv-face rv-front');
+      var msg = el('span', 'rv-msg');
+      msg.appendChild(starsEl(r.stars));
+      msg.appendChild(el('span', 'rv-hand', short(r.body, 120)));
+      var addr = el('span', 'rv-addr');
+      var img = el('img', 'rv-stamp'); img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.src = stamps[r.experience] || STAMP;
+      img.onerror = function () { if (img.src.indexOf(STAMP) < 0) img.src = STAMP; };
+      addr.appendChild(img);
+      addr.appendChild(postmark());
+      var lines = el('span', 'rv-lines');
+      var nm = el('span'); nm.appendChild(el('b', '', r.name)); lines.appendChild(nm);
+      lines.appendChild(el('span', '', r.country || 'Somewhere lovely'));
+      lines.appendChild(el('span', '', (r.trip_month ? r.trip_month + ' · ' : '') + r.experience));
+      addr.appendChild(lines);
+      f.appendChild(msg); f.appendChild(addr);
+      var bk = el('span', 'rv-face rv-back');
+      bk.appendChild(el('span', 'rv-kick', r.experience));
+      bk.appendChild(el('span', 'rv-hand', r.body));
+      bk.appendChild(el('span', 'rv-sign', by + (r.trip_month ? ' · ' + r.trip_month : '')));
+      inn.appendChild(f); inn.appendChild(bk); b.appendChild(inn);
+      drag(b);
+      return b;
+    }
+
+    function layout() {
+      var n = list.length;
+      cards.forEach(function (c, i) {
+        var d = (i - idx + n) % n, p = POS[Math.min(d, 2)];
+        c.style.setProperty('--x', p.x + 'px'); c.style.setProperty('--y', p.y + 'px'); c.style.setProperty('--r', p.r + 'deg');
+        c.style.zIndex = String(20 - d);
+        c.classList.toggle('away', d > 2);
+        c.tabIndex = d === 0 ? 0 : -1;
+        c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+        if (d !== 0) c.classList.remove('flip');
+      });
+      $('rvPos').textContent = n ? (idx + 1) + ' of ' + n + ' · tap to turn over' : '';
+      $('rvNav').hidden = n < 2;
+    }
+    function go(step) {
+      if (list.length < 2) return;
+      idx = (idx + step + list.length) % list.length;
+      layout();
+    }
+    function draw() {
+      list = group === 'All' ? all : all.filter(function (r) { return expOf(r.experience).g === group; });
+      idx = 0;
+      cards.forEach(function (c) { c.remove(); });
+      cards = list.slice(0, 60).map(card);
+      list = list.slice(0, 60);
+      cards.slice().reverse().forEach(function (c) { stack.appendChild(c); });
+      $('rvEmpty').hidden = !!list.length;
+      layout();
+    }
+
+    // Drag or flick the top card; a short tap turns it over.
+    function drag(c) {
+      var sx = 0, sy = 0, dx = 0, on = false, moved = false;
+      c.addEventListener('pointerdown', function (e) {
+        if (c.tabIndex !== 0 || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        on = true; moved = false; sx = e.clientX; sy = e.clientY; dx = 0;
+        try { c.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      c.addEventListener('pointermove', function (e) {
+        if (!on) return;
+        dx = e.clientX - sx;
+        if (!moved && Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - sy)) { moved = true; c.classList.add('drag'); }
+        if (moved) { c.style.setProperty('--x', dx + 'px'); c.style.setProperty('--r', (dx / 18 - 2) + 'deg'); }
+      });
+      function end() {
+        if (!on) return;
+        on = false;
+        c.classList.remove('drag');
+        if (moved && Math.abs(dx) > 70 && list.length > 1) {
+          c.style.setProperty('--x', (dx > 0 ? 1 : -1) * 420 + 'px');
+          c.style.setProperty('--r', (dx > 0 ? 24 : -24) + 'deg');
+          setTimeout(function () { go(dx < 0 ? 1 : -1); }, still ? 0 : 180);
+        } else if (moved) layout();
+      }
+      c.addEventListener('pointerup', end);
+      c.addEventListener('pointercancel', function () { on = false; c.classList.remove('drag'); layout(); });
+      c.addEventListener('click', function (e) {
+        if (moved) { e.preventDefault(); moved = false; return; }
+        c.classList.toggle('flip');
+        if (c.classList.contains('flip')) track('review_flip', null, { position: idx + 1 });
+      });
+    }
+    $('rvPrev').addEventListener('click', function () { go(-1); });
+    $('rvNext').addEventListener('click', function () { go(1); });
+    stack.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { go(1); focusTop(); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { go(-1); focusTop(); e.preventDefault(); }
+    });
+    function focusTop() { var t = cards.filter(function (c) { return c.tabIndex === 0; })[0]; if (t) t.focus({ preventScroll: true }); }
+
+    function summary() {
+      var n = all.length;
+      $('rvSum').hidden = !n;
+      if (n) {
+        var avg = all.reduce(function (a, r) { return a + r.stars; }, 0) / n;
+        $('rvAvg').textContent = avg.toFixed(1);
+        var st = $('rvAvgStars'); st.textContent = '';
+        for (var i = 1; i <= 5; i++) st.appendChild(el('i', i <= Math.round(avg) ? 'on' : ''));
+        $('rvCount').textContent = 'from ' + n + (n === 1 ? ' traveller' : ' travellers');
+      }
+      var used = GROUPS.filter(function (g) { return all.some(function (r) { return expOf(r.experience).g === g; }); });
+      var box = $('rvChips'); box.textContent = '';
+      box.hidden = used.length < 2;
+      ['All'].concat(used).forEach(function (g) {
+        var b = el('button', '', g); b.type = 'button'; b.setAttribute('aria-pressed', g === group ? 'true' : 'false');
+        b.addEventListener('click', function () {
+          group = g; [].forEach.call(box.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          track('review_filter', g); draw();
+        });
+        box.appendChild(b);
+      });
+    }
+
+    // ---- Load: approved postcards, plus pick photos for the stamps.
+    var hdr = { headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY } };
+    var picks = fetch(SUPABASE_URL + '/rest/v1/activities?select=title,posts(file,filetype,posterFile)&pick_order=not.is.null', hdr)
+      .then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    var revs = fetch(SUPABASE_URL + '/rest/v1/web_reviews?select=id,created_at,stars,name,country,experience,trip_month,body&order=created_at.desc&limit=200', hdr)
+      .then(function (r) { if (!r.ok) throw new Error('reviews ' + r.status); return r.json(); });
+    Promise.all([picks, revs]).then(function (res) {
+      res[0].forEach(function (a) {
+        var post = a.posts || {}, photo = post.filetype === 'video' ? post.posterFile : post.file;
+        EXP.forEach(function (e) { if (e.m && e.m.test(a.title) && photo && !stamps[e.k]) stamps[e.k] = photo; });
+      });
+      all = res[1] || [];
+      summary(); draw();
+    }).catch(function () { summary(); draw(); });
+
+    // ---- The blank postcard
+    var form = $('write-review'), rate = 0, sending = false;
+    var rateBox = $('rvRate');
+    for (var i = 1; i <= 5; i++) (function (n) {
+      var b = el('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+      b.setAttribute('aria-label', n + (n === 1 ? ' stamp' : ' stamps') + ' out of 5');
+      b.addEventListener('click', function () { setRate(n); });
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { setRate(Math.min(5, (rate || 0) + 1)); rateBox.children[rate - 1].focus(); e.preventDefault(); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { setRate(Math.max(1, (rate || 2) - 1)); rateBox.children[rate - 1].focus(); e.preventDefault(); }
+      });
+      rateBox.appendChild(b);
+    })(i);
+    function setRate(n) {
+      rate = n;
+      [].forEach.call(rateBox.children, function (b, j) {
+        b.classList.toggle('on', j < n); b.classList.toggle('pick', j === n - 1);
+        b.setAttribute('aria-checked', j === n - 1 ? 'true' : 'false'); b.tabIndex = j === n - 1 ? 0 : -1;
+      });
+    }
+    [].forEach.call(rateBox.children, function (b, j) { b.tabIndex = j === 0 ? 0 : -1; });
+    EXP.forEach(function (e, j) {
+      var l = el('label'), inp = el('input'), sp = el('span', '', e.k);
+      inp.type = 'radio'; inp.name = 'rvExp'; inp.value = e.k; if (j === 0) inp.id = 'rvExp0';
+      l.appendChild(inp); l.appendChild(sp); $('rvExp').appendChild(l);
+    });
+    (function months() {
+      var sel = $('rvWhen'), d = new Date(); d.setDate(1);
+      for (var i = 0; i < 18; i++) {
+        var o = el('option', '', d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }));
+        o.value = d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+        sel.appendChild(o); d.setMonth(d.getMonth() - 1);
+      }
+      var e = el('option', '', 'Earlier'); e.value = ''; sel.appendChild(e);
+    })();
+
+    function openWrite(from) {
+      var was = form.classList.contains('closed');
+      form.classList.remove('closed');
+      form.hidden = false;
+      $('rvThanks').hidden = true;
+      $('rvOpen').setAttribute('aria-expanded', 'true');
+      $('rvOpen').hidden = true; $('rvOpenFine').hidden = true;
+      if (was && !still) { form.classList.remove('show'); void form.offsetWidth; form.classList.add('show'); }
+      if (from) track('review_write_open', null, { from: from });
+    }
+    $('rvOpen').addEventListener('click', function () {
+      openWrite('button');
+      form.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(function () { rateBox.children[0].focus({ preventScroll: true }); }, still ? 0 : 400);
+    });
+    function fromHash() {
+      if (location.hash !== '#write-review') return;
+      openWrite('link');
+      setTimeout(function () { form.scrollIntoView({ block: 'start' }); rateBox.children[0].focus({ preventScroll: true }); }, 60);
+    }
+    window.addEventListener('hashchange', fromHash);
+    if (document.readyState === 'complete') fromHash(); else window.addEventListener('load', fromHash);
+
+    function fail(msg, field, focusEl) {
+      $('rvErr').textContent = msg;
+      if (field) track('review_post_blocked', field);
+      if (focusEl) focusEl.focus();
+    }
+    function clearErr() { if ($('rvErr').textContent) $('rvErr').textContent = ''; }
+    form.addEventListener('input', clearErr);
+    form.addEventListener('change', clearErr);
+    rateBox.addEventListener('click', clearErr);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending) return;
+      var body = $('rvText').value.trim(), name = $('rvName').value.trim(), from = $('rvFrom').value.trim();
+      var exp = form.querySelector('input[name="rvExp"]:checked');
+      if ($('rvSite').value) return; // filled only by bots
+      if (!rate) return fail('Tap the stamps to rate it first.', 'stars', rateBox.children[0]);
+      if (body.length < 10) return fail('Write a few more words on the postcard.', 'text', $('rvText'));
+      if (!name) return fail('Add your first name.', 'name', $('rvName'));
+      if (!exp) return fail('Pick which experience it was.', 'experience', $('rvExp0'));
+      $('rvErr').textContent = '';
+      sending = true; $('rvSend').disabled = true; $('rvSend').textContent = 'Posting…';
+      var sid = null; try { sid = sessionStorage.getItem('md_session_id'); } catch (err) {}
+      fetch(SUPABASE_URL + '/rest/v1/web_reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, Prefer: 'return=minimal' },
+        body: JSON.stringify({ stars: rate, body: body.slice(0, 600), name: name.slice(0, 40), country: from.slice(0, 60) || null, experience: exp.value, trip_month: $('rvWhen').value || null, session_id: sid })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('post ' + r.status);
+        track('review_post', null, { stars: rate, experience: exp.value });
+        var pm = postmark(); pm.setAttribute('class', 'rv-posted');
+        pm.innerHTML += '<text x="39" y="37" text-anchor="middle" font-size="7.5" font-weight="700" fill="#C9551F" font-family="Urbanist, sans-serif">MORIS DIARIES</text><text x="39" y="47" text-anchor="middle" font-size="7" fill="#C9551F" font-family="Urbanist, sans-serif">POSTED</text>';
+        form.appendChild(pm);
+        if (!still) form.classList.add('sent');
+        setTimeout(function () {
+          pm.remove(); form.classList.remove('sent', 'show'); form.hidden = true; form.reset();
+          setRate(0); [].forEach.call(rateBox.children, function (b, j) { b.tabIndex = j === 0 ? 0 : -1; });
+          $('rvThanks').hidden = false; $('rvThanks').focus({ preventScroll: true });
+        }, still ? 900 : 1500);
+      }).catch(function (err) {
+        track('review_post_error', String(err && err.message || err).slice(0, 80));
+        fail('Couldn’t post it just now. Please try again in a moment.');
+      }).then(function () {
+        sending = false; $('rvSend').disabled = false; $('rvSend').textContent = 'Post it';
+      });
+    });
+    $('rvAgain').addEventListener('click', function () { openWrite(null); rateBox.children[0].focus(); });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { track('section_view', 'reviews', { count: all.length }); io.disconnect(); }
+      }, { threshold: 0.3 });
+      io.observe(wrap);
+    }
   })();
 </script>
 
