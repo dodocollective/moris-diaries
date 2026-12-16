@@ -6858,7 +6858,7 @@
   function mrz(s, n) { s = String(s || '').toUpperCase().replace(/[^A-Z0-9]+/g, '<'); while (s.length < n) s += '<'; return s.slice(0, n); }
   function coverHTML() {
     var S = G.section, n = count();
-    return '<div class="bg-id"><div class="bg-photo" role="img" aria-label="View over the west coast of Mauritius" style="background-image:url(assets/hero-2-t.jpg)"></div>' +
+    return '<div class="bg-id"><div class="bg-photo" role="img" aria-label="View over the west coast of Mauritius" style="background-image:url(assets/hero/2-t.jpg)"></div>' +
       '<div class="bg-fields">' +
       '<div class="bg-f"><span>Type</span><b>' + esc(S.kicker) + '</b></div>' +
       '<div class="bg-f"><span>Title</span><b id="bg-pt-cover">' + esc(S.title) + '</b></div>' +
