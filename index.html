@@ -1973,6 +1973,13 @@
   .nav-wa svg { width: 16px; height: 16px; fill: currentColor; }
   .nav-menu { display: none; }
   .nav-end { display: none; }
+  /* Desktop bar: one line per label; tighter pills until there is room */
+  @media (min-width: 960px) { .topbar nav a:not(.nav-wa) { white-space: nowrap; } }
+  @media (min-width: 960px) and (max-width: 1279px) { .topbar nav a:not(.nav-wa), .topbar.over nav a:not(.nav-wa) { padding: 9px 8px; } }
+  /* Reviews joins the desktop bar only where it fits on one line (phones always list it) */
+  @media (min-width: 960px) and (max-width: 1399px) {
+    .topbar nav a.nav-xl { display: none; }
+  }
   @media (max-width: 1099px) {
     .topbar nav a.nav-x { display: none; }
   }
@@ -2835,6 +2842,7 @@
       <a href="#activities">Activities</a>
       <a href="#sun-to-late">Sun to Late</a>
       <a href="#before-you-go">Before you fly</a>
+      <a href="#reviews" class="nav-x nav-xl">Reviews</a>
       <a href="#trip-concierge">Itineraries</a>
       <a href="#car-rental" class="nav-x">Car hire</a>
       <a href="#downloads">Get the App</a>
