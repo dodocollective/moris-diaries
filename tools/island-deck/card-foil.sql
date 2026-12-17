@@ -6,3 +6,4 @@
 --   insert into web_card_foil (kind, ref, tier, note) values ('hotel', 'la-pirogue', 'gold', 'partner hotel');
 --   update web_card_foil set tier = 'silver' where kind = 'hotel' and ref = 'la-pirogue';
 --   update web_card_foil set is_active = false where kind = 'hotel' and ref = 'la-pirogue';  -- back to default
+-- kind 'car': ref = rental_cars.id, e.g. insert into web_card_foil (kind, ref, tier) values ('car', '3', 'gold');

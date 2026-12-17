@@ -11,7 +11,7 @@
   var SB = 'https://uyavmmgignbwbfhzwyjl.supabase.co/rest/v1/';
   var KEY = 'sb_publishable_LIKG4Yp7PQ7oCHPzGepuBA_aBsHvsN8';
   var HDR = { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } };
-  var CARDS = '.activity-card, .pick, .sa-tiles .sa-card';
+  var CARDS = '.activity-card, .pick, .sa-tiles .sa-card, .rental-card';
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var foil = null; // { 'activity:<id>': 'gold', 'hotel:<slug>': 'silver' }
   var TIER = { gold: 'Gold card', silver: 'Silver card' };

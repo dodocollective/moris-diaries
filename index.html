@@ -6130,6 +6130,13 @@
       meta[1].textContent = TYPE_LABEL[car.type];
       meta[2].textContent = car.seats + ' seats';
       b.addEventListener('click', function () { open(car, i + 1); });
+      // Collector's Edition: the back of the card (foil comes from web_card_foil, kind car).
+      b.setAttribute('data-cx-kind', 'car');
+      if (car.id != null) b.setAttribute('data-cx-ref', String(car.id));
+      b._cx = { label: 'Car hire', title: car.name,
+        rows: [['Type', TYPE_LABEL[car.type]], ['Seats', car.seats + ' seats'], ['Gearbox', 'Automatic'], ['Rent from', 'AC Car Rental']],
+        desc: 'Pick your dates and send the request on WhatsApp. AC Car Rental confirms the car and the price with you directly.',
+        cta: 'Reserve on WhatsApp →' };
       row.appendChild(b);
     });
 
@@ -6153,7 +6160,7 @@
     wrap.hidden = false;
     }
 
-    var params = new URLSearchParams({ select: 'name,body_type,seats,image_url', order: 'sort_order.asc' });
+    var params = new URLSearchParams({ select: 'id,name,body_type,seats,image_url', order: 'sort_order.asc' });
     fetch(SUPABASE_URL + '/rest/v1/rental_cars?' + params.toString(), {
       headers: { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY }
     })
@@ -6164,7 +6171,7 @@
       .then(function (rows) {
         if (!rows.length) throw new Error('no cars');
         render(rows.filter(function (r) { return TYPE_LABEL[r.body_type]; }).map(function (r) {
-          return { name: r.name, type: r.body_type, seats: r.seats || 5, img: r.image_url || null };
+          return { id: r.id, name: r.name, type: r.body_type, seats: r.seats || 5, img: r.image_url || null };
         }));
       })
       .catch(function () { /* section stays hidden */ });
