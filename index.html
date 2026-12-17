@@ -3514,6 +3514,7 @@
 <!-- Collector's Edition theme: on by default; add ?theme=classic to see the old look -->
 <script>(function(){var q=location.search;if(!/[?&]theme=classic(?:&|$)/.test(q))document.documentElement.setAttribute('data-cx','');})();</script>
 <link rel="stylesheet" href="assets/theme/collector.css">
+<script src="assets/theme/collector.js" defer></script>
 
 </head>
 <body>
@@ -4757,6 +4758,14 @@
       }
 
       a.appendChild(body);
+      // Collector's Edition (assets/theme/collector.js): the back of the card, and its foil.
+      // Gold: one of our 8 picks. Silver: a Moris pick from a local operator.
+      a.setAttribute('data-cx-kind', 'activity');
+      a.setAttribute('data-cx-ref', activity.id);
+      a.setAttribute('data-foil', activity.pick_order != null ? 'gold' : (activity.is_trending && kind !== 'getyourguide' && kind !== 'viator' ? 'silver' : ''));
+      a._cx = { label: 'Experience', title: activity.title, id: activity.id,
+        rows: [['Price', pill.textContent], ['With', providerName(activity)], ['Where', (place || '').trim()], ['Type', type]],
+        cta: canBookDirect ? 'Book online →' : 'Reserve on WhatsApp →' };
       return a;
     }
 
@@ -5094,7 +5103,7 @@
     // client-side from this one fetch, so an activity can appear in Trending and in its
     // provider's row at the same time — that's expected, same as any streaming watchlist.
     var params = new URLSearchParams({
-      select: 'id,title,category,adult_price,url,external_booking,contact_phone,contact_name,badge_label,is_trending,posts(file,filetype,posterFile,points_of_interest(name)),providers(name,phone)',
+      select: 'id,title,category,adult_price,url,external_booking,contact_phone,contact_name,badge_label,is_trending,pick_order,posts(file,filetype,posterFile,points_of_interest(name)),providers(name,phone)',
       order: 'is_trending.desc,created_at.desc',
       limit: '200'
     });
@@ -5329,6 +5338,14 @@
       b.appendChild(el('div', 'sa-for', h.moods.map(function (m) { return MOOD_SHORT[m]; }).filter(Boolean).join(' · ')));
       b.appendChild(el('span', 'sa-cta' + (t.channel === 'link' ? '' : ' alt'), t.cta));
       a.appendChild(b);
+      // Collector's Edition: the back of the card (foil comes from web_card_foil).
+      a.setAttribute('data-cx-kind', 'hotel');
+      a.setAttribute('data-cx-ref', h.id);
+      a._cx = { label: 'Hotel', title: h.name,
+        rows: [['Coast', SHORES[h.area.shore][0] + ', ' + SHORES[h.area.shore][1].toLowerCase()], ['Area', h.area.label],
+          ['Best for', h.moods.map(function (m) { return MOOD_SHORT[m]; }).filter(Boolean).join(', ')],
+          ['Guests say', h.score ? h.score.toFixed(1) + (h.src ? ' on ' + h.src : '') : ''], ['Book on', t.partner]],
+        cta: t.cta };
       return a;
     }
 
@@ -5893,6 +5910,12 @@
       el.querySelector('.pick-cat').textContent = CATEGORY_LABEL[p.category] || 'Experience';
       el.querySelector('.pick-title').textContent = p.name;
       el.querySelector('.pick-meta').textContent = p.meta;
+      // Collector's Edition: our picks are the gold cards.
+      el.setAttribute('data-cx-kind', 'pick');
+      el.setAttribute('data-foil', 'gold');
+      el._cx = { label: 'Our pick', title: p.name, desc: p.desc,
+        rows: [['With', p.provider], ['Length', p.length], ['Meet at', p.meet], ['Type', CATEGORY_LABEL[p.category] || 'Experience']],
+        cta: 'Reserve on WhatsApp →' };
       el.addEventListener('click', function (e) {
         if (duo()) { e.preventDefault(); fill(p, n + 1, el); track('pick_open', p.title, { position: n + 1, view: 'page' }); return; }
         if (!sheet || !sheet.showModal) return; // no <dialog>: the wa.me link does the job

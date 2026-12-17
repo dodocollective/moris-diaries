@@ -1,0 +1,8 @@
+-- Collector's Edition: set a card's foil on the website (migration web_card_foil, applied).
+-- Defaults with no row: gold = our 8 picks (activities.pick_order), silver = Moris picks
+-- (is_trending) from local operators, plain = the rest. A row here wins over the default.
+-- kind 'activity': ref = activities.id   kind 'hotel': ref = web_stays.slug
+-- Examples:
+--   insert into web_card_foil (kind, ref, tier, note) values ('hotel', 'la-pirogue', 'gold', 'partner hotel');
+--   update web_card_foil set tier = 'silver' where kind = 'hotel' and ref = 'la-pirogue';
+--   update web_card_foil set is_active = false where kind = 'hotel' and ref = 'la-pirogue';  -- back to default
