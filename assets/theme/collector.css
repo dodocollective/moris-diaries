@@ -1,0 +1,254 @@
+/* =====================================================================
+   Moris Diaries — "Collector's Edition" theme
+   The site as a traveller's kit: passport paper, foil-edged collector
+   cards, postage-stamp prices, postmarked hotels, ticket-stub buttons.
+   Same layout and markup; only the look changes. Everything is scoped
+   to html[data-cx] so ?theme=classic shows the old look side by side.
+   ===================================================================== */
+
+html[data-cx] {
+  --ink: #FBF5E8;            /* page: warm passport paper (was pale aqua) */
+  --card: #FFFDF7;           /* surfaces: cream card stock */
+  --aqua-soft: #F1E7CF;
+  --cx-paper: #FFFDF7;
+  --cx-paper2: #F3EAD6;
+  --cx-leather: #184A4F;
+  --cx-leather2: #0F3A3F;
+  --cx-foil: #E3C27E;
+  --cx-foil2: #B8893A;
+  --cx-postal: #1F5E8C;
+  --cx-wax: #A83F12;
+  --cx-line: rgba(16,38,46,0.12);
+  --lift: 0 1px 0 rgba(16,38,46,0.06), 0 16px 30px -20px rgba(60,40,10,0.45);
+  --lift-hi: 0 1px 0 rgba(16,38,46,0.06), 0 30px 50px -24px rgba(60,40,10,0.55);
+}
+html[data-cx] .sl-wrap { --ink-2: #FFFDF7; }
+
+/* ---------- Paper: grain + a faint guilloché band, like the passport pages */
+html[data-cx] body::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='36'%3E%3Cg fill='none' stroke='%23B8893A' stroke-opacity='.11' stroke-width='1'%3E%3Cpath d='M0 18c30-14 90-14 120 0s90 14 120 0'/%3E%3Cpath d='M0 18c30 14 90 14 120 0s90-14 120 0'/%3E%3Cpath d='M0 18c30-7 90-7 120 0s90 7 120 0'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(1200px 600px at 10% -10%, rgba(133,206,209,0.16), transparent 60%),
+    radial-gradient(900px 600px at 110% 40%, rgba(227,194,126,0.14), transparent 60%);
+  background-size: 240px 36px, auto, auto;
+}
+html[data-cx] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html[data-cx] .mh-fade { background: linear-gradient(180deg, rgba(251,245,232,0) 0%, rgba(251,245,232,0.55) 62%, var(--ink) 100%); }
+html[data-cx] .row-nav-prev, html[data-cx] .row-nav-next { background: #FFFDF7 !important; }
+html[data-cx] .mo-mist { display: none; }
+
+/* ---------- Top bar: a stitched leather-tag pill */
+html[data-cx] .topbar-inner, html[data-cx] .topbar.over .topbar-inner {
+  background: rgba(255,253,247,0.92);
+  outline: 1.5px dashed rgba(184,137,58,0.55); outline-offset: -5px;
+  box-shadow: 0 14px 34px -18px rgba(60,40,10,0.5), inset 0 0 0 1px rgba(16,38,46,0.06);
+}
+html[data-cx] .topbar nav a:hover, html[data-cx] .topbar nav a:focus-visible { background: #F1E7CF; }
+
+/* ---------- Hero plan bar: a boarding pass */
+@media (min-width: 960px) {
+  html[data-cx] .mh-plan {
+    background: linear-gradient(180deg, var(--cx-leather), var(--cx-leather2)) !important;
+    outline: 1.5px dashed rgba(227,194,126,0.55); outline-offset: -6px;
+    box-shadow: 0 22px 50px -18px rgba(6,30,40,0.6) !important;
+  }
+  html[data-cx] .mh-plan a:not(.go) { color: #F6EBD3 !important; }
+  html[data-cx] .mh-plan a:not(.go) small { color: rgba(246,235,211,0.72) !important; }
+  html[data-cx] .mh-plan a:not(.go):hover, html[data-cx] .mh-plan a:not(.go):focus-visible { background: rgba(255,253,247,0.1) !important; }
+  html[data-cx] .mh-plan a .ic { background: rgba(227,194,126,0.2) !important; }
+  html[data-cx] .mh-plan a.go { position: relative; border-radius: 10px; background: var(--clay);
+    -webkit-mask: radial-gradient(circle 7px at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 7px at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat; }
+  html[data-cx] .mh-plan a.go::before { content: ''; position: absolute; left: 12px; top: 8px; bottom: 8px; border-left: 2px dashed rgba(255,255,255,0.45); }
+  html[data-cx] .mh-plan a.go .ic { margin-left: 10px; }
+}
+
+/* ---------- Section eyebrows: inked rubber stamps */
+html[data-cx] .module-eyebrow {
+  width: fit-content; margin-inline: auto; padding: 5px 14px 3px;
+  border: 2px solid currentColor; border-radius: 7px;
+  box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3px currentColor;
+  rotate: -2deg; letter-spacing: .02em;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='60'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
+}
+html[data-cx] .sa-head .module-eyebrow, html[data-cx] .sl-wrap .module-eyebrow { margin-left: 2px; }
+
+/* =====================================================================
+   COLLECTOR CARDS — activities, picks and hotels
+   A cream card-stock border, a hairline of gold, holographic foil that
+   follows the cursor, and they're dealt onto the page as you scroll.
+   ===================================================================== */
+html[data-cx] .activity-card:not(.skeleton),
+html[data-cx] .pick,
+html[data-cx] .sa-tiles .sa-card {
+  border: 7px solid var(--cx-paper);
+  border-radius: 18px;
+  background: var(--cx-paper);
+  box-shadow: 0 0 0 1px rgba(16,38,46,0.1), 0 2px 0 1px rgba(184,137,58,0.18), 0 22px 36px -22px rgba(40,25,5,0.7);
+}
+html[data-cx] .activity-card:not(.skeleton):hover, html[data-cx] .pick:hover, html[data-cx] .sa-tiles .sa-card:hover {
+  box-shadow: 0 0 0 1px rgba(184,137,58,0.5), 0 2px 0 1px rgba(184,137,58,0.3), 0 34px 50px -24px rgba(40,25,5,0.8);
+}
+/* gold hairline just inside the border */
+html[data-cx] .activity-card:not(.skeleton)::after,
+html[data-cx] .pick::after,
+html[data-cx] .sa-tiles .sa-card::after {
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1px rgba(227,194,126,0.75), inset 0 0 0 3px rgba(255,253,247,0.18);
+}
+
+/* holo foil: reuses the site's pointer vars (--gx/--gy) */
+html[data-cx] .mo-glint {
+  mix-blend-mode: color-dodge;
+  background:
+    radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.55), rgba(255,255,255,0) 38%),
+    linear-gradient(115deg, rgba(255,255,255,0) 18%, rgba(255,214,150,0.55) calc(var(--gx, 50%) - 14%), rgba(140,230,220,0.55) var(--gx, 50%), rgba(255,170,205,0.5) calc(var(--gx, 50%) + 12%), rgba(255,255,255,0) 82%) !important;
+}
+html[data-cx] .mo-tilt .mo-glint { opacity: .75; }
+
+/* deal-in: cards fly in from the deck instead of the mist wipe */
+html[data-cx].mo .mo-wait { clip-path: none; opacity: 0; translate: 0 46px; rotate: -5deg; scale: .94; }
+html[data-cx].mo .mo-in { animation: cx-deal .85s cubic-bezier(.2,1.25,.35,1) backwards; animation-delay: var(--d, 0ms); }
+@keyframes cx-deal {
+  from { opacity: 0; translate: 0 46px; rotate: -5deg; scale: .94; }
+  55% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+}
+/* one foil sweep as each card lands — the hook on phones, where there's no hover */
+html[data-cx] .activity-card:not(.skeleton)::before,
+html[data-cx] .pick::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: 11px; opacity: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,226,170,0.65) 45%, rgba(160,235,228,0.6) 50%, rgba(255,190,215,0.55) 55%, transparent 65%);
+  background-size: 300% 100%; mix-blend-mode: color-dodge;
+}
+html[data-cx].mo .mo-in::before { animation: cx-sweep 1.3s ease-out .35s backwards; animation-delay: calc(var(--d, 0ms) + 350ms); }
+@keyframes cx-sweep { 0% { opacity: 1; background-position: 100% 0; } 85% { opacity: 1; } 100% { opacity: 0; background-position: 0 0; } }
+
+/* ----- price / number: perforated postage stamps */
+html[data-cx] .activity-pill,
+html[data-cx] .pick-num {
+  padding: 7px 10px 6px; border-radius: 0;
+  background: var(--cx-paper); color: #10262E;
+  font: 800 11px/1.15 'Urbanist', 'Inter', sans-serif; letter-spacing: .02em;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  rotate: -3deg; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.28));
+  -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - 6px) calc(100% - 6px) no-repeat, radial-gradient(circle 2.3px, #0000 92%, #000) -3px -3px / 6px 6px round;
+          mask: linear-gradient(#000 0 0) center / calc(100% - 6px) calc(100% - 6px) no-repeat, radial-gradient(circle 2.3px, #0000 92%, #000) -3px -3px / 6px 6px round;
+}
+html[data-cx] .pick-num { font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; padding: 7px 11px 6px; }
+html[data-cx] .activity-pill::before { content: '◆ '; color: var(--clay); font-size: 8px; vertical-align: 1px; }
+
+/* ----- badges: gold foil ribbons */
+html[data-cx] .activity-flag,
+html[data-cx] .pick-cat {
+  border-radius: 3px; padding: 5px 9px 4px;
+  background: linear-gradient(100deg, #B8893A, #F3DDA6 38%, #E3C27E 55%, #B8893A 100%);
+  color: #3B2A0B; text-shadow: 0 1px 0 rgba(255,255,255,0.35);
+  box-shadow: 0 3px 8px -3px rgba(0,0,0,0.5);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 50%, 100% 100%, 0 100%);
+  padding-right: 14px;
+}
+html[data-cx] .activity-chip {
+  background: rgba(255,253,247,0.16); color: #FFF6E3;
+  box-shadow: inset 0 0 0 1px rgba(255,253,247,0.55);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+html[data-cx] .activity-title, html[data-cx] .pick-title, html[data-cx] .sa-tiles .sa-nm {
+  font-family: 'Fraunces', serif; font-weight: 600; letter-spacing: -0.005em;
+}
+html[data-cx] .activity-save { background: var(--cx-paper); box-shadow: 0 0 0 1px rgba(184,137,58,0.4), 0 4px 12px -4px rgba(0,0,0,0.45); }
+
+/* ----- hotels: postmarked postcards with a wax-seal score */
+html[data-cx] .sa-tiles .sa-ar {
+  border-radius: 3px; padding: 6px 10px 5px;
+  background: var(--cx-paper); color: var(--cx-postal);
+  font: 800 9.5px/1.2 'Urbanist', 'Inter', sans-serif; letter-spacing: .05em; text-transform: uppercase; max-width: calc(100% - 30px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: inset 0 0 0 1.5px var(--cx-postal), inset 0 0 0 3.5px var(--cx-paper), inset 0 0 0 4.5px rgba(31,94,140,0.5), 0 4px 10px -4px rgba(0,0,0,0.4);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  rotate: -2.5deg; transform-origin: 0 50%;
+}
+html[data-cx] .sa-tiles .sa-ar b { color: var(--clay); }
+/* cancellation waves running off the postmark */
+html[data-cx] .sa-tiles .sa-card::before {
+  content: ''; position: absolute; z-index: 2; pointer-events: none; left: 46%; top: 16px; width: 54%; height: 26px; opacity: .8;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='26'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.75' stroke-width='1.6'%3E%3Cpath d='M0 5c7.5-5 22.5-5 30 0s22.5 5 30 0'/%3E%3Cpath d='M0 13c7.5-5 22.5-5 30 0s22.5 5 30 0'/%3E%3Cpath d='M0 21c7.5-5 22.5-5 30 0s22.5 5 30 0'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 60px 26px repeat-x;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 30%, #000 60%, transparent); mask: linear-gradient(90deg, transparent, #000 30%, #000 60%, transparent);
+}
+html[data-cx] .sa-tiles .sa-score {
+  width: 44px; height: 44px; padding: 0; display: grid; place-items: center; right: 10px; top: 10px;
+  border-radius: 47% 53% 50% 48% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 34% 30%, #E58250, #B4461A 55%, #86300C 100%);
+  color: #FFF1DE; font: 700 14px/1 'Fraunces', serif; text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+  box-shadow: 0 0 0 3px rgba(168,63,18,0.35), inset 0 -3px 6px rgba(0,0,0,0.3), inset 0 2px 3px rgba(255,220,190,0.4), 0 8px 14px -6px rgba(0,0,0,0.6);
+  rotate: 8deg;
+}
+
+/* ----- buttons on photo cards: ticket stubs with side notches */
+html[data-cx] .sa-tiles .sa-cta,
+html[data-cx] .pick-reserve {
+  border-radius: 8px; position: relative;
+  -webkit-mask: radial-gradient(circle 6px at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle 6px at 0 50%, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 50%, #0000 96%, #000) right / 51% 100% no-repeat;
+  outline: 1px dashed rgba(16,38,46,0.28); outline-offset: -4px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 8px; padding-right: 8px; font-size: 12px; letter-spacing: -0.01em;
+}
+html[data-cx] .sa-tiles .sa-cta { background: var(--cx-paper); color: #10262E; }
+html[data-cx] .sa-tiles .sa-card:hover .sa-cta { background: var(--cx-foil); color: #3B2A0B; }
+html[data-cx] .pick-reserve { outline-color: rgba(11,42,26,0.35); }
+
+/* =====================================================================
+   PAPER SURFACES — sunset spots, deals, car hire, forms
+   ===================================================================== */
+/* sunset spots: admit-one tickets */
+html[data-cx] .sl-card {
+  position: relative; border-radius: 14px; overflow: visible;
+  background: var(--cx-paper) linear-gradient(90deg, var(--clay) 0 5px, transparent 5px) no-repeat;
+  box-shadow: 0 0 0 1px var(--cx-line), var(--lift);
+}
+html[data-cx] .sl-card::before {
+  content: 'ADMIT ONE'; position: absolute; right: 14px; top: 13px;
+  font: 800 8.5px/1 'Urbanist', sans-serif; letter-spacing: .22em; color: rgba(16,38,46,0.35);
+}
+html[data-cx] .sl-name { font-weight: 500; }
+html[data-cx] .sl-acts { position: relative; margin-top: 12px; padding-top: 14px; border-top: 1.5px dashed rgba(16,38,46,0.22); }
+html[data-cx] .sl-acts::before, html[data-cx] .sl-acts::after {
+  content: ''; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--cx-line);
+}
+html[data-cx] .sl-acts::before { left: -26px; }
+html[data-cx] .sl-acts::after { right: -26px; }
+html[data-cx] .sl-stops { background: var(--cx-paper); }
+
+/* everything else that was a white card is now card stock */
+html[data-cx] .card, html[data-cx] .deal, html[data-cx] .flights-bar, html[data-cx] .sa-rc, html[data-cx] .sa-gm,
+html[data-cx] .stay-card, html[data-cx] .collection-tile, html[data-cx] .sa-pop {
+  box-shadow: 0 0 0 1px var(--cx-line), var(--lift);
+}
+html[data-cx] .itin-form {
+  outline: 1.5px dashed rgba(184,137,58,0.5); outline-offset: -9px;
+  box-shadow: 0 0 0 1px var(--cx-line), var(--lift-hi);
+  background: var(--cx-paper) linear-gradient(180deg, rgba(227,194,126,0.14), rgba(227,194,126,0) 90px);
+}
+/* collection tiles: luggage labels — card stock, a gold stitch, no aqua wash */
+html[data-cx] .collection-tile .bg { opacity: .25; filter: sepia(.6) saturate(.8); }
+html[data-cx] .collection-tile { outline: 1.5px dashed rgba(184,137,58,0.45); outline-offset: -6px; }
+html[data-cx] .collection-tile.active { box-shadow: 0 0 0 2px var(--cx-foil), var(--lift-hi); }
+html[data-cx] .chip:not(:has(input:checked)), html[data-cx] .sa-modes { background: var(--cx-paper); }
+
+/* phones: thinner card stock so the two-up grid keeps its room */
+@media (max-width: 639px) {
+  html[data-cx] .activity-card:not(.skeleton), html[data-cx] .pick, html[data-cx] .sa-tiles .sa-card { border-width: 5px; border-radius: 15px; }
+  html[data-cx] .activity-card:not(.skeleton)::after, html[data-cx] .pick::after, html[data-cx] .sa-tiles .sa-card::after,
+  html[data-cx] .activity-card:not(.skeleton)::before, html[data-cx] .pick::before { border-radius: 10px; }
+  html[data-cx] .sa-tiles .sa-cta, html[data-cx] .pick-reserve { font-size: 10.5px; padding: 9px 6px; letter-spacing: -0.02em; }
+  html[data-cx] .sa-tiles .sa-ar { font-size: 8.5px; letter-spacing: .03em; }
+  html[data-cx] .module-eyebrow { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-cx] .activity-card::before, html[data-cx] .pick::before { display: none; }
+}
