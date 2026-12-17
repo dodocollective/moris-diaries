@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path');
 const L = require('./lib');
 const { SUITS, RANKN, g, ARROW, WA, esc, URL, mapSVG, cardHTML, backHTML } = L;
-const DECK = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'deck', 'content.json'), 'utf8')).cards;
+const DECK = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'island-deck', 'content.json'), 'utf8')).cards;
 const deckCard = slug => { const c = DECK.find(x => x.slug === slug); if (!c) throw new Error('no deck card ' + slug); return { slug, title: c.title, name: c.suit === 'joker' ? c.title : RANKN[c.rank] + ' of ' + SUITS[c.suit].n, suit: c.suit }; };
 
 const PCSS = `
