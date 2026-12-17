@@ -3354,6 +3354,14 @@
 .dk-gyg { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--dk-muted); }
 .dk-code { font: 800 11.5px/1 ui-monospace, Consolas, monospace; letter-spacing: .06em; padding: 6px 8px; border-radius: 6px; border: 1.5px dashed var(--dk-clay); color: var(--dk-clay); background: transparent; cursor: pointer; }
 .dk-xlink { font-size: 13px; font-weight: 700; }
+.dk-addons { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+.dk-addon { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 14px 16px 14px 12px; border-radius: 16px; border: 1.5px dashed color-mix(in srgb, var(--sc) 45%, transparent); background: color-mix(in srgb, var(--sc) 5%, var(--dk-sheet)); }
+.dk-addon-plus { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 800 20px/1 'Urbanist', sans-serif; color: var(--sc); box-shadow: inset 0 0 0 2px var(--sc); }
+.dk-addon h5 { font: 600 16.5px/1.3 'Fraunces', serif; color: var(--dk-ink); margin: 4px 0 0; }
+.dk-addon p { font-size: 14px; line-height: 1.5; color: var(--dk-dim); margin-top: 4px; text-wrap: pretty; }
+.dk-addon-meta { font-size: 12.5px; color: var(--dk-muted); margin-top: 4px; }
+.dk-addon-meta:empty { display: none; }
+.dk-addon .dk-book { margin-top: 8px; }
 .dk-secret { position: relative; margin-top: 6px; border-radius: 16px; overflow: hidden; min-height: 96px; background: var(--dk-sheet2); border: 1.5px solid var(--dk-line); }
 .dk-secret-in { padding: 16px 16px 16px 54px; position: relative; }
 .dk-secret-in::before { content: '🤫'; position: absolute; left: 14px; top: 14px; font-size: 26px; }
@@ -8463,13 +8471,17 @@
     function get(path) { return fetch(SUPABASE_URL + '/rest/v1/' + path, h).then(function (r) { if (!r.ok) throw new Error('deck ' + r.status); return r.json(); }); }
     return Promise.all([
       get('web_deck_cards?select=*&is_active=eq.true&order=sort_order.asc'),
-      get('web_deck_stops?select=card_slug,sort_order,time_label,title,body,place_name,lat,lng,is_approx,link_url,activity:activities(title,url,adult_price,provider:providers(name))&is_active=eq.true&order=sort_order.asc')
-    ]).then(function (r) { return fromRows(r[0], r[1]); });
+      get('web_deck_stops?select=card_slug,sort_order,time_label,title,body,place_name,lat,lng,is_approx,link_url,activity:activities(title,url,adult_price,provider:providers(name))&is_active=eq.true&order=sort_order.asc'),
+      // add-ons are extras: if they fail to load, the deck still works without them
+      get('web_deck_addons?select=card_slug,note,sort_order,activity:activities(title,url,adult_price,provider:providers(name))&is_active=eq.true&order=sort_order.asc').catch(function () { return []; })
+    ]).then(function (r) { return fromRows(r[0], r[1], r[2]); });
   }
+  function actOf(a) { return a ? { title: a.title, provider: a.provider && a.provider.name || '', url: a.url || null, price: a.adult_price || null } : null; }
   // Supabase rows -> the same shape as content.json
-  function fromRows(cards, stops) {
-    var by = {};
+  function fromRows(cards, stops, addons) {
+    var by = {}, adds = {};
     (stops || []).forEach(function (s) { (by[s.card_slug] = by[s.card_slug] || []).push(s); });
+    (addons || []).forEach(function (x) { if (x.activity) (adds[x.card_slug] = adds[x.card_slug] || []).push({ note: x.note || '', sort_order: x.sort_order, activity: actOf(x.activity) }); });
     return {
       deck: DECK, suits: SUITS_DEF,
       cards: (cards || []).map(function (c) {
@@ -8483,9 +8495,10 @@
             return {
               sort_order: s.sort_order, time: s.time_label || '', title: s.title, body: s.body || '', place: s.place_name, lat: s.lat, lng: s.lng,
               approx: !!s.is_approx, link_url: s.link_url || null,
-              activity: a ? { title: a.title, provider: a.provider && a.provider.name || '', url: a.url || null, price: a.adult_price || null } : null
+              activity: actOf(a)
             };
-          })
+          }),
+          addons: (adds[c.slug] || []).sort(function (a, b) { return a.sort_order - b.sort_order; })
         };
       })
     };
@@ -8500,7 +8513,7 @@
   function setData(j) {
     DATA = j || {}; SUITS = Object.assign({}, SUITS_DEF, j.suits || {}); DECK = Object.assign({}, DECK, j.deck || {});
     CARDS = (j.cards || []).filter(function (c) { return c && /^[a-z0-9-]+$/.test(c.slug || '') && SUITS[c.suit]; }).map(function (c) {
-      c.best_for = c.best_for || []; c.tags = c.tags || []; c.months = c.months || []; c.pairs = c.pairs || []; c.stops = c.stops || [];
+      c.best_for = c.best_for || []; c.tags = c.tags || []; c.months = c.months || []; c.pairs = c.pairs || []; c.stops = c.stops || []; c.addons = (c.addons || []).filter(function (x) { return x && x.activity; });
       c.intensity = clamp(+c.intensity || 1, 1, 5); c.budget = clamp(+c.budget || 1, 1, 4);
       return c;
     });
@@ -9389,6 +9402,19 @@
     if (l) o += l.charAt(0) === '#' ? '<a class="dk-xlink" href="' + esc(l) + '" data-act="anchor">' + esc(anchorLabel(l)) + ' →</a>' : '<a class="dk-xlink" href="' + esc(l) + '" target="_blank" rel="noopener">' + esc(anchorLabel(l)) + ' ↗</a>';
     return '<div class="dk-book">' + o + '</div>';
   }
+  // Add-ons: optional extras the team attaches to a card (web_deck_addons). Same booking rules as stops.
+  function addonsHTML(c) {
+    if (!c.addons.length) return '';
+    return '<h4 class="dk-sec-h">Add-ons</h4><ul class="dk-addons">' + c.addons.map(function (x, k) {
+      var a = x.activity, u = safeUrl(a.url), price = rupees(a.price), gyg = u && /getyourguide\./i.test(u);
+      var btn = u ? '<a class="dk-btn dk-btn-book" href="' + esc(u) + '" target="_blank" rel="noopener sponsored" data-act="addon" data-k="' + k + '" data-slug="' + esc(c.slug) + '">Book' + (a.provider && !gyg ? ' with ' + esc(a.provider) : gyg ? ' on GetYourGuide' : '') + ' ↗</a>' :
+        '<a class="dk-btn dk-btn-ask" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Hi Moris Diaries! I\'m looking at the Island Deck card "' + c.title + '" and would like to add "' + a.title + '"' + (a.provider ? ' (' + a.provider + ')' : '') + '.') + '" target="_blank" rel="noopener" data-act="addon" data-k="' + k + '" data-slug="' + esc(c.slug) + '">' + ICON.wa + 'Ask the team</a>';
+      return '<li class="dk-addon"><span class="dk-addon-plus" aria-hidden="true">+</span><div class="dk-addon-b"><h5>' + esc(a.title) + '</h5>' +
+        (x.note ? '<p>' + esc(x.note) + '</p>' : '') +
+        '<div class="dk-addon-meta">' + [a.provider && !gyg ? esc(a.provider) : '', price ? 'from ' + price : ''].filter(Boolean).join(' · ') + '</div>' +
+        '<div class="dk-book">' + btn + (gyg ? '<span class="dk-gyg">5% off in the GYG app with code <button type="button" class="dk-b dk-code" data-act="code" aria-label="Copy code ' + esc(DECK.gyg_code) + '">' + esc(DECK.gyg_code) + '</button></span>' : '') + '</div></div></li>';
+    }).join('') + '</ul>';
+  }
   function mapHTML(c, forPrint) {
     var pins = pinsOf(c), route = routeOf(c), id = 'dk-m' + uid();
     var vb;
@@ -9458,7 +9484,7 @@
       '<header class="dk-d-head"><div class="dk-d-kick">' + kick + '</div><h3 id="dk-d-t" tabindex="-1">' + esc(c.title) + '</h3><p class="dk-d-hook">' + esc(c.hook) + '</p><div class="dk-facts">' + facts + '</div></header>' +
       '<div class="dk-d-grid"><div class="dk-d-side"><div class="dk-map" id="dk-map">' + mapHTML(c) + '</div>' + months + (c.season ? '<p class="dk-season">' + esc(c.season) + '</p>' : '') + '</div>' +
       '<div class="dk-d-main">' + (c.intro ? '<p class="dk-intro">' + esc(c.intro) + '</p>' : '') +
-      '<h4 class="dk-sec-h">The day</h4><ol class="dk-tl">' + stops + '</ol>' +
+      '<h4 class="dk-sec-h">The day</h4><ol class="dk-tl">' + stops + '</ol>' + addonsHTML(c) +
       (secret ? '<h4 class="dk-sec-h">Scratch for the local secret</h4>' + secret : '') + rain +
       (pairs.length ? '<h4 class="dk-sec-h">Pairs well with</h4><div class="dk-pairs" id="dk-pairs"><span class="dk-mdeck" aria-hidden="true">' + backCard() + '</span>' + pairs.map(function (p) {
         return '<div class="dk-pair">' + cardBtn(p, 'open') + (S.hand.indexOf(p.slug) >= 0 ? '<span class="dk-pair-add">In your hand</span>' : '<button type="button" class="dk-b dk-pair-add" data-act="add-d" data-slug="' + esc(p.slug) + '">+ Add to my days</button>') + '</div>';
@@ -9763,7 +9789,8 @@
           var a = st.activity, u = a && safeUrl(a.url), bk = a ? (u ? 'Book: ' + esc(a.title) + (a.provider ? ' (' + esc(a.provider) + ')' : '') + (rupees(a.price) ? ', listed from ' + rupees(a.price) : '') + ' · ' + esc(u.replace(/\?.*$/, '')) : 'Ask the team on WhatsApp +44 7507 822532: ' + esc(a.title) + (a.provider ? ' (' + esc(a.provider) + ')' : '')) : 'Just turn up';
           return '<div class="dk-pp-stop"><b>' + esc(st.time || '') + '</b><div><h4>' + esc(st.title) + '</h4>' + (st.body ? '<p>' + esc(st.body) + '</p>' : '') + (st.place ? '<p>📍 ' + esc(st.place) + '</p>' : '') + '<p class="dk-pp-bk">' + bk + '</p></div></div>';
         }).join('') +
-        (c.secret ? '<div class="dk-pp-tip"><b>Local secret.</b> ' + esc(c.secret) + '</div>' : '') + (c.rain ? '<div class="dk-pp-tip" style="border-color:#3F6E9C"><b>If it rains.</b> ' + esc(c.rain) + '</div>' : '') + '</div></section>';
+        (c.secret ? '<div class="dk-pp-tip"><b>Local secret.</b> ' + esc(c.secret) + '</div>' : '') + (c.rain ? '<div class="dk-pp-tip" style="border-color:#3F6E9C"><b>If it rains.</b> ' + esc(c.rain) + '</div>' : '') +
+        (c.addons.length ? '<div class="dk-pp-tip"><b>Add-ons.</b> ' + c.addons.map(function (x) { var a = x.activity; return esc(a.title) + (a.provider ? ' (' + esc(a.provider) + (rupees(a.price) ? ', from ' + rupees(a.price) : '') + ')' : ''); }).join(' · ') + '</div>' : '') + '</div></section>';
     });
     var todo = [];
     S.hand.forEach(function (s, i) {
@@ -9811,6 +9838,7 @@
       case 'code': copyText(DECK.gyg_code).then(function () { toast('Code ' + DECK.gyg_code + ' copied'); }); break;
       case 'book': track('deck_book_click', slug, { provider: t.getAttribute('data-prov') || '' }); break;
       case 'ask': track('deck_ask_team', slug, { provider: t.getAttribute('data-prov') || '' }); break;
+      case 'addon': { var ad = BY[slug] && BY[slug].addons[+t.getAttribute('data-k')]; if (ad) track('deck_addon_click', slug, { activity: ad.activity.title, provider: ad.activity.provider, type: safeUrl(ad.activity.url) ? 'book' : 'ask' }); break; }
       case 'anchor': closeCard(); break;
       case 'pdf': track('itinerary_download', ROUTES[i] && ROUTES[i].track); break;
       case 'route': {
@@ -9855,7 +9883,7 @@
   root.addEventListener('click', function (e) {
     var t = e.target.closest('[data-act]'); if (!t || !root.contains(t)) return;
     var a = t.getAttribute('data-act');
-    if (t.tagName === 'A' && /^(book|ask|wa|story-dl|pdf|route)$/.test(a)) { act(t, e); return; } // let the link open
+    if (t.tagName === 'A' && /^(book|ask|addon|wa|story-dl|pdf|route)$/.test(a)) { act(t, e); return; } // let the link open
     if (t.tagName === 'A' && a === 'anchor') { act(t, e); return; }
     e.preventDefault(); act(t, e);
   });
