@@ -8380,6 +8380,9 @@
   var SUPABASE_URL = 'https://uyavmmgignbwbfhzwyjl.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_LIKG4Yp7PQ7oCHPzGepuBA_aBsHvsN8';
   var WA_NUMBER = '447507822532';
+  // Providers we book for people ourselves: their activities always go to the team on WhatsApp, never a direct link.
+  var WA_ONLY = /^blue safari$/i;
+  function waOnly(x) { if (x && x.activity && WA_ONLY.test(x.activity.provider || '')) x.activity.url = null; return x; }
   var STORE = 'dk_deck_v1';
   var SITE = 'morisdiaries.com';
   var LONG_KM = 35;
@@ -8513,7 +8516,7 @@
   function setData(j) {
     DATA = j || {}; SUITS = Object.assign({}, SUITS_DEF, j.suits || {}); DECK = Object.assign({}, DECK, j.deck || {});
     CARDS = (j.cards || []).filter(function (c) { return c && /^[a-z0-9-]+$/.test(c.slug || '') && SUITS[c.suit]; }).map(function (c) {
-      c.best_for = c.best_for || []; c.tags = c.tags || []; c.months = c.months || []; c.pairs = c.pairs || []; c.stops = c.stops || []; c.addons = (c.addons || []).filter(function (x) { return x && x.activity; });
+      c.best_for = c.best_for || []; c.tags = c.tags || []; c.months = c.months || []; c.pairs = c.pairs || []; c.stops = c.stops || []; c.addons = (c.addons || []).filter(function (x) { return x && x.activity; }); c.stops.forEach(waOnly); c.addons.forEach(waOnly);
       c.intensity = clamp(+c.intensity || 1, 1, 5); c.budget = clamp(+c.budget || 1, 1, 4);
       return c;
     });
