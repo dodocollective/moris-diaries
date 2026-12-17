@@ -3359,6 +3359,18 @@
 .dk-addon-plus { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 800 20px/1 'Urbanist', sans-serif; color: var(--sc); box-shadow: inset 0 0 0 2px var(--sc); }
 .dk-addon h5 { font: 600 16.5px/1.3 'Fraunces', serif; color: var(--dk-ink); margin: 4px 0 0; }
 .dk-addon p { font-size: 14px; line-height: 1.5; color: var(--dk-dim); margin-top: 4px; text-wrap: pretty; }
+.dk-addons-hint { font-size: 13px; color: var(--dk-muted); margin: -4px 0 10px; }
+.dk-addon.dk-on { border-style: solid; border-color: var(--sc); background: color-mix(in srgb, var(--sc) 11%, var(--dk-sheet)); }
+.dk-addon.dk-on .dk-addon-plus { background: var(--sc); color: #fff; }
+.dk-book .dk-xadd { background: var(--dk-sheet); border-color: var(--sc); color: var(--sc); font-weight: 800; }
+.dk-book .dk-xadd[aria-pressed="true"] { background: color-mix(in srgb, var(--sc) 14%, var(--dk-sheet)); }
+.dk-xtras { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-width: 190px; }
+.dk-daylist .dk-xtras { max-width: none; justify-content: flex-start; margin: 5px 0 2px 46px; }
+.dk-xtra { display: inline-flex; align-items: center; max-width: 100%; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.24); color: #F6EEDC; font-size: 11.5px; font-weight: 700; }
+.dk-xtra-t { display: block; min-width: 0; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 2px 4px 10px; color: inherit; }
+.dk-daylist .dk-xtra-t { max-width: 230px; }
+.dk-xtra-x { width: 26px; height: 26px; flex: none; display: grid; place-items: center; font-size: 15px; line-height: 1; color: inherit; opacity: .75; border-radius: 50%; }
+.dk-xtra-x:hover { opacity: 1; background: rgba(255,255,255,.14); }
 .dk-addon-meta { font-size: 12.5px; color: var(--dk-muted); margin-top: 4px; }
 .dk-addon-meta:empty { display: none; }
 .dk-addon .dk-book { margin-top: 8px; }
@@ -8465,7 +8477,7 @@
   };
 
   /* ---------------------------------------------------------------- data */
-  var DATA = null, CARDS = [], BY = {}, SUITS = SUITS_DEF, DECK = { title: 'The Island Deck', gyg_code: 'MAURITIUSEDITS5' };
+  var DATA = null, CARDS = [], BY = {}, ADDID = {}, SUITS = SUITS_DEF, DECK = { title: 'The Island Deck', gyg_code: 'MAURITIUSEDITS5' };
   function load() {
     if (!USE_SUPABASE) {
       try { return Promise.resolve(JSON.parse($('dkData').textContent)); } catch (e) { return Promise.reject(e); }
@@ -8476,7 +8488,7 @@
       get('web_deck_cards?select=*&is_active=eq.true&order=sort_order.asc'),
       get('web_deck_stops?select=card_slug,sort_order,time_label,title,body,place_name,lat,lng,is_approx,link_url,activity:activities(title,url,adult_price,provider:providers(name))&is_active=eq.true&order=sort_order.asc'),
       // add-ons are extras: if they fail to load, the deck still works without them
-      get('web_deck_addons?select=card_slug,note,sort_order,activity:activities(title,url,adult_price,provider:providers(name))&is_active=eq.true&order=sort_order.asc').catch(function () { return []; })
+      get('web_deck_addons?select=id,card_slug,note,sort_order,activity:activities(title,url,adult_price,provider:providers(name))&is_active=eq.true&order=sort_order.asc').catch(function () { return []; })
     ]).then(function (r) { return fromRows(r[0], r[1], r[2]); });
   }
   function actOf(a) { return a ? { title: a.title, provider: a.provider && a.provider.name || '', url: a.url || null, price: a.adult_price || null } : null; }
@@ -8484,7 +8496,7 @@
   function fromRows(cards, stops, addons) {
     var by = {}, adds = {};
     (stops || []).forEach(function (s) { (by[s.card_slug] = by[s.card_slug] || []).push(s); });
-    (addons || []).forEach(function (x) { if (x.activity) (adds[x.card_slug] = adds[x.card_slug] || []).push({ note: x.note || '', sort_order: x.sort_order, activity: actOf(x.activity) }); });
+    (addons || []).forEach(function (x) { if (x.activity) (adds[x.card_slug] = adds[x.card_slug] || []).push({ id: x.id, note: x.note || '', sort_order: x.sort_order, activity: actOf(x.activity) }); });
     return {
       deck: DECK, suits: SUITS_DEF,
       cards: (cards || []).map(function (c) {
@@ -8521,6 +8533,7 @@
       return c;
     });
     BY = {}; CARDS.forEach(function (c) { BY[c.slug] = c; });
+    ADDID = {}; CARDS.forEach(function (c) { c.addons.forEach(function (x) { if (x.id != null) ADDID[x.id] = c.slug; }); });
   }
 
   /* ---------------------------------------------------------------- geography: the real coastline, in 10 m units */
@@ -8615,15 +8628,29 @@
   var store = { c: {}, s: {}, hand: null, rules: null };
   try { var sv = JSON.parse(localStorage.getItem(STORE) || '{}'); if (sv && typeof sv === 'object') { store.c = sv.c || {}; store.s = sv.s || {}; store.hand = sv.hand || null; store.rules = sv.rules || null; } } catch (e) {}
   function save() { try { localStorage.setItem(STORE, JSON.stringify(store)); } catch (e) {} }
-  var S = { mode: 'home', hand: [], pocket: ['grey-day', 'after-dark'], from: '', title: '', note: '', team: false, code: '', ranked: null, tried: [], rules: null };
+  var S = { mode: 'home', extras: {}, hand: [], pocket: ['grey-day', 'after-dark'], from: '', title: '', note: '', team: false, code: '', ranked: null, tried: [], rules: null };
   var F = { suit: 'all', coast: '', kind: '', month: 0, tag: '', view: 'fans' };
   function defaultRules() { var m = new Date().getMonth() + 2; if (m > 12) m -= 12; return { days: 7, month: m, base: 'several', who: 'couple', pace: 3, budget: 2, from: '' }; }
   var R = Object.assign(defaultRules(), store.rules || {});
-  function saveHand() { store.hand = S.hand.length ? { d: S.hand.slice(), p: S.pocket.slice(), from: S.from, title: S.title, note: S.note } : null; save(); }
+  // Extras: add-ons the visitor added to a day. Keyed by card, so they move with the card when days are reordered.
+  function cleanX(x) {
+    var o = {};
+    if (x && typeof x === 'object') Object.keys(x).forEach(function (s) {
+      if (S.hand.indexOf(s) < 0 || !BY[s]) return;
+      var ids = BY[s].addons.map(function (a) { return a.id; });
+      var v = [].concat(x[s] || []).map(Number).filter(function (id, i, a) { return ids.indexOf(id) >= 0 && a.indexOf(id) === i; });
+      if (v.length) o[s] = v;
+    });
+    return o;
+  }
+  function extrasOf(s) { var ids = S.extras[s] || []; return BY[s] ? BY[s].addons.filter(function (a) { return ids.indexOf(a.id) >= 0; }) : []; }
+  function xTitle(a) { return String(a.activity.title || '').replace(/^Mauritius:\s*/i, ''); }
+  function saveHand() { S.extras = cleanX(S.extras); store.hand = S.hand.length ? { d: S.hand.slice(), p: S.pocket.slice(), from: S.from, title: S.title, note: S.note, x: S.extras } : null; save(); }
   function restoreHand() {
     var h = store.hand; if (!h || !h.d) return;
     S.hand = h.d.filter(function (s) { return BY[s]; }); S.pocket = (h.p || []).filter(function (s) { return BY[s]; });
     S.from = isoOk(h.from) ? h.from : ''; S.title = String(h.title || '').slice(0, 80); S.note = String(h.note || '').slice(0, 200);
+    S.extras = cleanX(h.x);
   }
   function handTitle() { var n = S.hand.length; return S.title || (n === 1 ? 'One day in Mauritius' : 'My ' + n + ' days in Mauritius'); }
   function monthOk(c, m) { return !m || !c.months.length || c.months.indexOf(m) >= 0; }
@@ -8909,6 +8936,12 @@
       (S.note ? '<p class="dk-note"><b>A note from the team</b>' + esc(S.note) + '</p>' : '') + '</div>' +
       '<label class="dk-datebox">First day <input type="date" data-in="from" value="' + esc(S.from) + '" aria-label="Date of your first day"></label></div>';
   }
+  function xtrasHTML(s) {
+    var ex = extrasOf(s); if (!ex.length) return '';
+    return '<ul class="dk-xtras" aria-label="Extras added to this day">' + ex.map(function (a) {
+      return '<li class="dk-xtra"><button type="button" class="dk-b dk-xtra-t" data-act="open" data-slug="' + esc(s) + '" title="' + esc(xTitle(a)) + '"><span aria-hidden="true">+</span> ' + esc(xTitle(a)) + '</button><button type="button" class="dk-b dk-xtra-x" data-act="x-del" data-slug="' + esc(s) + '" data-id="' + a.id + '" aria-label="' + esc('Remove ' + xTitle(a)) + '">×</button></li>';
+    }).join('') + '</ul>';
+  }
   function renderHand(opts) {
     var deal = opts && opts.deal && !still();
     var body;
@@ -8917,7 +8950,7 @@
         S.hand.map(function (s, i) {
           var c = BY[s];
           return '<li class="dk-day" data-i="' + i + '">' + dayLabel(i) + '<span class="dk-deal" data-deal="' + i + '">' + cardBtn(c, 'open', ' data-i="' + i + '"') + '</span>' +
-            '<span class="dk-day-acts"><button type="button" class="dk-b dk-mini-b" data-act="redeal" data-i="' + i + '" aria-label="Re-deal day ' + (i + 1) + '">' + ICON.redeal + 'Re-deal</button></span>' + warnHTML(i) + '</li>';
+            '<span class="dk-day-acts"><button type="button" class="dk-b dk-mini-b" data-act="redeal" data-i="' + i + '" aria-label="Re-deal day ' + (i + 1) + '">' + ICON.redeal + 'Re-deal</button></span>' + warnHTML(i) + xtrasHTML(s) + '</li>';
         }).join('') + '</ol></div>';
     } else {
       body = '<div class="dk-fanwrap"><div class="dk-fan" id="dk-fan" tabindex="0" role="group" aria-roledescription="fan of cards" aria-label="Your hand. Left and right arrows move through the days, Enter opens one." style="--cw:' + Math.min(236, Math.round(window.innerWidth * .6)) + 'px">' +
@@ -8925,7 +8958,7 @@
         '</div><div class="dk-fan-cap" id="dk-fancap"></div><div class="dk-fan-dots" id="dk-fandots" aria-hidden="true">' + S.hand.map(function () { return '<i></i>'; }).join('') + '</div></div>' +
         '<ol class="dk-daylist" aria-label="Your days">' + S.hand.map(function (s, i) {
           var c = BY[s], d = fmtDay(dayDate(S.from, i));
-          return '<li><button type="button" class="dk-b dk-dl" data-act="fan-go" data-i="' + i + '" style="--sc:' + SUITS[c.suit].c + '"><span class="dk-dl-n">Day ' + (i + 1) + '</span><span class="dk-dl-i" aria-hidden="true">' + (c.suit === 'joker' ? '★' : RANK[c.rank]) + g(c.suit === 'joker' ? 'joker' : c.suit) + '</span><span class="dk-dl-t">' + esc(c.title) + (d ? '<small>' + d + '</small>' : '') + '</span>' + warnHTML(i, true) + '</button></li>';
+          return '<li><button type="button" class="dk-b dk-dl" data-act="fan-go" data-i="' + i + '" style="--sc:' + SUITS[c.suit].c + '"><span class="dk-dl-n">Day ' + (i + 1) + '</span><span class="dk-dl-i" aria-hidden="true">' + (c.suit === 'joker' ? '★' : RANK[c.rank]) + g(c.suit === 'joker' ? 'joker' : c.suit) + '</span><span class="dk-dl-t">' + esc(c.title) + (d ? '<small>' + d + '</small>' : '') + '</span>' + warnHTML(i, true) + '</button>' + xtrasHTML(s) + '</li>';
         }).join('') + '</ol><div class="dk-side" style="margin-top:26px">' + pileHTML() + pocketHTML() + '</div>';
     }
     stage.innerHTML = '<div class="dk-view dk-hand">' + (S.team ? teamHTML() : '') + handHeadHTML() + body + actionsHTML() + '</div>';
@@ -9352,13 +9385,15 @@
   function handHash() {
     var h = '#island-deck/hand=' + S.hand.join('.');
     if (S.pocket.length && S.pocket.join('.') !== 'grey-day.after-dark') h += '&pocket=' + S.pocket.join('.');
+    var xs = []; S.hand.forEach(function (s) { (S.extras[s] || []).forEach(function (id) { xs.push(id); }); });
+    if (xs.length) h += '&add=' + xs.join('.');
     if (S.from) h += '&from=' + S.from;
     if (S.title) h += '&title=' + encodeURIComponent(S.title);
     return h;
   }
   function handUrl() { return base() + handHash(); }
   function handText() {
-    return S.hand.map(function (s, i) { var d = fmtDay(dayDate(S.from, i)); return 'Day ' + (i + 1) + (d ? ' (' + d + ')' : '') + ': ' + BY[s].title; }).join('\n');
+    return S.hand.map(function (s, i) { var d = fmtDay(dayDate(S.from, i)); return 'Day ' + (i + 1) + (d ? ' (' + d + ')' : '') + ': ' + BY[s].title + extrasOf(s).map(function (a) { return '\n   + ' + xTitle(a); }).join(''); }).join('\n');
   }
   function waHandUrl() {
     var t = 'Hi Moris Diaries! Here is my Island Deck hand, "' + handTitle() + '":\n' + handText() +
@@ -9405,17 +9440,22 @@
     if (l) o += l.charAt(0) === '#' ? '<a class="dk-xlink" href="' + esc(l) + '" data-act="anchor">' + esc(anchorLabel(l)) + ' →</a>' : '<a class="dk-xlink" href="' + esc(l) + '" target="_blank" rel="noopener">' + esc(anchorLabel(l)) + ' ↗</a>';
     return '<div class="dk-book">' + o + '</div>';
   }
+  function xTogLabel(on, at) { return on ? '✓ On day ' + (at + 1) : '+ Add to day ' + (at + 1); }
   // Add-ons: optional extras the team attaches to a card (web_deck_addons). Same booking rules as stops.
   function addonsHTML(c) {
     if (!c.addons.length) return '';
-    return '<h4 class="dk-sec-h">Add-ons</h4><ul class="dk-addons">' + c.addons.map(function (x, k) {
+    var at = S.hand.indexOf(c.slug), mine = S.extras[c.slug] || [];
+    var hint = at >= 0 ? 'Tap + to add one to day ' + (at + 1) + '. It goes with your share link.' : 'Add this card to your days, then pick extras for it.';
+    return '<h4 class="dk-sec-h">Add-ons</h4><p class="dk-addons-hint" id="dk-xhint">' + esc(hint) + '</p><ul class="dk-addons">' + c.addons.map(function (x, k) {
+      var on = mine.indexOf(x.id) >= 0;
+      var tog = at >= 0 && x.id != null ? '<button type="button" class="dk-btn dk-xadd" data-act="x-tog" data-slug="' + esc(c.slug) + '" data-id="' + x.id + '" aria-pressed="' + on + '">' + xTogLabel(on, at) + '</button>' : '';
       var a = x.activity, u = safeUrl(a.url), price = rupees(a.price), gyg = u && /getyourguide\./i.test(u);
       var btn = u ? '<a class="dk-btn dk-btn-book" href="' + esc(u) + '" target="_blank" rel="noopener sponsored" data-act="addon" data-k="' + k + '" data-slug="' + esc(c.slug) + '">Book' + (a.provider && !gyg ? ' with ' + esc(a.provider) : gyg ? ' on GetYourGuide' : '') + ' ↗</a>' :
         '<a class="dk-btn dk-btn-ask" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Hi Moris Diaries! I\'m looking at the Island Deck card "' + c.title + '" and would like to add "' + a.title + '"' + (a.provider ? ' (' + a.provider + ')' : '') + '.') + '" target="_blank" rel="noopener" data-act="addon" data-k="' + k + '" data-slug="' + esc(c.slug) + '">' + ICON.wa + 'Ask the team</a>';
-      return '<li class="dk-addon"><span class="dk-addon-plus" aria-hidden="true">+</span><div class="dk-addon-b"><h5>' + esc(a.title) + '</h5>' +
+      return '<li class="dk-addon' + (on ? ' dk-on' : '') + '"><span class="dk-addon-plus" aria-hidden="true">' + (on ? '✓' : '+') + '</span><div class="dk-addon-b"><h5>' + esc(a.title) + '</h5>' +
         (x.note ? '<p>' + esc(x.note) + '</p>' : '') +
         '<div class="dk-addon-meta">' + [a.provider && !gyg ? esc(a.provider) : '', price ? 'from ' + price : ''].filter(Boolean).join(' · ') + '</div>' +
-        '<div class="dk-book">' + btn + (gyg ? '<span class="dk-gyg">5% off in the GYG app with code <button type="button" class="dk-b dk-code" data-act="code" aria-label="Copy code ' + esc(DECK.gyg_code) + '">' + esc(DECK.gyg_code) + '</button></span>' : '') + '</div></div></li>';
+        '<div class="dk-book">' + tog + btn + (gyg ? '<span class="dk-gyg">5% off in the GYG app with code <button type="button" class="dk-b dk-code" data-act="code" aria-label="Copy code ' + esc(DECK.gyg_code) + '">' + esc(DECK.gyg_code) + '</button></span>' : '') + '</div></div></li>';
     }).join('') + '</ul>';
   }
   function mapHTML(c, forPrint) {
@@ -9793,14 +9833,16 @@
           return '<div class="dk-pp-stop"><b>' + esc(st.time || '') + '</b><div><h4>' + esc(st.title) + '</h4>' + (st.body ? '<p>' + esc(st.body) + '</p>' : '') + (st.place ? '<p>📍 ' + esc(st.place) + '</p>' : '') + '<p class="dk-pp-bk">' + bk + '</p></div></div>';
         }).join('') +
         (c.secret ? '<div class="dk-pp-tip"><b>Local secret.</b> ' + esc(c.secret) + '</div>' : '') + (c.rain ? '<div class="dk-pp-tip" style="border-color:#3F6E9C"><b>If it rains.</b> ' + esc(c.rain) + '</div>' : '') +
-        (c.addons.length ? '<div class="dk-pp-tip"><b>Add-ons.</b> ' + c.addons.map(function (x) { var a = x.activity; return esc(a.title) + (a.provider ? ' (' + esc(a.provider) + (rupees(a.price) ? ', from ' + rupees(a.price) : '') + ')' : ''); }).join(' · ') + '</div>' : '') + '</div></section>';
+        (extrasOf(s).length ? '<div class="dk-pp-tip" style="border-color:var(--sc)"><b>Added to this day.</b> ' + extrasOf(s).map(function (x) { var a = x.activity, u = safeUrl(a.url); return esc(a.title) + (a.provider ? ' (' + esc(a.provider) + ')' : '') + (rupees(a.price) ? ', from ' + rupees(a.price) : '') + ' · ' + (u ? esc(u.replace(/\?.*$/, '')) : 'WhatsApp +44 7507 822532'); }).join('<br>') + '</div>' : '') +
+        (c.addons.length > extrasOf(s).length ? '<div class="dk-pp-tip"><b>Add-ons.</b> ' + c.addons.filter(function (x) { return extrasOf(s).indexOf(x) < 0; }).map(function (x) { var a = x.activity; return esc(a.title) + (a.provider ? ' (' + esc(a.provider) + (rupees(a.price) ? ', from ' + rupees(a.price) : '') + ')' : ''); }).join(' · ') + '</div>' : '') + '</div></section>';
     });
     var todo = [];
     S.hand.forEach(function (s, i) {
       var c = BY[s], d = fmtDay(dayDate(S.from, i)), lab = 'Day ' + (i + 1) + (d ? ' (' + d + ')' : '');
       var acts = c.stops.filter(function (st) { return st.activity; });
       if (c.book_ahead && !acts.length) todo.push('<li><span><b>' + lab + ':</b> ' + esc(c.title) + ' <small>Book ahead. Message us if you need a hand.</small></span></li>');
-      acts.forEach(function (st) { var a = st.activity, u = safeUrl(a.url); if (!c.book_ahead && !u) return; todo.push('<li><span><b>' + lab + ':</b> ' + esc(a.title) + (a.provider ? ' · ' + esc(a.provider) : '') + (rupees(a.price) ? ' · listed from ' + rupees(a.price) : '') + '<br><small>' + (u ? esc(u.replace(/\?.*$/, '')) + (/getyourguide\./i.test(u) ? ' · 5% off in the GYG app with code ' + esc(DECK.gyg_code) : '') : 'WhatsApp the Moris Diaries team: +44 7507 822532') + '</small></span></li>'); });
+      extrasOf(s).forEach(function (x) { acts.push({ activity: x.activity, extra: true }); });
+      acts.forEach(function (st) { var a = st.activity, u = safeUrl(a.url); if (!c.book_ahead && !u && !st.extra) return; todo.push('<li><span><b>' + lab + ':</b> ' + esc(a.title) + (a.provider ? ' · ' + esc(a.provider) : '') + (rupees(a.price) ? ' · listed from ' + rupees(a.price) : '') + '<br><small>' + (u ? esc(u.replace(/\?.*$/, '')) + (/getyourguide\./i.test(u) ? ' · 5% off in the GYG app with code ' + esc(DECK.gyg_code) : '') : 'WhatsApp the Moris Diaries team: +44 7507 822532') + '</small></span></li>'); });
     });
     o += '<section class="dk-pp"><h2 class="dk-pp-h">To book ahead</h2><ol class="dk-pp-list">' + (todo.join('') || '<li><span>Nothing to book ahead. Just turn up.</span></li>') + '</ol><p class="dk-pp-foot">Prices are listed prices and can change. Book links can earn Moris Diaries a small commission at no cost to you. ' + esc(handUrl()) + '</p></section>';
     return o;
@@ -9841,6 +9883,27 @@
       case 'code': copyText(DECK.gyg_code).then(function () { toast('Code ' + DECK.gyg_code + ' copied'); }); break;
       case 'book': track('deck_book_click', slug, { provider: t.getAttribute('data-prov') || '' }); break;
       case 'ask': track('deck_ask_team', slug, { provider: t.getAttribute('data-prov') || '' }); break;
+      case 'x-tog': {
+        var c1 = BY[slug], id1 = +t.getAttribute('data-id'), at1 = S.hand.indexOf(slug); if (!c1 || at1 < 0) break;
+        var l1 = S.extras[slug] = (S.extras[slug] || []).slice(), p1 = l1.indexOf(id1), ad1 = c1.addons.filter(function (a) { return a.id === id1; })[0]; if (!ad1) break;
+        if (p1 >= 0) l1.splice(p1, 1); else l1.push(id1);
+        saveHand(); var on1 = p1 < 0;
+        t.setAttribute('aria-pressed', String(on1)); t.textContent = xTogLabel(on1, at1);
+        var li1 = t.closest('.dk-addon'); if (li1) { li1.classList.toggle('dk-on', on1); var pl = li1.querySelector('.dk-addon-plus'); if (pl) { pl.textContent = on1 ? '✓' : '+'; if (!still()) anim(pl, [{ transform: 'scale(.4) rotate(-90deg)' }, { transform: 'scale(1.25)', offset: .6 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.34,1.56,.64,1)' }); } }
+        if (S.mode === 'hand') renderHand({});
+        say(on1 ? xTitle(ad1) + ' added to day ' + (at1 + 1) : xTitle(ad1) + ' removed from day ' + (at1 + 1));
+        toast(on1 ? 'Added to day ' + (at1 + 1) : 'Removed from day ' + (at1 + 1));
+        track(on1 ? 'deck_addon_add' : 'deck_addon_remove', slug, { activity: ad1.activity.title, provider: ad1.activity.provider, day: at1 + 1 });
+        break;
+      }
+      case 'x-del': {
+        var id2 = +t.getAttribute('data-id'), l2 = (S.extras[slug] || []).slice(), p2 = l2.indexOf(id2), was2 = S.extras[slug]; if (p2 < 0) break;
+        var ad2 = (BY[slug].addons.filter(function (a) { return a.id === id2; })[0]);
+        l2.splice(p2, 1); S.extras[slug] = l2; saveHand(); if (S.mode === 'hand') renderHand({});
+        toast(xTitle(ad2) + ' removed', function () { S.extras[slug] = was2; saveHand(); if (S.mode === 'hand') renderHand({}); });
+        track('deck_addon_remove', slug, { activity: ad2.activity.title, provider: ad2.activity.provider, day: S.hand.indexOf(slug) + 1, from: 'hand' });
+        break;
+      }
       case 'addon': { var ad = BY[slug] && BY[slug].addons[+t.getAttribute('data-k')]; if (ad) track('deck_addon_click', slug, { activity: ad.activity.title, provider: ad.activity.provider, type: safeUrl(ad.activity.url) ? 'book' : 'ask' }); break; }
       case 'anchor': closeCard(); break;
       case 'pdf': track('itinerary_download', ROUTES[i] && ROUTES[i].track); break;
@@ -9876,7 +9939,7 @@
   function doDeal() {
     var r = Object.assign({}, R); if (isoOk(r.from)) r.month = +r.from.slice(5, 7);
     var res = dealHand(r);
-    S.hand = res.days; S.ranked = res.ranked; S.tried = []; S.pocket = ['grey-day', 'after-dark'].filter(function (s) { return BY[s]; });
+    S.hand = res.days; S.extras = {}; S.ranked = res.ranked; S.tried = []; S.pocket = ['grey-day', 'after-dark'].filter(function (s) { return BY[s]; });
     S.from = isoOk(r.from) ? r.from : ''; S.title = ''; S.note = ''; S.code = ''; S.rules = r;
     saveHand(); store.rules = R; save();
     track('deck_deal', String(S.hand.length), { month: r.month, base: r.base, who: r.who, pace: r.pace, budget: r.budget });
@@ -9947,7 +10010,7 @@
       land();
       loadHand(m[1]).then(function (hd) {
         if (!hd) { toast('That hand has expired. Here is the deck instead'); setMode('home'); return; }
-        S.hand = (hd.cards || []).filter(function (s) { return BY[s]; }); S.pocket = ['grey-day', 'after-dark'].filter(function (s) { return BY[s] && S.hand.indexOf(s) < 0; });
+        S.hand = (hd.cards || []).filter(function (s) { return BY[s]; }); S.extras = {}; S.pocket = ['grey-day', 'after-dark'].filter(function (s) { return BY[s] && S.hand.indexOf(s) < 0; });
         S.from = isoOk(hd.start_date) ? hd.start_date : ''; S.title = String(hd.title || '').slice(0, 80); S.note = String(hd.note || '').slice(0, 200); S.code = hd.code; S.ranked = null; S.rules = null;
         saveHand(); track('deck_view', 'team-hand', { code: hd.code });
         setTimeout(function () { setMode('hand', { deal: true }); }, first ? 400 : 0);
@@ -9958,7 +10021,9 @@
       var q = {}; m[1].split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) { try { q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {} } });
       var cards = String(q.hand || '').split('.').filter(function (s, i, a) { return BY[s] && a.indexOf(s) === i; }).slice(0, 30);
       if (!cards.length) return;
-      S.hand = cards; S.pocket = (q.pocket ? q.pocket.split('.') : ['grey-day', 'after-dark']).filter(function (s) { return BY[s] && cards.indexOf(s) < 0; });
+      S.hand = cards; S.extras = {};
+      String(q.add || '').split('.').forEach(function (id) { var sl = ADDID[+id]; if (sl && cards.indexOf(sl) >= 0) (S.extras[sl] = S.extras[sl] || []).push(+id); });
+      S.pocket = (q.pocket ? q.pocket.split('.') : ['grey-day', 'after-dark']).filter(function (s) { return BY[s] && cards.indexOf(s) < 0; });
       S.from = isoOk(q.from) ? q.from : ''; S.title = String(q.title || '').slice(0, 80); S.note = ''; S.code = ''; S.ranked = null; S.rules = null; S.tried = [];
       saveHand(); land();
       setTimeout(function () { setMode('hand', { deal: true }); }, first ? 400 : 0);
