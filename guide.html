@@ -6,8 +6,8 @@
 <title>The Ultimate Mauritius Itinerary Guidebook — Moris Diaries</title>
 <meta name="description" content="Download the free Moris Diaries Ultimate Itinerary Guidebook for Mauritius.">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=https://dodocollective.s3.us-east-1.amazonaws.com/Mauritius-Ultimate-Itinerary-Guidebook.pdf">
-<link rel="canonical" href="https://dodocollective.s3.us-east-1.amazonaws.com/Mauritius-Ultimate-Itinerary-Guidebook.pdf">
+<meta http-equiv="refresh" content="0; url=https://www.morisdiaries.com/assets/itineraries/Mauritius-Ultimate-Itinerary-Guidebook.pdf">
+<link rel="canonical" href="https://www.morisdiaries.com/assets/itineraries/Mauritius-Ultimate-Itinerary-Guidebook.pdf">
 <style>
   html, body {
     background: #0E1A17;
@@ -32,10 +32,20 @@
     <div class="star">✦</div>
     <h1>Opening your guidebook…</h1>
     <p>If the download doesn't start automatically:</p>
-    <a href="https://dodocollective.s3.us-east-1.amazonaws.com/Mauritius-Ultimate-Itinerary-Guidebook.pdf">Download the Ultimate Itinerary Guidebook</a>
+    <a href="https://www.morisdiaries.com/assets/itineraries/Mauritius-Ultimate-Itinerary-Guidebook.pdf">Download the Ultimate Itinerary Guidebook</a>
   </div>
   <script>
-    location.replace("https://dodocollective.s3.us-east-1.amazonaws.com/Mauritius-Ultimate-Itinerary-Guidebook.pdf");
+    // Count the download (same anonymous web_events row the site's buttons write), then open the PDF.
+    try {
+      var k = "sb_publishable_LIKG4Yp7PQ7oCHPzGepuBA_aBsHvsN8";
+      fetch("https://uyavmmgignbwbfhzwyjl.supabase.co/rest/v1/web_events", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: k, Authorization: "Bearer " + k, Prefer: "return=minimal" },
+        body: JSON.stringify({ event_name: "itinerary_download", label: "Ultimate Guidebook", metadata: { source: "guide_link" }, path: location.pathname, referrer: document.referrer || null, session_id: null }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (e) {}
+    location.replace("https://www.morisdiaries.com/assets/itineraries/Mauritius-Ultimate-Itinerary-Guidebook.pdf");
   </script>
 </body>
 </html>

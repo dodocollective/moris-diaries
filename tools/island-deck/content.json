@@ -1,0 +1,5220 @@
+{
+ "deck": {
+  "title": "The Island Deck",
+  "subtitle": "52 days in Mauritius, and two jokers",
+  "checked": "2026-12-16",
+  "gyg_code": "MAURITIUSEDITS5"
+ },
+ "suits": {
+  "water": {
+   "n": "Water",
+   "sym": "🌊",
+   "c": "#1F7C80"
+  },
+  "wild": {
+   "n": "Wild",
+   "sym": "⛰️",
+   "c": "#C9551F"
+  },
+  "roots": {
+   "n": "Roots",
+   "sym": "🌺",
+   "c": "#A46F10"
+  },
+  "slow": {
+   "n": "Slow",
+   "sym": "🌅",
+   "c": "#3F6E9C"
+  },
+  "joker": {
+   "n": "Joker",
+   "sym": "🃏",
+   "c": "#10262E"
+  }
+ },
+ "cards": [
+  {
+   "slug": "gunners-quoin-run",
+   "suit": "water",
+   "rank": 1,
+   "emoji": "⛵",
+   "title": "The Gunner's Quoin Run",
+   "hook": "A full day sailing to the northern islets, with BBQ smoke drifting over Îlot Gabriel.",
+   "intro": "This is the boat day every first-timer should have. You sail out past the wedge of Coin de Mire to snorkel water that turns from teal to ink. Lunch is on a sandbar islet so small you can walk round it before the rum punch arrives.",
+   "kind": "full",
+   "coast": "north",
+   "base": "north",
+   "duration": "7½ h",
+   "start": "08:45",
+   "intensity": 2,
+   "budget": 2,
+   "best_for": [
+    "first-timers",
+    "couples",
+    "friends",
+    "families"
+   ],
+   "tags": [
+    "catamaran",
+    "snorkelling",
+    "bbq",
+    "islands"
+   ],
+   "months": [
+    4,
+    5,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Calmest April to May and September to December. Winter trade winds can make the crossing to Gabriel bumpy.",
+   "secret": "Sit on the starboard bow going out: you get Coin de Mire's cliff face in full, and the spray stays on the other side.",
+   "rain": "Swap with the Star Hope submarine card. It runs in light rain and the reef doesn't care about the weather.",
+   "pairs": [
+    "twenty-thousand-leagues",
+    "sunday-beach-hop"
+   ],
+   "needs_check": false,
+   "sort_order": 10,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "08:45",
+     "title": "Check in at Sunset Boulevard",
+     "body": "Meet the crew at the Grand Baie jetty for the safety briefing. Shoes off from here on.",
+     "place": "Sunset Boulevard jetty, Grand Baie",
+     "lat": -20.0118,
+     "lng": 57.5806,
+     "approx": false,
+     "activity_id": "b17de98b-1115-4836-acfb-38973a99f31a",
+     "link_url": null,
+     "activity": {
+      "title": "Northern Islands Catamaran Cruise",
+      "provider": "Blue Safari",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "10:30",
+     "title": "Snorkel under Coin de Mire",
+     "body": "A swim stop beneath the 'Gunner's Quoin', the wedge-shaped islet that guards the north.",
+     "place": "Coin de Mire (Gunner's Quoin)",
+     "lat": -19.9437,
+     "lng": 57.623,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "12:30",
+     "title": "BBQ lunch off Îlot Gabriel",
+     "body": "Free time on a sandbar islet ringed by its own lagoon, with the grill going on board.",
+     "place": "Îlot Gabriel",
+     "lat": -19.893,
+     "lng": 57.659,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "16:15",
+     "title": "Back to Grand Baie",
+     "body": "A slow cruise home with music and drinks. Want it private? Vitamin Sea and One Drop run their own boats.",
+     "place": "Sunset Boulevard jetty, Grand Baie",
+     "lat": -20.0118,
+     "lng": 57.5806,
+     "approx": false,
+     "activity_id": "10291c2c-0fde-4b09-9d5f-6bf615468974",
+     "link_url": null,
+     "activity": {
+      "title": "Private Northern Islands Full-Day Boat Trip",
+      "provider": "One Drop Excursions",
+      "url": "https://andeor.travel/tour/one-drop-private-northern-islands-day-trip?aff=moris-diaries-soqggf&prop=listing%3A3ba88c0e-014d-4781-a2f5-2de1061ac281",
+      "price": 33000
+     }
+    }
+   ]
+  },
+  {
+   "slug": "glass-bottom-blue-bay",
+   "suit": "water",
+   "rank": 2,
+   "emoji": "🐠",
+   "title": "The Blue Bay Aquarium",
+   "hook": "A half morning on the clearest water in the country. No snorkelling skills needed.",
+   "intro": "Blue Bay is a protected marine park, and the glass-bottom boat lets non-swimmers see the brain coral too. Add the little hop out to Île aux Camisard and you're back for lunch in Mahébourg.",
+   "kind": "half",
+   "coast": "east",
+   "base": "south-east",
+   "duration": "3–4 h",
+   "start": "09:00",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "families",
+    "non-swimmers",
+    "first-timers"
+   ],
+   "tags": [
+    "marine park",
+    "snorkelling",
+    "easy"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Good all year. The south-east trade winds (June to August) chop the surface, so go early.",
+   "secret": "Bring reef-safe sunscreen. Rangers do check, and the coral here is the reason the water is that colour.",
+   "rain": "Cook-along with Kwizine Mama in Mahébourg instead (Roots 7).",
+   "pairs": [
+    "mahebourg-monday",
+    "ebony-island"
+   ],
+   "needs_check": false,
+   "sort_order": 20,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Glass-bottom boat and snorkel",
+     "body": "Over the coral garden, then into the water with mask and fins.",
+     "place": "Blue Bay Marine Park",
+     "lat": -20.4432,
+     "lng": 57.7125,
+     "approx": false,
+     "activity_id": "b113f8c5-944e-4edd-a3c6-b4c088488180",
+     "link_url": null,
+     "activity": {
+      "title": "Blue Bay Glass-Bottom Boat & Snorkelling",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/blue-bay-mauritius-l189535/blue-bay-blue-bay-glass-bottom-boat-visit-and-snorkeling-t515764/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "11:00",
+     "title": "Optional: Île aux Camisard",
+     "body": "A small boat out to a deserted islet for a second snorkel and a drink.",
+     "place": "Île aux Camisard",
+     "lat": -20.43,
+     "lng": 57.745,
+     "approx": true,
+     "activity_id": "c6e34d50-2922-4a26-83c6-58291338c9be",
+     "link_url": null,
+     "activity": {
+      "title": "Île aux Camisard Boat Trip with Snorkelling & Drinks",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/mahebourg-l2084/mauritius-ile-camisard-boat-trip-with-snorkeling-drinks-t1130858/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "13:00",
+     "title": "Lunch on Pointe d'Esny",
+     "body": "Walk the sand from Blue Bay to Pointe d'Esny, the prettiest beach walk in the south-east.",
+     "place": "Pointe d'Esny",
+     "lat": -20.43,
+     "lng": 57.73,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "turtle-morning",
+   "suit": "water",
+   "rank": 3,
+   "emoji": "🐢",
+   "title": "Turtle O'Clock",
+   "hook": "Snorkel with green turtles off the north coast before the beach clubs open.",
+   "intro": "Turtles graze the seagrass off the north-west coast in the mornings. This tour finds them, then drifts you over the reef. You're back on a sunbed in Pereybère by lunchtime.",
+   "kind": "half",
+   "coast": "north",
+   "base": "north",
+   "duration": "3 h",
+   "start": "08:30",
+   "intensity": 2,
+   "budget": 2,
+   "best_for": [
+    "couples",
+    "families",
+    "friends"
+   ],
+   "tags": [
+    "turtles",
+    "snorkelling",
+    "wildlife"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Turtles are around all year. Mornings are calmer and clearer.",
+   "secret": "Never touch or chase. Float still and they come up to breathe right next to you.",
+   "rain": "Odysseo Oceanarium in Port Louis has its own turtles, and it's indoors.",
+   "pairs": [
+    "sunday-beach-hop",
+    "gunners-quoin-run"
+   ],
+   "needs_check": false,
+   "sort_order": 30,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "08:30",
+     "title": "Sea Turtle & Coral Reef tour",
+     "body": "Small boat out of Grand Baie to the turtle grounds and the reef.",
+     "place": "Grand Baie public beach",
+     "lat": -20.0083,
+     "lng": 57.5822,
+     "approx": false,
+     "activity_id": "7d9424ab-7793-459d-92f2-b781521ff1a7",
+     "link_url": null,
+     "activity": {
+      "title": "Sea Turtle Adventure & Coral Reef Discovery",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/grand-baie-l2072/mauritius-sea-turtle-adventure-and-coral-reef-discovery-t1362658/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "12:00",
+     "title": "Pereybère public beach",
+     "body": "The north's best swimming beach: small, sheltered and lined with food vans.",
+     "place": "Pereybère beach",
+     "lat": -19.9927,
+     "lng": 57.5892,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "16:00",
+     "title": "Cap Malheureux at golden hour",
+     "body": "The red-roofed church faces Coin de Mire, which is the postcard.",
+     "place": "Cap Malheureux red church",
+     "lat": -19.9843,
+     "lng": 57.6139,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "amber-mangroves",
+   "suit": "water",
+   "rank": 4,
+   "emoji": "🛶",
+   "title": "Paddle to Amber Island",
+   "hook": "Kayak through mangrove channels to an uninhabited island, with lunch at the end.",
+   "intro": "Île d'Ambre is a wild, wooded island off the north-east coast, named after the ambergris that once washed up there. You paddle through mangroves where the water goes glassy and the only sound is your blade.",
+   "kind": "half",
+   "coast": "north",
+   "base": "north",
+   "duration": "5 h",
+   "start": "09:00",
+   "intensity": 3,
+   "budget": 2,
+   "best_for": [
+    "couples",
+    "friends",
+    "active"
+   ],
+   "tags": [
+    "kayak",
+    "mangroves",
+    "hidden gem"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. If paddling isn't your thing, the same tour runs by small boat.",
+   "secret": "Dry bag for your phone: the mangrove light at 10am is the best photo you'll take this trip.",
+   "rain": "Château de Labourdonnais and its rum tasting are 15 minutes inland.",
+   "pairs": [
+    "sugar-rum-lilies",
+    "microlight-north"
+   ],
+   "needs_check": false,
+   "sort_order": 40,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Amber Island by kayak or small boat",
+     "body": "Guided paddle through the mangroves to the island, with lunch included.",
+     "place": "Île d'Ambre",
+     "lat": -20.036,
+     "lng": 57.699,
+     "approx": true,
+     "activity_id": "cbc64a5d-f9d2-4696-b2fb-c78631bd56ac",
+     "link_url": null,
+     "activity": {
+      "title": "Amber Island Kayak or Small Boat Tour with Lunch",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/mauritius-l2105/mauritius-amber-island-kayak-or-small-boat-tour-with-lunch-t391647/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "14:30",
+     "title": "Grand Gaube",
+     "body": "A sleepy fishing village with an end-of-the-road feel. Grab an ice cream by the boats.",
+     "place": "Grand Gaube",
+     "lat": -20.0072,
+     "lng": 57.662,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "walk-on-the-seabed",
+   "suit": "water",
+   "rank": 5,
+   "emoji": "🪂",
+   "title": "Up, Down, Belle Mare",
+   "hook": "Walk on the seabed in the morning, then fly 50 metres above it.",
+   "intro": "Belle Mare's long lagoon makes it the east coast's water playground. The undersea walk puts a helmet on you and lets you stroll among the fish. Parasailing shows you the reef from above. Then the afternoon is yours on one of the longest beaches on the island.",
+   "kind": "half",
+   "coast": "east",
+   "base": "east",
+   "duration": "4 h",
+   "start": "09:30",
+   "intensity": 2,
+   "budget": 2,
+   "best_for": [
+    "families",
+    "friends",
+    "couples"
+   ],
+   "tags": [
+    "undersea walk",
+    "parasailing",
+    "watersports"
+   ],
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "book_ahead": true,
+   "season": "Best September to May. Winter winds make the east choppy, which can cancel parasailing.",
+   "secret": "Glasses wearers: the undersea-walk helmet fits over them, so wear yours.",
+   "rain": "Flacq market (Wednesdays and Sundays) is ten minutes inland.",
+   "pairs": [
+    "slow-east",
+    "flacq-and-the-temples"
+   ],
+   "needs_check": false,
+   "sort_order": 50,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:30",
+     "title": "Undersea walk and parasailing",
+     "body": "Both in one booking, from the Belle Mare beach.",
+     "place": "Belle Mare public beach",
+     "lat": -20.195,
+     "lng": 57.77,
+     "approx": false,
+     "activity_id": "ef75c022-955e-4fb0-8d7f-d6fda5ee8872",
+     "link_url": null,
+     "activity": {
+      "title": "Belle Mare Watersports: Undersea Walk & Parasailing",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/belle-mare-l182652/belle-mare-watersports-adventure-undersea-walk-parasailing-t724238/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "12:30",
+     "title": "Beach afternoon at Belle Mare",
+     "body": "Public beach with casuarina shade and food vans at the car park end.",
+     "place": "Belle Mare public beach",
+     "lat": -20.195,
+     "lng": 57.77,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "Optional",
+     "title": "A horse ride on the sand",
+     "body": "Belle Mare's beach ride is a gentle hour at the water's edge.",
+     "place": "Belle Mare public beach",
+     "lat": -20.195,
+     "lng": 57.77,
+     "approx": false,
+     "activity_id": "35577dbb-ff05-4bfb-b186-9bd7a1686623",
+     "link_url": null,
+     "activity": {
+      "title": "Horseback Riding Tour on the Beach, Belle Mare",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/belle-mare-l182652/mauritius-horseback-riding-tour-on-the-beach-t1039163/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    }
+   ]
+  },
+  {
+   "slug": "kite-school",
+   "suit": "water",
+   "rank": 6,
+   "emoji": "🪁",
+   "title": "Kite School at the Mountain",
+   "hook": "Your first kitesurf lesson, in one of the world's great kite lagoons, under Le Morne.",
+   "intro": "Le Morne's lagoon is wide, waist-deep and swept by steady trade winds. Pros come from around the world to ride the reef break called One Eye. You'll stay on the flat, friendly side with an instructor, and you'll probably stand up.",
+   "kind": "half",
+   "coast": "south-west",
+   "base": "south-west",
+   "duration": "3 h + beach",
+   "start": "10:00",
+   "intensity": 4,
+   "budget": 2,
+   "best_for": [
+    "active",
+    "friends",
+    "solo"
+   ],
+   "tags": [
+    "kitesurf",
+    "lesson",
+    "adrenaline"
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "book_ahead": true,
+   "season": "Windiest May to November. Summer has lighter wind days, which suits a first lesson.",
+   "secret": "Book two shorter sessions on consecutive days rather than one long one. Day two is when it clicks.",
+   "rain": "Kite lessons still run in drizzle. In a proper storm, go up to Chamarel instead.",
+   "pairs": [
+    "freedom-mountain",
+    "sunrise-on-le-morne"
+   ],
+   "needs_check": false,
+   "sort_order": 60,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "10:00",
+     "title": "Semi-private kitesurf lesson",
+     "body": "Gear, safety and water start with KiteLagoon Vibes.",
+     "place": "Le Morne kite lagoon",
+     "lat": -20.47,
+     "lng": 57.32,
+     "approx": true,
+     "activity_id": "7a8c7272-3cbf-4d21-bd0a-4cf13e6b1e34",
+     "link_url": null,
+     "activity": {
+      "title": "Semi-Private Kitesurf Lesson at Le Morne",
+      "provider": "KiteLagoon Vibes",
+      "url": "https://andeor.travel/tour/kitelagoon-vibes-semi-private-kitesurf-lesson-le-morne?aff=moris-diaries-soqggf&prop=listing%3Ae921e61d-b80a-4950-a619-1e8eb9135bdf",
+      "price": 4400
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Lessons, rental and downwinders",
+     "body": "Paradise KiteSurfing runs supervision and the famous downwinder for riders who already know how. Message us to book.",
+     "place": "Le Morne kite lagoon",
+     "lat": -20.47,
+     "lng": 57.32,
+     "approx": true,
+     "activity_id": "0a7ec8b5-ffe5-46b4-b0fe-f99e10a3b808",
+     "link_url": null,
+     "activity": {
+      "title": "Kite lessons, rental, supervision and downwinders",
+      "provider": "Paradise KiteSurfing Mauritius",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "14:00",
+     "title": "Le Morne public beach",
+     "body": "Watch the pros from the sand and rest your arms.",
+     "place": "Le Morne public beach",
+     "lat": -20.4555,
+     "lng": 57.3115,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "river-at-dawn",
+   "suit": "water",
+   "rank": 7,
+   "emoji": "🌅",
+   "title": "The River at Dawn",
+   "hook": "Kayak up the Tamarin river as mist lifts off the water, then breakfast by the bay.",
+   "intro": "Before the surfers wake up, the Tamarin river is glass. Herons stand in the shallows and the mountains turn pink. It's a gentle paddle, and you're back for a long breakfast before most people have had coffee.",
+   "kind": "sunrise",
+   "coast": "west",
+   "base": "west",
+   "duration": "2½ h",
+   "start": "06:00",
+   "intensity": 2,
+   "budget": 1,
+   "best_for": [
+    "couples",
+    "solo",
+    "families"
+   ],
+   "tags": [
+    "kayak",
+    "sunrise",
+    "slow"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. Winter sunrises (around 06:45) are friendlier than summer ones (around 05:30).",
+   "secret": "Swap sunrise for the sunset paddle if you're not a morning person. Same river, with orange light instead.",
+   "rain": "Light rain on the river is magical. In heavy rain, stay in bed.",
+   "pairs": [
+    "dolphin-crystal-rock",
+    "west-sunset-crawl"
+   ],
+   "needs_check": false,
+   "sort_order": 70,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "06:00",
+     "title": "Sunrise kayak on the Tamarin river",
+     "body": "Guided by Yanature, who know the birds by name. Message us to book.",
+     "place": "Tamarin river mouth",
+     "lat": -20.324,
+     "lng": 57.378,
+     "approx": true,
+     "activity_id": "bc9042ad-707a-4db8-b426-d0bc4aa1050a",
+     "link_url": null,
+     "activity": {
+      "title": "Sunrise Kayak on the Tamarin River",
+      "provider": "Yanature",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Guided kayak tour, any time of day",
+     "body": "The same river, bookable online.",
+     "place": "Tamarin river mouth",
+     "lat": -20.324,
+     "lng": 57.378,
+     "approx": true,
+     "activity_id": "575e802b-d92c-4586-a476-d16503b1f38b",
+     "link_url": null,
+     "activity": {
+      "title": "Guided Kayak Tour on Tamarin River",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/tamarin-l110542/mauritius-guided-kayak-tour-on-tamarin-river-t430962/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "08:30",
+     "title": "Breakfast in Tamarin, then the salt pans",
+     "body": "The salt pans glow at the edge of the village. Walk them after breakfast.",
+     "place": "Tamarin salt pans",
+     "lat": -20.3305,
+     "lng": 57.381,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "twenty-thousand-leagues",
+   "suit": "water",
+   "rank": 8,
+   "emoji": "🚢",
+   "title": "Twenty Thousand Leagues, Lite",
+   "hook": "A real submarine down to 35 metres to circle a sunken ship. You stay perfectly dry.",
+   "intro": "Blue Safari's submarine takes you past coral, rays and the wreck of the Star Hope. It's air-conditioned and pressurised, and the windows are bigger than you'd expect. Kids lose their minds. So do adults.",
+   "kind": "half",
+   "coast": "north",
+   "base": "north",
+   "duration": "2 h + beach",
+   "start": "09:00",
+   "intensity": 1,
+   "budget": 3,
+   "best_for": [
+    "families",
+    "non-swimmers",
+    "first-timers"
+   ],
+   "tags": [
+    "submarine",
+    "wreck",
+    "family"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. It's the boat card that survives bad weather best.",
+   "secret": "Ask for the front seats: the pilot's dome window is the widest view.",
+   "rain": "This is the rain card for water lovers.",
+   "pairs": [
+    "gunners-quoin-run",
+    "turtle-morning"
+   ],
+   "needs_check": false,
+   "sort_order": 80,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Submarine dive to the Star Hope",
+     "body": "Two hours in the morning from Trou aux Biches. Message us and we reserve it with Blue Safari.",
+     "place": "Trou aux Biches",
+     "lat": -20.0347,
+     "lng": 57.5459,
+     "approx": false,
+     "activity_id": "923dc134-bf0b-4aed-afa2-6d76b415c6af",
+     "link_url": null,
+     "activity": {
+      "title": "Submarine Dive to the Star Hope Wreck",
+      "provider": "Blue Safari",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "12:00",
+     "title": "Mont Choisy beach",
+     "body": "A long casuarina-shaded beach for a picnic and a swim.",
+     "place": "Mont Choisy beach",
+     "lat": -20.0237,
+     "lng": 57.5523,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "five-islands-waterfall",
+   "suit": "water",
+   "rank": 9,
+   "emoji": "🏝️",
+   "title": "Five Islands and a Waterfall",
+   "hook": "Snorkel a natural aquarium, sail to a river waterfall, end on Île aux Cerfs.",
+   "intro": "The south-east lagoon packs more into one day than anywhere else. There's Trou Moutou's fish-filled pool and the ruins on Île de la Passe. The Grand River South East waterfall drops straight into the sea. Then the famous sand of Île aux Cerfs.",
+   "kind": "full",
+   "coast": "east",
+   "base": "east",
+   "duration": "7 h",
+   "start": "09:15",
+   "intensity": 2,
+   "budget": 2,
+   "best_for": [
+    "first-timers",
+    "families",
+    "friends"
+   ],
+   "tags": [
+    "catamaran",
+    "waterfall",
+    "islands",
+    "snorkelling"
+   ],
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "book_ahead": true,
+   "season": "Smoothest September to May. In winter, take it on a calm-forecast day.",
+   "secret": "Skip the busy front of Île aux Cerfs. Walk 10 minutes left along the beach and it's empty.",
+   "rain": "Swap for the Mahébourg museums and lunch (Roots 6).",
+   "pairs": [
+    "mahebourg-monday",
+    "slow-east"
+   ],
+   "needs_check": false,
+   "sort_order": 90,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:15",
+     "title": "Pointe des Régates jetty, Mahébourg",
+     "body": "Board the Blue Safari sharing catamaran. Message us to reserve.",
+     "place": "Pointe des Régates jetty, Mahébourg",
+     "lat": -20.4035,
+     "lng": 57.7045,
+     "approx": true,
+     "activity_id": "4deff3e9-8bc3-4d51-baaa-5edcc749fa02",
+     "link_url": null,
+     "activity": {
+      "title": "South East Catamaran: GRSE Waterfall & Île aux Cerfs",
+      "provider": "Blue Safari",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "10:30",
+     "title": "Trou Moutou",
+     "body": "A natural aquarium in the lagoon, snorkelled with the crew.",
+     "place": "Trou Moutou",
+     "lat": -20.41,
+     "lng": 57.75,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "13:30",
+     "title": "GRSE waterfall",
+     "body": "The river plunges over basalt straight into the sea, and you sail right up to it.",
+     "place": "Grand River South East waterfall",
+     "lat": -20.286,
+     "lng": 57.771,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "14:00",
+     "title": "Île aux Cerfs free time",
+     "body": "Sand, swim and a cocktail until 15:00. Rather go private? Salty Vibes runs its own boat.",
+     "place": "Île aux Cerfs",
+     "lat": -20.272,
+     "lng": 57.803,
+     "approx": false,
+     "activity_id": "43f37005-c958-4c64-9623-f1d88010ae54",
+     "link_url": null,
+     "activity": {
+      "title": "Five Islands and GRSE Waterfall Day Trip (private)",
+      "provider": "Salty Vibes",
+      "url": "https://andeor.travel/tour/salty-vibes-five-islands-grse-waterfall?aff=moris-diaries-soqggf&prop=listing%3Ab129859b-300e-4eb3-ab03-60807a7fb655",
+      "price": 18000
+     }
+    }
+   ]
+  },
+  {
+   "slug": "sega-on-the-sand",
+   "suit": "water",
+   "rank": 10,
+   "emoji": "🥁",
+   "title": "Séga on the Sand",
+   "hook": "Dolphins at breakfast, a beach BBQ at lunch, then live séga drums in the afternoon.",
+   "intro": "This is the boat day with a soundtrack. Karlos Excursions find the dolphins off the west coast and beach you on an island for grilled fish. Then the ravanne drums come out and the crew teaches you the hip-rolling dance enslaved Mauritians once danced in secret.",
+   "kind": "full",
+   "coast": "west",
+   "base": "west",
+   "duration": "7 h",
+   "start": "08:00",
+   "intensity": 2,
+   "budget": 1,
+   "best_for": [
+    "friends",
+    "families",
+    "party"
+   ],
+   "tags": [
+    "dolphins",
+    "bbq",
+    "live music",
+    "sega"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. Dolphin sightings are best in the early morning.",
+   "secret": "Séga isn't a show: they will pull you up to dance. Let them.",
+   "rain": "Light showers pass in minutes on the west coast. If it's a storm, take the Odysseo rain card.",
+   "pairs": [
+    "west-sunset-crawl",
+    "river-at-dawn"
+   ],
+   "needs_check": false,
+   "sort_order": 100,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "08:00",
+     "title": "Dolphins off the west coast",
+     "body": "Morning search for spinner and bottlenose dolphins.",
+     "place": "Tamarin Bay",
+     "lat": -20.3262,
+     "lng": 57.371,
+     "approx": false,
+     "activity_id": "cb430225-dc2a-4b7b-9e8e-15150fee3a81",
+     "link_url": null,
+     "activity": {
+      "title": "Full-Day Dolphins, Island BBQ, Live Sega Music",
+      "provider": "Karlos Excursions",
+      "url": "https://andeor.travel/tour/karlos-excursions-full-day-dolphins-island-bbq-live-sega-music?aff=moris-diaries-soqggf&prop=listing%3Ad303ee30-f51a-4aef-b43d-b40b1a0381d1",
+      "price": 5000
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "12:30",
+     "title": "Island BBQ",
+     "body": "Lunch on the sand of Île aux Bénitiers.",
+     "place": "Île aux Bénitiers",
+     "lat": -20.417,
+     "lng": 57.333,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "14:00",
+     "title": "Live séga",
+     "body": "Drums, dancing and rum punch until the boat heads home.",
+     "place": "Île aux Bénitiers",
+     "lat": -20.417,
+     "lng": 57.333,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "dolphin-crystal-rock",
+   "suit": "water",
+   "rank": 11,
+   "emoji": "🐬",
+   "title": "The Crystal Rock Classic",
+   "hook": "Spinner dolphins, a lagoon swim and that rock everyone photographs, in one sail.",
+   "intro": "The west coast's signature day: catamaran out of Black River at 9:15, spinner dolphins in Tamarin Bay, a swim at L'Harmonie, lunch at anchor, then Île aux Bénitiers or Crystal Rock depending on the sea. Kids from one year old welcome.",
+   "kind": "full",
+   "coast": "west",
+   "base": "west",
+   "duration": "6¼ h",
+   "start": "09:15",
+   "intensity": 2,
+   "budget": 2,
+   "best_for": [
+    "first-timers",
+    "families",
+    "couples"
+   ],
+   "tags": [
+    "catamaran",
+    "dolphins",
+    "crystal rock"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Runs every day, all year. In rough seas the captain may change course.",
+   "secret": "Dolphins come close only if boats keep their distance. Pick an operator who doesn't race other boats to them, which is why we book Blue Safari.",
+   "rain": "Casela is 15 minutes away and works in drizzle.",
+   "pairs": [
+    "sega-on-the-sand",
+    "casela-safari"
+   ],
+   "needs_check": false,
+   "sort_order": 110,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:15",
+     "title": "Le Morne Anglers Club jetty",
+     "body": "Board the Blue Safari sharing catamaran. Message us to reserve.",
+     "place": "Le Morne Anglers Club, Black River",
+     "lat": -20.36,
+     "lng": 57.366,
+     "approx": true,
+     "activity_id": "c80e40fd-0757-47f3-b23a-771d53b436fc",
+     "link_url": null,
+     "activity": {
+      "title": "South West Dolphin Catamaran: Crystal Rock & Bénitiers",
+      "provider": "Blue Safari",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "09:30",
+     "title": "Spinner dolphins, Tamarin Bay",
+     "body": "Not guaranteed, but usually there.",
+     "place": "Tamarin Bay",
+     "lat": -20.3262,
+     "lng": 57.371,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "10:30",
+     "title": "Swim at L'Harmonie",
+     "body": "Crystal water off La Preneuse.",
+     "place": "La Preneuse and the Martello Tower",
+     "lat": -20.3418,
+     "lng": 57.3633,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "13:30",
+     "title": "Île aux Bénitiers or Crystal Rock",
+     "body": "The sea decides. Prefer to book online? GetYourGuide runs the same route.",
+     "place": "Crystal Rock",
+     "lat": -20.4205,
+     "lng": 57.329,
+     "approx": true,
+     "activity_id": "f1e46096-b560-4c6d-acc6-24e5b3b20e98",
+     "link_url": null,
+     "activity": {
+      "title": "West Coast: Dolphins, Snorkelling, Crystal Rock & Bénitiers with Lunch",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/tamarin-l110542/west-dolphin-snorkel-crystalrock-ile-o-benitiers-lunch-t453948/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    }
+   ]
+  },
+  {
+   "slug": "billionaire-day",
+   "suit": "water",
+   "rank": 12,
+   "emoji": "🥂",
+   "title": "Billionaire for a Day",
+   "hook": "Your own catamaran, your own crew, your own island.",
+   "intro": "For a proposal, an anniversary or a 'we finally did it' trip, charter the whole boat. The C'est La Vie catamaran or the Maga Kani motor yacht sails to Île aux Bénitiers with a chef on board. The day runs at exactly the pace you set.",
+   "kind": "full",
+   "coast": "west",
+   "base": "west",
+   "duration": "7 h",
+   "start": "09:00",
+   "intensity": 1,
+   "budget": 4,
+   "best_for": [
+    "couples",
+    "celebrations",
+    "groups"
+   ],
+   "tags": [
+    "private",
+    "luxury",
+    "yacht",
+    "romantic"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. Charter prices are per boat, so it's better value split across a group.",
+   "secret": "Ask the crew to anchor off Crystal Rock at 16:00, when the day boats have gone home.",
+   "rain": "Private charters can usually move dates. Ask us to hold two.",
+   "pairs": [
+    "anniversary-table",
+    "magazine-cover"
+   ],
+   "needs_check": false,
+   "sort_order": 120,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "C'est La Vie private catamaran",
+     "body": "Full day to Île aux Bénitiers with the Yacht Mauritius crew.",
+     "place": "Black River jetty",
+     "lat": -20.361,
+     "lng": 57.3672,
+     "approx": true,
+     "activity_id": "13d62560-532f-4c33-8597-1a63a3a6d059",
+     "link_url": null,
+     "activity": {
+      "title": "Île aux Bénitiers Private Catamaran Full Day, C'est La Vie",
+      "provider": "Yacht Mauritius",
+      "url": "https://andeor.travel/tour/benitiers-private-catamaran-full-day-cest-la-vie?aff=moris-diaries-soqggf&prop=listing%3A2f8df771-82d3-485e-9fc1-c09615dbd624",
+      "price": 48657
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Maga Kani motor yacht",
+     "body": "Faster, glossier, and further on the same day.",
+     "place": "Black River jetty",
+     "lat": -20.361,
+     "lng": 57.3672,
+     "approx": true,
+     "activity_id": "4cfb5b2d-ed48-4cba-b4e9-8815dec0faef",
+     "link_url": null,
+     "activity": {
+      "title": "Île aux Bénitiers Private Motor Yacht Full Day, Maga Kani",
+      "provider": "Yacht Mauritius",
+      "url": "https://andeor.travel/tour/benitiers-private-motor-yacht-full-day-maga-kani?aff=moris-diaries-soqggf&prop=listing%3Ab91f3b48-9909-403f-820b-43c78cd72c8d",
+      "price": 100576
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "13:00",
+     "title": "Lunch at anchor off Bénitiers",
+     "body": "Lobster if you asked for it.",
+     "place": "Île aux Bénitiers",
+     "lat": -20.417,
+     "lng": 57.333,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "giants-of-the-deep",
+   "suit": "water",
+   "rank": 13,
+   "emoji": "🐋",
+   "title": "Giants of the Deep",
+   "hook": "Humpback whales sing off the west coast every winter. Go and listen.",
+   "intro": "Humpbacks travel up from Antarctica each winter to calve in Mauritian water. Sperm whale families live off the west coast all year. Head offshore with a marine crew, cut the engine and wait for the blow.",
+   "kind": "half",
+   "coast": "west",
+   "base": "west",
+   "duration": "4–5 h",
+   "start": "07:00",
+   "intensity": 2,
+   "budget": 3,
+   "best_for": [
+    "wildlife",
+    "couples",
+    "families"
+   ],
+   "tags": [
+    "whales",
+    "wildlife",
+    "bucket list"
+   ],
+   "months": [
+    7,
+    8,
+    9,
+    10
+   ],
+   "book_ahead": true,
+   "season": "Humpback season is July to October. Outside it, the combined dolphins-and-whales trip still finds sperm whales on good days.",
+   "secret": "Some boats carry a hydrophone. Ask to hear the humpback song.",
+   "rain": "Whales don't mind rain, but crews cancel in strong wind. Keep a back-up day.",
+   "pairs": [
+    "sega-on-the-sand",
+    "marlin-morning"
+   ],
+   "needs_check": false,
+   "sort_order": 130,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "07:00",
+     "title": "Whale watching expedition",
+     "body": "With Vitamin Sea from the west coast.",
+     "place": "Black River jetty",
+     "lat": -20.361,
+     "lng": 57.3672,
+     "approx": true,
+     "activity_id": "48ac1def-8cae-493c-99a2-b5dd3a6a423c",
+     "link_url": null,
+     "activity": {
+      "title": "Whale Watching Expedition",
+      "provider": "Vitamin Sea Mauritius",
+      "url": "https://andeor.travel/tour/vitamin-sea-whale-watching-expedition?aff=moris-diaries-soqggf&prop=listing%3A8f81b159-15cf-4bfa-ae31-b9364ad02b32",
+      "price": 30013
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Dolphins and whales, all year",
+     "body": "Pelagic Paradise's combined trip off the west coast.",
+     "place": "Black River jetty",
+     "lat": -20.361,
+     "lng": 57.3672,
+     "approx": true,
+     "activity_id": "fad42bbf-d613-49d9-9704-11133b68973f",
+     "link_url": null,
+     "activity": {
+      "title": "Dolphin and Whale Watching off the West Coast",
+      "provider": "Pelagic Paradise Mauritius",
+      "url": "https://andeor.travel/tour/pelagic-dolphin-whale-watching?aff=moris-diaries-soqggf&prop=listing%3A25c82730-0a80-4922-b245-bc930499d2e9",
+      "price": 22000
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "13:00",
+     "title": "Lunch and a nap in Tamarin",
+     "body": "You were up at six. You've earned it.",
+     "place": "Tamarin Bay",
+     "lat": -20.3262,
+     "lng": 57.371,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "underwater-waterfall",
+   "suit": "wild",
+   "rank": 1,
+   "emoji": "🛩️",
+   "title": "The Waterfall Under the Sea",
+   "hook": "Mauritius's greatest optical illusion only works from the air.",
+   "intro": "Off Le Morne, sand pours over a drop in the seabed, and from above it looks exactly like a waterfall plunging into the deep. You see it from a seaplane out of Grand Gaube or a helicopter out of Bel Ombre. It's the photo your friends won't believe.",
+   "kind": "half",
+   "coast": "south-west",
+   "base": "any",
+   "duration": "1–3 h",
+   "start": "Flexible",
+   "intensity": 1,
+   "budget": 4,
+   "best_for": [
+    "couples",
+    "bucket list",
+    "celebrations"
+   ],
+   "tags": [
+    "seaplane",
+    "helicopter",
+    "bucket list",
+    "photo"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "book_ahead": true,
+   "season": "Clearest skies April to November. Morning flights have the calmest air.",
+   "secret": "Wear dark clothes so you don't reflect in the window, and lean your lens against the glass.",
+   "rain": "Flights don't go in low cloud. Book early in your trip so there's room to reschedule.",
+   "pairs": [
+    "sunrise-on-le-morne",
+    "seven-colours"
+   ],
+   "needs_check": false,
+   "sort_order": 140,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "Seaplane",
+     "title": "Seaplane flight from Grand Gaube",
+     "body": "Take off from the lagoon, then a lap of the island.",
+     "place": "Grand Gaube",
+     "lat": -20.0072,
+     "lng": 57.662,
+     "approx": false,
+     "activity_id": "8f493d40-4def-484c-896e-c1e41f0287ca",
+     "link_url": null,
+     "activity": {
+      "title": "Seaplane Flight from Grand Gaube",
+      "provider": "Island Wings",
+      "url": "https://andeor.travel/tour/seaplane-flight-grand-gaube?aff=moris-diaries-soqggf&prop=listing%3A8fe4a3be-7849-4f65-b24e-2c0cff71c015",
+      "price": 8730
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Shared helicopter from Bel Ombre",
+     "body": "The shortest hop to the waterfall itself.",
+     "place": "C Beach Club, Bel Ombre",
+     "lat": -20.5033,
+     "lng": 57.411,
+     "approx": true,
+     "activity_id": "bb9ff5ae-8425-40bd-9bb6-37f810f1c0f8",
+     "link_url": null,
+     "activity": {
+      "title": "Underwater Waterfall Shared Helicopter Flight",
+      "provider": "Mauritius Helicopter Limited",
+      "url": "https://andeor.travel/tour/mhl-underwater-waterfall-shared-helicopter-flight?aff=moris-diaries-soqggf&prop=listing%3Acc4bca1e-30f7-4f9a-81a6-02146d0d0679",
+      "price": 11714
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "Over",
+     "title": "The underwater waterfall",
+     "body": "Off the south-west tip, below Le Morne.",
+     "place": "The underwater waterfall (seen from the air)",
+     "lat": -20.49,
+     "lng": 57.3,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "microlight-north",
+   "suit": "wild",
+   "rank": 2,
+   "emoji": "🪽",
+   "title": "Open-Air Over the Cane",
+   "hook": "A microlight flight: you, a pilot and nothing between you and the lagoon.",
+   "intro": "It's the closest thing to being a bird. You take off from a grass strip at Mon Loisir in an open-cockpit microlight, bank over the cane fields and out past Coin de Mire. Short, loud and unforgettable.",
+   "kind": "half",
+   "coast": "north",
+   "base": "north",
+   "duration": "2 h",
+   "start": "08:00",
+   "intensity": 3,
+   "budget": 3,
+   "best_for": [
+    "solo",
+    "couples",
+    "adrenaline"
+   ],
+   "tags": [
+    "microlight",
+    "flight",
+    "adrenaline"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "book_ahead": true,
+   "season": "Best in the drier months. Flights are weather-dependent and start early.",
+   "secret": "Go first thing, when the air is stillest and the lagoon is most turquoise.",
+   "rain": "Grounded in rain. Swap for L'Aventure du Sucre (Roots 3), 20 minutes away.",
+   "pairs": [
+    "amber-mangroves",
+    "sugar-rum-lilies"
+   ],
+   "needs_check": false,
+   "sort_order": 150,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "08:00",
+     "title": "Microlight from Mon Loisir",
+     "body": "With Island Wings.",
+     "place": "Mon Loisir airstrip",
+     "lat": -20.042,
+     "lng": 57.647,
+     "approx": true,
+     "activity_id": "b61b577e-2588-4053-bb45-cbe13905b2c2",
+     "link_url": null,
+     "activity": {
+      "title": "Microlight Flight from Mon Loisir",
+      "provider": "Island Wings",
+      "url": "https://andeor.travel/tour/microlight-flight-mon-loisir?aff=moris-diaries-soqggf&prop=listing%3Ae5e6f3db-9ccc-48b4-95fd-68a1786c52cb",
+      "price": 5000
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "11:00",
+     "title": "Château de Labourdonnais",
+     "body": "A colonial mansion, an orchard and a rum tasting to calm the nerves.",
+     "place": "Château de Labourdonnais",
+     "lat": -20.0701,
+     "lng": 57.6275,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "valley-of-zips",
+   "suit": "wild",
+   "rank": 3,
+   "emoji": "🧗",
+   "title": "The Valley of Zips",
+   "hook": "A 1.5 km zipline, a 350 m Nepalese bridge and a waterfall, in one park.",
+   "intro": "Valle Adventure Park sits in a green valley in the south with its own coloured earths and waterfalls. Clip into one of the longest ziplines in the Indian Ocean. Then wobble over a 350-metre rope bridge, then take a quad through the mud.",
+   "kind": "full",
+   "coast": "south",
+   "base": "south",
+   "duration": "5–6 h",
+   "start": "09:30",
+   "intensity": 4,
+   "budget": 2,
+   "best_for": [
+    "families",
+    "friends",
+    "adrenaline"
+   ],
+   "tags": [
+    "zipline",
+    "bridge",
+    "quad",
+    "waterfall"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round. After heavy rain the waterfalls are spectacular but the quad tracks are muddy, so bring a change of clothes.",
+   "secret": "Ride the Signature zipline first, while your adrenaline is fresh. The waterfall line is the encore.",
+   "rain": "Ziplines pause in thunderstorms. Grand Bassin is 20 minutes away.",
+   "pairs": [
+    "sacred-lake",
+    "tea-route"
+   ],
+   "needs_check": false,
+   "sort_order": 160,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:30",
+     "title": "Park entry",
+     "body": "The ticket covers the park, the waterfall and the walking trails.",
+     "place": "Valle Adventure Park (La Vallée des Couleurs)",
+     "lat": -20.46,
+     "lng": 57.477,
+     "approx": true,
+     "activity_id": "9c9689ea-b827-43e3-aadc-78a305fc212e",
+     "link_url": null,
+     "activity": {
+      "title": "Valle Adventure Park Entry Ticket",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/chamouny-l110912/valle-adventure-park-entry-ticket-t1197289/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "10:00",
+     "title": "Signature 1.5 km zipline",
+     "body": "The big one.",
+     "place": "Valle Adventure Park (La Vallée des Couleurs)",
+     "lat": -20.46,
+     "lng": 57.477,
+     "approx": true,
+     "activity_id": "a4caa00f-569e-439e-b434-7db4a94641ca",
+     "link_url": null,
+     "activity": {
+      "title": "Signature 1.5 km Zipline, Valle Adventure Park",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/chamouny-l110912/mauritius-signature-15km-zipline-at-valle-advenature-park-t512984/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "11:30",
+     "title": "Nepalese bridge, 350 m",
+     "body": "Don't look down. Actually, do.",
+     "place": "Valle Adventure Park (La Vallée des Couleurs)",
+     "lat": -20.46,
+     "lng": 57.477,
+     "approx": true,
+     "activity_id": "a303a7c4-bd1e-47e6-af3c-c06920277b61",
+     "link_url": null,
+     "activity": {
+      "title": "Nepalese Bridge 350 m, Valle Adventure Park",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/chamouny-l110912/mauritius-nepalese-bridge-350m-at-valle-advenature-park-t518456/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 40,
+     "time": "14:00",
+     "title": "Waterfall zipline or the double quad",
+     "body": "Pick your finale.",
+     "place": "Valle Adventure Park (La Vallée des Couleurs)",
+     "lat": -20.46,
+     "lng": 57.477,
+     "approx": true,
+     "activity_id": "2eb8a46d-62c8-4f73-aceb-00f3f4fd8f3e",
+     "link_url": null,
+     "activity": {
+      "title": "Waterfall Zipline 300 m, Valle Adventure Park",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/chamouny-l110912/mauritius-waterfall-zipline-300m-at-valle-advenature-park-t520164/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    }
+   ]
+  },
+  {
+   "slug": "wild-south-quads",
+   "suit": "wild",
+   "rank": 4,
+   "emoji": "🏍️",
+   "title": "Mud, Cane and Cliffs",
+   "hook": "Quad bikes through sugar cane to the wildest coast on the island.",
+   "intro": "The south has no reef, so the ocean hits the cliffs at full force. Bigfoot's quad routes start in the cane fields of Rivière des Anguilles and end at the edge of the land. Finish at Gris Gris, where the sea is loud enough to feel in your chest.",
+   "kind": "half",
+   "coast": "south",
+   "base": "south",
+   "duration": "4–6 h",
+   "start": "09:00",
+   "intensity": 4,
+   "budget": 2,
+   "best_for": [
+    "friends",
+    "couples",
+    "adrenaline"
+   ],
+   "tags": [
+    "quad",
+    "cliffs",
+    "adrenaline"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. In winter the cane is tall and the waves are bigger.",
+   "secret": "Pick the 22 km Sweet Scenic ride: it's the best balance of speed and views.",
+   "rain": "Quads run in rain. You will get muddy, and that's part of it.",
+   "pairs": [
+    "south-coast-road-trip",
+    "crocs-and-falls"
+   ],
+   "needs_check": false,
+   "sort_order": 170,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Wild Southern quad, 18 km",
+     "body": "A short and punchy ride with Bigfoot Adventure.",
+     "place": "Rivière des Anguilles",
+     "lat": -20.486,
+     "lng": 57.553,
+     "approx": true,
+     "activity_id": "35f495f0-c31a-4711-a85f-0feef2ed4f4c",
+     "link_url": null,
+     "activity": {
+      "title": "Wild Southern Quad Ride, 18 km",
+      "provider": "Bigfoot Adventure",
+      "url": "https://andeor.travel/tour/quad-biking-wild-southern?aff=moris-diaries-soqggf&prop=listing%3A1c377d50-b2be-4f32-98ae-ea61cf0d4167",
+      "price": 3750
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Sweet Scenic, 22 km, or Discovery, 35 km",
+     "body": "Longer routes, including a lunch stop.",
+     "place": "Rivière des Anguilles",
+     "lat": -20.486,
+     "lng": 57.553,
+     "approx": true,
+     "activity_id": "6dba96a5-89ee-465f-95eb-fd9100af8002",
+     "link_url": null,
+     "activity": {
+      "title": "Sweet Scenic Quad Ride, 22 km",
+      "provider": "Bigfoot Adventure",
+      "url": "https://andeor.travel/tour/quad-biking-sweet-scenic?aff=moris-diaries-soqggf&prop=listing%3Aada2e2e6-3030-478e-b13f-45d4cfca9a42",
+      "price": 6000
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "14:00",
+     "title": "Gris Gris cliffs",
+     "body": "Walk to the edge (behind the barrier) and watch the waves explode. Don't swim here.",
+     "place": "Gris Gris cliffs, Souillac",
+     "lat": -20.524,
+     "lng": 57.5325,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "sunrise-on-le-morne",
+   "suit": "wild",
+   "rank": 5,
+   "emoji": "⛰️",
+   "title": "Sunrise on the Mountain",
+   "hook": "Climb Le Morne Brabant in the dark and watch the sun light the lagoon from the top.",
+   "intro": "Le Morne is a UNESCO World Heritage mountain and the island's most famous hike. The last section is a real scramble, so go with a guide. At the top you look down on the lagoon, the kite lagoon and the 'underwater waterfall' reef. You're having breakfast by 10.",
+   "kind": "sunrise",
+   "coast": "south-west",
+   "base": "south-west",
+   "duration": "4 h",
+   "start": "05:00",
+   "intensity": 5,
+   "budget": 1,
+   "best_for": [
+    "active",
+    "couples",
+    "solo"
+   ],
+   "tags": [
+    "hike",
+    "sunrise",
+    "unesco",
+    "views"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "book_ahead": true,
+   "season": "Best April to November. In summer it's very hot by 9am, so the sunrise start isn't optional.",
+   "secret": "Bring gloves with grip for the final rock section, and a light jacket for the windy summit.",
+   "rain": "Wet rock is dangerous. Guides will cancel and rebook.",
+   "pairs": [
+    "freedom-mountain",
+    "hooves-on-the-sand"
+   ],
+   "needs_check": false,
+   "sort_order": 180,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "05:00",
+     "title": "Guided sunrise climb",
+     "body": "With Yanature's local guides. Message us to book.",
+     "place": "Le Morne Brabant trailhead",
+     "lat": -20.45,
+     "lng": 57.326,
+     "approx": true,
+     "activity_id": "79f666e1-2405-4433-91a0-82d536636f2a",
+     "link_url": null,
+     "activity": {
+      "title": "Sunrise Hike at Le Morne Brabant",
+      "provider": "Yanature",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "09:30",
+     "title": "Swim at Le Morne public beach",
+     "body": "The best post-hike swim on the island.",
+     "place": "Le Morne public beach",
+     "lat": -20.4555,
+     "lng": 57.3115,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "Afternoon",
+     "title": "Nap. You earned it.",
+     "body": "Or rest your legs at C Beach Club with a day pass.",
+     "place": "C Beach Club, Bel Ombre",
+     "lat": -20.5033,
+     "lng": 57.411,
+     "approx": true,
+     "activity_id": "6663ce6b-4d9c-48fb-8e4e-5d6f497a5bb0",
+     "link_url": null,
+     "activity": {
+      "title": "C Beach Club Beach & Pool Day Pass",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/bel-ombre-l110932/c-beach-club-mauritius-beach-pool-day-pass-t1498722/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    }
+   ]
+  },
+  {
+   "slug": "seven-cascades",
+   "suit": "wild",
+   "rank": 6,
+   "emoji": "💦",
+   "title": "Seven Cascades",
+   "hook": "Hike or abseil down a staircase of seven waterfalls in the middle of the island.",
+   "intro": "Tamarind Falls tumble through a gorge in seven tiers, with a swimming hole at almost every level. Hike to the viewpoints, or rope up and canyon straight down the falls with a guide. It's the most underrated day on the island.",
+   "kind": "full",
+   "coast": "central",
+   "base": "west",
+   "duration": "Half or full day",
+   "start": "08:00",
+   "intensity": 4,
+   "budget": 2,
+   "best_for": [
+    "active",
+    "friends",
+    "adrenaline"
+   ],
+   "tags": [
+    "hike",
+    "canyoning",
+    "waterfalls",
+    "swimming"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "book_ahead": true,
+   "season": "Best in the drier months. After heavy rain the falls are closed to canyoning for safety.",
+   "secret": "Wear shoes you don't mind ruining. The swims are cold and glorious.",
+   "rain": "Off the table in heavy rain. Swap for the Trou aux Cerfs crater and Eureka (Roots 10).",
+   "pairs": [
+    "highlands-and-a-volcano",
+    "river-at-dawn"
+   ],
+   "needs_check": false,
+   "sort_order": 190,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "08:00",
+     "title": "7 Cascades hike, half or full day",
+     "body": "Guided by Yanature. Message us to book.",
+     "place": "Tamarind Falls (7 Cascades)",
+     "lat": -20.353,
+     "lng": 57.459,
+     "approx": true,
+     "activity_id": "37c9f563-2f29-49c0-a8bf-ea1cfea358b5",
+     "link_url": null,
+     "activity": {
+      "title": "7 Cascades / Tamarind Falls Hike (Full Day)",
+      "provider": "Yanature",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Canyoning down the falls",
+     "body": "Abseils, jumps and natural slides.",
+     "place": "Tamarind Falls (7 Cascades)",
+     "lat": -20.353,
+     "lng": 57.459,
+     "approx": true,
+     "activity_id": "29cc66da-91cf-4ec7-b5a6-ef7d52715245",
+     "link_url": null,
+     "activity": {
+      "title": "Canyoning at Tamarind Falls",
+      "provider": "Yanature",
+      "url": null,
+      "price": null
+     }
+    }
+   ]
+  },
+  {
+   "slug": "birds-of-the-gorges",
+   "suit": "wild",
+   "rank": 7,
+   "emoji": "🦜",
+   "title": "Birds the Dodo Left Behind",
+   "hook": "Find the pink pigeon, the echo parakeet and the Mauritius kestrel in the native forest.",
+   "intro": "The dodo is gone, but Mauritius pulled three other birds back from the edge, including the world's once-rarest falcon. A specialist guide walks you through the native forest of Black River Gorges to find them, and explains how.",
+   "kind": "half",
+   "coast": "south-west",
+   "base": "south-west",
+   "duration": "4 h",
+   "start": "07:00",
+   "intensity": 2,
+   "budget": 2,
+   "best_for": [
+    "wildlife",
+    "families",
+    "solo"
+   ],
+   "tags": [
+    "birds",
+    "forest",
+    "conservation",
+    "hidden gem"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. The kestrels are most active in the morning.",
+   "secret": "Bring binoculars and keep quiet near the fruiting trees. The parakeets give themselves away by their call.",
+   "rain": "Light rain brings birds out. In a downpour, go to the Natural History Museum's dodo instead.",
+   "pairs": [
+    "sacred-lake",
+    "seven-colours"
+   ],
+   "needs_check": false,
+   "sort_order": 200,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "07:00",
+     "title": "Endemic bird-watching walk",
+     "body": "With Yanature. Message us to book.",
+     "place": "Pétrin, Black River Gorges",
+     "lat": -20.406,
+     "lng": 57.481,
+     "approx": true,
+     "activity_id": "87259d14-366e-485b-8a51-de37c66f6ab2",
+     "link_url": null,
+     "activity": {
+      "title": "Endemics of Mauritius: Bird-Watching Walk",
+      "provider": "Yanature",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "11:30",
+     "title": "Black River Gorges viewpoint",
+     "body": "The big valley view, with the waterfalls across the gorge.",
+     "place": "Black River Gorges viewpoint",
+     "lat": -20.411,
+     "lng": 57.444,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "Or",
+     "title": "Gorges forest hike",
+     "body": "Keep walking down into the valley with a guide.",
+     "place": "Black River Gorges viewpoint",
+     "lat": -20.411,
+     "lng": 57.444,
+     "approx": true,
+     "activity_id": "4a3294f6-adda-4a25-9db7-9fe0ccdd05ff",
+     "link_url": null,
+     "activity": {
+      "title": "Black River Gorges Forest Hike",
+      "provider": "Yanature",
+      "url": null,
+      "price": null
+     }
+    }
+   ]
+  },
+  {
+   "slug": "head-that-wont-fall",
+   "suit": "wild",
+   "rank": 8,
+   "emoji": "🗿",
+   "title": "The Head That Won't Fall",
+   "hook": "Climb Pieter Both, the mountain with a boulder balanced on its summit.",
+   "intro": "Pieter Both is 820 metres tall and topped by a rock 'head' that looks ready to roll off. Legend says the day it falls, the island goes with it. Only guided groups go up the final section, and the view stretches from Port Louis to the east coast.",
+   "kind": "full",
+   "coast": "central",
+   "base": "any",
+   "duration": "6 h",
+   "start": "06:30",
+   "intensity": 5,
+   "budget": 2,
+   "best_for": [
+    "active",
+    "bucket list",
+    "solo"
+   ],
+   "tags": [
+    "climb",
+    "summit",
+    "legend",
+    "adrenaline"
+   ],
+   "months": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "book_ahead": true,
+   "season": "Only in dry, calm conditions, best May to October. Guides make the call on the day.",
+   "secret": "Ask your guide to tell the legend of the milkmaid. Every local knows it.",
+   "rain": "Cancelled in the wet. Swap for Le Pouce or the museums of Port Louis below.",
+   "pairs": [
+    "capital-street-food",
+    "dodo-museum-day"
+   ],
+   "needs_check": false,
+   "sort_order": 210,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "06:30",
+     "title": "Pieter Both: guided climb",
+     "body": "An exclusive climb with Yanature. Message us to book.",
+     "place": "Pieter Both trailhead",
+     "lat": -20.195,
+     "lng": 57.557,
+     "approx": true,
+     "activity_id": "36a48e9f-b622-4216-99e7-0e2e7ff09482",
+     "link_url": null,
+     "activity": {
+      "title": "Pieter Both: Exclusive Guided Climb",
+      "provider": "Yanature",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "14:00",
+     "title": "Late lunch in Port Louis",
+     "body": "Dholl puri from the market stalls.",
+     "place": "Central Market, Port Louis",
+     "lat": -20.161,
+     "lng": 57.5034,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "buggy-and-beach-club",
+   "suit": "wild",
+   "rank": 9,
+   "emoji": "🚙",
+   "title": "Dust Then Daiquiri",
+   "hook": "A buggy through a deer-filled nature reserve in the morning, then a beach club day pass.",
+   "intro": "The Bel Ombre reserve is old plantation land gone wild, with deer, monkeys and hidden waterfalls. Drive it in a buggy, wash the dust off at C Beach Club with a pool and beach day pass, and finish with the sunset over Bel Ombre's lagoon.",
+   "kind": "full",
+   "coast": "south",
+   "base": "south",
+   "duration": "7 h",
+   "start": "09:00",
+   "intensity": 3,
+   "budget": 3,
+   "best_for": [
+    "couples",
+    "friends",
+    "families"
+   ],
+   "tags": [
+    "buggy",
+    "nature reserve",
+    "beach club"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round.",
+   "secret": "Take the dirtiest buggy seat you can get, then the cleanest sunbed at C. That's the deal.",
+   "rain": "The buggy runs in drizzle. Beach club afternoons move inside to the restaurant.",
+   "pairs": [
+    "south-coast-road-trip",
+    "valley-of-zips"
+   ],
+   "needs_check": false,
+   "sort_order": 220,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Bel Ombre Nature Reserve buggy tour",
+     "body": "Self-drive buggies with a guide.",
+     "place": "Bel Ombre nature reserve",
+     "lat": -20.488,
+     "lng": 57.415,
+     "approx": true,
+     "activity_id": "13492246-11c8-45e4-a8f3-6ced8c6e71fd",
+     "link_url": null,
+     "activity": {
+      "title": "Bel Ombre Nature Reserve Buggy Tour",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/mauritius-l2105/mauritius-bel-ombre-nature-reserve-buggy-tour-t190472/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "13:00",
+     "title": "C Beach Club day pass",
+     "body": "Pool, beach, lunch and sunset.",
+     "place": "C Beach Club, Bel Ombre",
+     "lat": -20.5033,
+     "lng": 57.411,
+     "approx": true,
+     "activity_id": "6663ce6b-4d9c-48fb-8e4e-5d6f497a5bb0",
+     "link_url": null,
+     "activity": {
+      "title": "C Beach Club Beach & Pool Day Pass",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/bel-ombre-l110932/c-beach-club-mauritius-beach-pool-day-pass-t1498722/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    }
+   ]
+  },
+  {
+   "slug": "e-bike-wild-south",
+   "suit": "wild",
+   "rank": 10,
+   "emoji": "🚲",
+   "title": "Cliffs by E-Bike",
+   "hook": "Pedal-assisted through sugar estates to clifftops no tour bus can reach.",
+   "intro": "The wild south's back roads were made for e-bikes. You get the hills without the suffering. Yanature's route links cane tracks, villages and cliff paths, with a guided cliff-and-forest walk for those who want more.",
+   "kind": "half",
+   "coast": "south",
+   "base": "south",
+   "duration": "4 h",
+   "start": "08:30",
+   "intensity": 3,
+   "budget": 2,
+   "best_for": [
+    "active",
+    "couples",
+    "families"
+   ],
+   "tags": [
+    "e-bike",
+    "cliffs",
+    "villages"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. Winter mornings are perfect cycling weather.",
+   "secret": "Stop at a village tabagie for a cold drink and a gâteau piment. It's the best fuel there is.",
+   "rain": "Cycling in warm rain is fun until it isn't. Rebook for the next morning.",
+   "pairs": [
+    "wild-south-quads",
+    "tea-route"
+   ],
+   "needs_check": false,
+   "sort_order": 230,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "08:30",
+     "title": "Wild South e-bike adventure",
+     "body": "Message us to book with Yanature.",
+     "place": "St Félix beach",
+     "lat": -20.5105,
+     "lng": 57.4705,
+     "approx": true,
+     "activity_id": "1bbcf062-f9a3-46a4-a0e9-1e2235d6a54d",
+     "link_url": null,
+     "activity": {
+      "title": "Wild South E-Bike Adventure",
+      "provider": "Yanature",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Cliff and forest hike",
+     "body": "The same coast on foot.",
+     "place": "Gris Gris cliffs, Souillac",
+     "lat": -20.524,
+     "lng": 57.5325,
+     "approx": false,
+     "activity_id": "97031a79-30eb-48b5-8c80-13b090014f98",
+     "link_url": null,
+     "activity": {
+      "title": "The Wild South Cliff & Forest Hike",
+      "provider": "Yanature",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "13:00",
+     "title": "Lunch at St Félix",
+     "body": "A quiet beach with the reef starting again.",
+     "place": "St Félix beach",
+     "lat": -20.5105,
+     "lng": 57.4705,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "vespa-dolce-vita",
+   "suit": "wild",
+   "rank": 11,
+   "emoji": "🛵",
+   "title": "La Dolce Vita, Mauritian Style",
+   "hook": "A vintage Vespa convoy through the south, with secret stops included.",
+   "intro": "Pastel scooters, open roads and a guide who knows the places you'd never find alone: a hidden waterfall, a tea stop, a fisherman's beach. It's slow, very photogenic and gloriously unserious.",
+   "kind": "half",
+   "coast": "south",
+   "base": "south",
+   "duration": "4 h",
+   "start": "09:00",
+   "intensity": 2,
+   "budget": 2,
+   "best_for": [
+    "couples",
+    "friends",
+    "photo"
+   ],
+   "tags": [
+    "vespa",
+    "vintage",
+    "photo",
+    "hidden gem"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round.",
+   "secret": "Moris Diaries users get 10% off with Mauvintage directly. Message us and we'll set it up.",
+   "rain": "Light rain is OK under a poncho. Heavy rain means rescheduling.",
+   "pairs": [
+    "tea-route",
+    "south-coast-road-trip"
+   ],
+   "needs_check": false,
+   "sort_order": 240,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Vintage Vespa experience",
+     "body": "Book online.",
+     "place": "Rivière des Anguilles",
+     "lat": -20.486,
+     "lng": 57.553,
+     "approx": true,
+     "activity_id": "6979d7a7-2fdd-4fad-99dd-beb68ec13b94",
+     "link_url": null,
+     "activity": {
+      "title": "South Mauritius: Authentic Vintage Vespa Experience",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/mauritius-l169137/south-mauritius-authentic-vintage-vespa-experience-t1330486/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Mauvintage immersive Vespa tour",
+     "body": "Our partner: 10% off for app users.",
+     "place": "Rivière des Anguilles",
+     "lat": -20.486,
+     "lng": 57.553,
+     "approx": true,
+     "activity_id": "1357a4ca-4e6b-4b41-a0d1-0fd3e74da5d1",
+     "link_url": null,
+     "activity": {
+      "title": "Immersive Vespa Guided Tour (10% for Moris Diaries users)",
+      "provider": "Mauvintage Xperience",
+      "url": null,
+      "price": null
+     }
+    }
+   ]
+  },
+  {
+   "slug": "hooves-on-the-sand",
+   "suit": "wild",
+   "rank": 12,
+   "emoji": "🐎",
+   "title": "Swim With Your Horse",
+   "hook": "Ride along Le Morne beach, then into the lagoon, until your horse is swimming.",
+   "intro": "Haras du Morne's horses know the beach better than you know your street. The ride follows the sand under the mountain. On the swim session, you go into the lagoon bareback until the horse lifts off the bottom and swims. It's one of the most surreal feelings on the island.",
+   "kind": "half",
+   "coast": "south-west",
+   "base": "south-west",
+   "duration": "2–3 h",
+   "start": "08:00",
+   "intensity": 3,
+   "budget": 2,
+   "best_for": [
+    "couples",
+    "bucket list",
+    "families"
+   ],
+   "tags": [
+    "horse riding",
+    "swim",
+    "beach"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round, in the morning.",
+   "secret": "Book the earliest slot. The light on Le Morne at 8am is the photo.",
+   "rain": "Rides go ahead in light rain.",
+   "pairs": [
+    "sunrise-on-le-morne",
+    "kite-school"
+   ],
+   "needs_check": false,
+   "sort_order": 250,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "08:00",
+     "title": "Horse riding at Le Morne",
+     "body": "Beach ride with Haras du Morne.",
+     "place": "Haras du Morne stables",
+     "lat": -20.448,
+     "lng": 57.32,
+     "approx": true,
+     "activity_id": "185b4c2c-8914-41d5-ac54-4d50c354a9a1",
+     "link_url": null,
+     "activity": {
+      "title": "Horse Riding at Le Morne",
+      "provider": "Haras du Morne",
+      "url": "https://andeor.travel/tour/horse-riding-le-morne?aff=moris-diaries-soqggf&prop=listing%3A0ea6fc37-ec1d-4401-aebe-eeb72e1c94a6",
+      "price": 4300
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Horse swimming",
+     "body": "The ride, plus the swim.",
+     "place": "Le Morne public beach",
+     "lat": -20.4555,
+     "lng": 57.3115,
+     "approx": false,
+     "activity_id": "43598cef-6183-432d-9d5b-77a075e8074d",
+     "link_url": null,
+     "activity": {
+      "title": "Horse Swimming at Le Morne",
+      "provider": "Haras du Morne",
+      "url": "https://andeor.travel/tour/horse-swimming-le-morne?aff=moris-diaries-soqggf&prop=listing%3Ae6647daf-26cb-411d-bb0a-139d67c24e84",
+      "price": 5900
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "11:00",
+     "title": "Brunch at Macondé",
+     "body": "Then the famous coast-road bend and its viewpoint.",
+     "place": "Macondé viewpoint",
+     "lat": -20.4882,
+     "lng": 57.372,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "marlin-morning",
+   "suit": "wild",
+   "rank": 13,
+   "emoji": "🎣",
+   "title": "Marlin Morning",
+   "hook": "Black River is one of the world's big-game fishing ports. Go and fight a marlin.",
+   "intro": "Black River sits close to the drop-off, where the deep water arrives just beyond the reef, and blue marlin, tuna and wahoo hunt there. Head out at dawn on a sportfishing boat, strap into the fighting chair and wait for the reel to scream.",
+   "kind": "half",
+   "coast": "west",
+   "base": "west",
+   "duration": "5–6 h",
+   "start": "06:30",
+   "intensity": 3,
+   "budget": 4,
+   "best_for": [
+    "friends",
+    "groups",
+    "bucket list"
+   ],
+   "tags": [
+    "fishing",
+    "big game",
+    "adrenaline"
+   ],
+   "months": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "book_ahead": true,
+   "season": "Marlin season peaks October to April. Tuna and wahoo run year round.",
+   "secret": "Most good crews tag and release billfish. Ask for it.",
+   "rain": "Fishing goes ahead in rain, and is cancelled only in high wind.",
+   "pairs": [
+    "giants-of-the-deep",
+    "west-sunset-crawl"
+   ],
+   "needs_check": false,
+   "sort_order": 260,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "06:30",
+     "title": "Private big game fishing",
+     "body": "With Fish Whisperer from Black River.",
+     "place": "Black River jetty",
+     "lat": -20.361,
+     "lng": 57.3672,
+     "approx": true,
+     "activity_id": "657b2cd8-3e8c-4192-9a78-8bf7754337a7",
+     "link_url": null,
+     "activity": {
+      "title": "Private Big Game Fishing from Black River",
+      "provider": "Fish Whisperer",
+      "url": "https://andeor.travel/tour/fish-whisperer-big-game-fishing?aff=moris-diaries-soqggf&prop=listing%3A0f18c870-281c-4e53-aace-b689dc4d3bb8",
+      "price": 27000
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Pelagic Paradise or Salty Vibes",
+     "body": "Pelagic Paradise from Black River, or Salty Vibes from the south-east.",
+     "place": "Black River jetty",
+     "lat": -20.361,
+     "lng": 57.3672,
+     "approx": true,
+     "activity_id": "2dc51d11-8ecd-406c-bfc2-a971a9dbf602",
+     "link_url": null,
+     "activity": {
+      "title": "Big Game Fishing Charter from Black River",
+      "provider": "Pelagic Paradise Mauritius",
+      "url": "https://andeor.travel/tour/pelagic-big-game-fishing?aff=moris-diaries-soqggf&prop=listing%3Aed1d2560-a923-4462-86de-b04c6ec41573",
+      "price": 22000
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "13:00",
+     "title": "Cook your catch",
+     "body": "Ask a restaurant in Black River to grill it. Many will.",
+     "place": "Black River jetty",
+     "lat": -20.361,
+     "lng": 57.3672,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "capital-street-food",
+   "suit": "roots",
+   "rank": 1,
+   "emoji": "🥙",
+   "title": "Eat Port Louis",
+   "hook": "Dholl puri, gâteau piment and alouda: the capital, one street snack at a time.",
+   "intro": "Port Louis is loud, hot and the best-fed square mile in the Indian Ocean. A local guide walks you through the Central Market and Chinatown, past colonial facades and the Jummah Mosque, feeding you every few hundred metres. You'll understand the island better by lunch.",
+   "kind": "half",
+   "coast": "capital",
+   "base": "any",
+   "duration": "4 h",
+   "start": "09:30",
+   "intensity": 2,
+   "budget": 1,
+   "best_for": [
+    "first-timers",
+    "foodies",
+    "solo",
+    "couples"
+   ],
+   "tags": [
+    "street food",
+    "walking tour",
+    "culture",
+    "markets"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. Weekday mornings are the market at full volume. Sunday afternoons the city sleeps.",
+   "secret": "Order alouda 'avec glace', with crushed ice. The basil seeds are supposed to be there.",
+   "rain": "The market is covered. The rest of the walk becomes a dash between arcades.",
+   "pairs": [
+    "dodo-museum-day",
+    "sugar-rum-lilies"
+   ],
+   "needs_check": false,
+   "sort_order": 270,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:30",
+     "title": "Heritage and street food walk",
+     "body": "Andeor Originals' tasting walk through the old city.",
+     "place": "Central Market, Port Louis",
+     "lat": -20.161,
+     "lng": 57.5034,
+     "approx": false,
+     "activity_id": "f68587cb-e8cf-4195-8f3e-ab4d5b4cfb88",
+     "link_url": null,
+     "activity": {
+      "title": "Port Louis Heritage and Street Food Walk",
+      "provider": "Andeor Originals",
+      "url": "https://andeor.travel/tour/port-louis-heritage-and-street-food-walk?aff=moris-diaries-soqggf&prop=listing%3Ad033aa0c-6977-4b84-b1b8-a4f7bea52629",
+      "price": 3000
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Book it on GetYourGuide",
+     "body": "The same idea, bookable with code MAURITIUSEDITS5 for 5% off in the app.",
+     "place": "Central Market, Port Louis",
+     "lat": -20.161,
+     "lng": 57.5034,
+     "approx": false,
+     "activity_id": "eb199f07-3247-4047-8526-b032a26fb26c",
+     "link_url": null,
+     "activity": {
+      "title": "Port Louis Heritage Walking Tour with Street Food Tastings",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/port-louis-l1858/port-louis-heritage-walking-tour-with-street-food-tastings-t1427836/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "11:00",
+     "title": "Chinatown and the Jummah Mosque",
+     "body": "Royal Street's facades, herbalists and a mosque from 1850.",
+     "place": "Chinatown and Jummah Mosque",
+     "lat": -20.16,
+     "lng": 57.506,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "13:00",
+     "title": "Caudan Waterfront",
+     "body": "Walk off lunch by the harbour, under the umbrella street.",
+     "place": "Caudan Waterfront",
+     "lat": -20.162,
+     "lng": 57.4985,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "dodo-museum-day",
+   "suit": "roots",
+   "rank": 2,
+   "emoji": "🦤",
+   "title": "Meet the Dodo",
+   "hook": "The island's most famous resident, the world's most valuable stamps and a UNESCO quay, all walkable.",
+   "intro": "Start with the dodo skeleton at the Natural History Museum. Then the Blue Penny Museum, home of the 1847 'Post Office' stamps that collectors fight wars over. Then Aapravasi Ghat, the quay where half a million indentured labourers first set foot on the island. A big day for small feet.",
+   "kind": "half",
+   "coast": "capital",
+   "base": "any",
+   "duration": "4–5 h",
+   "start": "10:00",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "families",
+    "culture",
+    "rainy day"
+   ],
+   "tags": [
+    "museums",
+    "history",
+    "unesco",
+    "dodo"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round. Check opening days: most museums close on Sundays and public holidays.",
+   "secret": "At Aapravasi Ghat, find the original stone steps. Many Mauritians' great-great-grandparents climbed them.",
+   "rain": "This is a rain card.",
+   "pairs": [
+    "capital-street-food",
+    "grey-day"
+   ],
+   "needs_check": true,
+   "sort_order": 280,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "10:00",
+     "title": "Natural History Museum",
+     "body": "The dodo, reconstructed, and the story of how it vanished.",
+     "place": "Natural History Museum (the dodo)",
+     "lat": -20.1625,
+     "lng": 57.504,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "11:15",
+     "title": "Aapravasi Ghat",
+     "body": "The UNESCO immigration depot, with a free interpretation centre.",
+     "place": "Aapravasi Ghat (UNESCO)",
+     "lat": -20.1585,
+     "lng": 57.5028,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "12:30",
+     "title": "Blue Penny Museum, Caudan",
+     "body": "Stamps, maps and the original Paul et Virginie statue.",
+     "place": "Blue Penny Museum",
+     "lat": -20.1622,
+     "lng": 57.4991,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "15:00",
+     "title": "Odysseo Oceanarium",
+     "body": "The finale for kids: sharks, turtles and a tunnel.",
+     "place": "Odysseo Oceanarium",
+     "lat": -20.1567,
+     "lng": 57.4955,
+     "approx": true,
+     "activity_id": "a3c7b40d-0774-42e3-82bb-408572e3e787",
+     "link_url": null,
+     "activity": {
+      "title": "Odysseo Oceanarium Entry Ticket",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/port-louis-l1858/port-louis-odysseo-oceanarium-mauritius-ticket-t572263/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    }
+   ]
+  },
+  {
+   "slug": "sugar-rum-lilies",
+   "suit": "roots",
+   "rank": 3,
+   "emoji": "🍬",
+   "title": "Sugar, Rum and Giant Lilies",
+   "hook": "An old sugar mill, a rum tasting and lily pads big enough to sit a child on.",
+   "intro": "Sugar built Mauritius. L'Aventure du Sucre tells the story inside a real mill, and ends with tastings of special sugars and rums. Cross the road to Pamplemousses, the oldest botanical garden in the southern hemisphere, for the giant Victoria water lilies. Finish at Labourdonnais for orchard juices and more rum.",
+   "kind": "full",
+   "coast": "north",
+   "base": "north",
+   "duration": "6 h",
+   "start": "09:30",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "first-timers",
+    "families",
+    "culture"
+   ],
+   "tags": [
+    "sugar",
+    "rum",
+    "garden",
+    "history"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round. The lilies are at their most dramatic in summer (December to April).",
+   "secret": "At Pamplemousses, hire one of the licensed guides at the gate. The talipot palm that flowers once in 40 years makes more sense with a story.",
+   "rain": "L'Aventure du Sucre is fully indoors. Do it in the rain and the garden when it clears.",
+   "pairs": [
+    "amber-mangroves",
+    "microlight-north"
+   ],
+   "needs_check": false,
+   "sort_order": 290,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:30",
+     "title": "L'Aventure du Sucre",
+     "body": "Museum in a former sugar factory, with a tasting. 5% off in the GetYourGuide app with MAURITIUSEDITS5.",
+     "place": "L'Aventure du Sucre, Beau Plan",
+     "lat": -20.0997,
+     "lng": 57.5738,
+     "approx": false,
+     "activity_id": "7b20892e-d4e9-44d5-8d12-a02abdaae853",
+     "link_url": null,
+     "activity": {
+      "title": "Entry Ticket to L'Aventure du Sucre",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/pamplemousses-l110327/mauritius-entry-ticket-to-l-aventure-du-sucre-t1199339/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "12:30",
+     "title": "SSR Botanical Garden",
+     "body": "Giant lilies, giant tortoises and spice trees.",
+     "place": "SSR Botanical Garden, Pamplemousses",
+     "lat": -20.1046,
+     "lng": 57.5797,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "15:00",
+     "title": "Château de Labourdonnais",
+     "body": "A colonial mansion, an orchard and a rum tasting.",
+     "place": "Château de Labourdonnais",
+     "lat": -20.0701,
+     "lng": 57.6275,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "tea-route",
+   "suit": "roots",
+   "rank": 4,
+   "emoji": "🍵",
+   "title": "The Tea Route",
+   "hook": "A tea factory, a vanilla greenhouse and a rum house, through the cool green south.",
+   "intro": "Mauritius grows its own vanilla tea, and the south's misty plateau is where it happens. Taste at Bois Chéri, with its lake-view pavilion. Then drive down through the cane to Saint Aubin for vanilla, rum and a long Creole lunch on a colonial veranda.",
+   "kind": "full",
+   "coast": "south",
+   "base": "south",
+   "duration": "6 h",
+   "start": "10:00",
+   "intensity": 1,
+   "budget": 2,
+   "best_for": [
+    "couples",
+    "foodies",
+    "slow"
+   ],
+   "tags": [
+    "tea",
+    "vanilla",
+    "rum",
+    "colonial houses"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round. The plateau is noticeably cooler, so bring a layer.",
+   "secret": "Buy the vanilla tea at the factory. It never tastes the same from the airport shop.",
+   "rain": "It's all indoors or on verandas. A perfect rain card.",
+   "pairs": [
+    "sacred-lake",
+    "crocs-and-falls"
+   ],
+   "needs_check": true,
+   "sort_order": 300,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "10:00",
+     "title": "Bois Chéri tea factory",
+     "body": "A factory tour, then tasting above the plantation lake.",
+     "place": "Bois Chéri tea factory",
+     "lat": -20.426,
+     "lng": 57.525,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "13:00",
+     "title": "Saint Aubin",
+     "body": "Vanilla greenhouse, rum distillery and Creole lunch.",
+     "place": "Saint Aubin plantation house",
+     "lat": -20.493,
+     "lng": 57.541,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "16:00",
+     "title": "Rochester Falls",
+     "body": "A short detour to see the basalt columns.",
+     "place": "Rochester Falls",
+     "lat": -20.4985,
+     "lng": 57.5205,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "sacred-lake",
+   "suit": "roots",
+   "rank": 5,
+   "emoji": "🛕",
+   "title": "The Sacred Lake",
+   "hook": "A crater lake held sacred by half the island, a 33-metre Shiva, and the gorges beyond.",
+   "intro": "Hindu Mauritians believe Grand Bassin, or Ganga Talao, connects to the Ganges itself. Every year hundreds of thousands walk here for Maha Shivaratri. The temples on its shore are calm, and the giant Mangal Mahadev statue at the entrance is unforgettable. Continue to the Black River Gorges viewpoint and Alexandra Falls.",
+   "kind": "half",
+   "coast": "central",
+   "base": "any",
+   "duration": "4–5 h",
+   "start": "09:00",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "culture",
+    "families",
+    "first-timers"
+   ],
+   "tags": [
+    "temple",
+    "culture",
+    "viewpoints"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round. Around Maha Shivaratri (February or March) it's a moving sight, but very busy.",
+   "secret": "Dress modestly and take shoes off before the temples. Hold on to food: the monkeys are bold.",
+   "rain": "The plateau is often in cloud. Go in the morning, when it's most likely to be clear.",
+   "pairs": [
+    "birds-of-the-gorges",
+    "valley-of-zips"
+   ],
+   "needs_check": false,
+   "sort_order": 310,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Mangal Mahadev",
+     "body": "The 33-metre statue of Shiva at the entrance to the lake.",
+     "place": "Mangal Mahadev statue",
+     "lat": -20.421,
+     "lng": 57.493,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "09:30",
+     "title": "Grand Bassin temples",
+     "body": "Walk the lakeshore temples.",
+     "place": "Grand Bassin (Ganga Talao)",
+     "lat": -20.418,
+     "lng": 57.491,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "11:00",
+     "title": "Black River Gorges viewpoint",
+     "body": "The biggest view on the island.",
+     "place": "Black River Gorges viewpoint",
+     "lat": -20.411,
+     "lng": 57.444,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "12:00",
+     "title": "Alexandra Falls",
+     "body": "A short walk to a falls viewpoint.",
+     "place": "Alexandra Falls",
+     "lat": -20.404,
+     "lng": 57.467,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "mahebourg-monday",
+   "suit": "roots",
+   "rank": 6,
+   "emoji": "🧺",
+   "title": "Mahébourg Monday",
+   "hook": "Monday is market day in the old fishing capital, followed by a home-cooked lunch.",
+   "intro": "Mahébourg's Monday market spills down to the waterfront with spices, fabric, chillies and gâteau piment fresh from the fryer. Walk it with a coconut, then sit down to a Creole lunch at Kwizine Mama's. Finish at the naval museum, where the French beat the British in 1810.",
+   "kind": "half",
+   "coast": "east",
+   "base": "south-east",
+   "duration": "5 h",
+   "start": "09:00",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "foodies",
+    "culture",
+    "couples"
+   ],
+   "tags": [
+    "market",
+    "creole lunch",
+    "history"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. The big market is Monday, and other days are quieter.",
+   "secret": "The waterfront promenade at Pointe des Régates is where locals walk at sunset. Join them.",
+   "rain": "The market is half covered, and lunch and the museum are indoors.",
+   "pairs": [
+    "glass-bottom-blue-bay",
+    "five-islands-waterfall"
+   ],
+   "needs_check": false,
+   "sort_order": 320,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Mahébourg market",
+     "body": "Mondays are biggest.",
+     "place": "Mahébourg market and waterfront",
+     "lat": -20.4078,
+     "lng": 57.7,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "12:30",
+     "title": "Traditional Mauritian lunch",
+     "body": "A home-cooked feast with Kwizine Mama.",
+     "place": "Mahébourg market and waterfront",
+     "lat": -20.4078,
+     "lng": 57.7,
+     "approx": false,
+     "activity_id": "bd09cfb3-1362-4b63-8c26-13a8a1dd6636",
+     "link_url": null,
+     "activity": {
+      "title": "Traditional Mauritian Lunch in Mahébourg",
+      "provider": "Kwizine Mama",
+      "url": "https://andeor.travel/tour/traditional-mauritian-lunch-mahebourg?aff=moris-diaries-soqggf&prop=listing%3Ab10c2805-f844-46f6-a745-53daaf27d4e1",
+      "price": 2800
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "14:30",
+     "title": "National History Museum, Mahébourg",
+     "body": "An old colonial house with the Battle of Grand Port story.",
+     "place": "National History Museum, Mahébourg",
+     "lat": -20.4115,
+     "lng": 57.699,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "17:00",
+     "title": "Pointe des Régates at sunset",
+     "body": "The waterfront, with the boats coming home.",
+     "place": "Pointe des Régates jetty, Mahébourg",
+     "lat": -20.4035,
+     "lng": 57.7045,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "cook-like-mama",
+   "suit": "roots",
+   "rank": 7,
+   "emoji": "🍛",
+   "title": "Cook Like a Mauritian Mama",
+   "hook": "Shop the market with a local cook, then learn to make curry, rougaille and farata.",
+   "intro": "You buy the ingredients yourself at the market, carry them back and cook in a family kitchen. Then you eat everything you made, which is the point. It's the souvenir that keeps paying back: you'll make that rougaille for years.",
+   "kind": "half",
+   "coast": "east",
+   "base": "south-east",
+   "duration": "4–5 h",
+   "start": "09:00",
+   "intensity": 1,
+   "budget": 2,
+   "best_for": [
+    "foodies",
+    "couples",
+    "families"
+   ],
+   "tags": [
+    "cooking class",
+    "market",
+    "food"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round.",
+   "secret": "Ask for the masala recipe written down. Every family has a different one.",
+   "rain": "Indoors. The perfect rain card.",
+   "pairs": [
+    "glass-bottom-blue-bay",
+    "ebony-island"
+   ],
+   "needs_check": false,
+   "sort_order": 330,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Cooking and market experience",
+     "body": "With Kwizine Mama in Mahébourg.",
+     "place": "Mahébourg market and waterfront",
+     "lat": -20.4078,
+     "lng": 57.7,
+     "approx": false,
+     "activity_id": "5675fcc4-b3a4-44c9-9436-c3beadfa1fea",
+     "link_url": null,
+     "activity": {
+      "title": "Mauritian Cooking & Market Experience, Mahébourg",
+      "provider": "Kwizine Mama",
+      "url": "https://andeor.travel/tour/mauritian-cooking-class-mahebourg?aff=moris-diaries-soqggf&prop=listing%3A4bdf4b3d-794d-4c9d-b4dc-23fe3cc94898",
+      "price": 3300
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "14:00",
+     "title": "Blue Bay swim",
+     "body": "Ten minutes down the road.",
+     "place": "Blue Bay Marine Park",
+     "lat": -20.4432,
+     "lng": 57.7125,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "freedom-mountain",
+   "suit": "roots",
+   "rank": 8,
+   "emoji": "🕊️",
+   "title": "Freedom Mountain",
+   "hook": "The story behind Le Morne: escaped slaves, a cliff, and a World Heritage memorial.",
+   "intro": "In the 18th and 19th centuries, people who escaped slavery hid in the caves of Le Morne. That's why UNESCO lists it as a symbol of resistance. Walk the trail around its base with a local guide and stand at the Slave Route Monument. The beautiful beach reads differently afterwards.",
+   "kind": "half",
+   "coast": "south-west",
+   "base": "south-west",
+   "duration": "4 h",
+   "start": "08:30",
+   "intensity": 3,
+   "budget": 1,
+   "best_for": [
+    "culture",
+    "couples",
+    "solo"
+   ],
+   "tags": [
+    "history",
+    "unesco",
+    "hike",
+    "memorial"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. In summer, start early.",
+   "secret": "Pause at the monument quietly. It is a memorial, not a backdrop.",
+   "rain": "The lower trail is fine in drizzle.",
+   "pairs": [
+    "sunrise-on-le-morne",
+    "kite-school"
+   ],
+   "needs_check": false,
+   "sort_order": 340,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "08:30",
+     "title": "Around Le Morne hike",
+     "body": "With a Yanature guide. Message us to book.",
+     "place": "Le Morne Brabant trailhead",
+     "lat": -20.45,
+     "lng": 57.326,
+     "approx": true,
+     "activity_id": "00ca8593-499f-4fa9-adc9-602f11156d52",
+     "link_url": null,
+     "activity": {
+      "title": "Around Le Morne Hike",
+      "provider": "Yanature",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "11:30",
+     "title": "Slave Route Monument",
+     "body": "At the foot of the mountain.",
+     "place": "Slave Route Monument, Le Morne",
+     "lat": -20.4589,
+     "lng": 57.3192,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "12:30",
+     "title": "Le Morne village",
+     "body": "Lunch in the village, not the hotels.",
+     "place": "Le Morne village",
+     "lat": -20.463,
+     "lng": 57.329,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "seven-colours",
+   "suit": "roots",
+   "rank": 9,
+   "emoji": "🌈",
+   "title": "Seven Colours of Chamarel",
+   "hook": "Rainbow dunes, a 100-metre waterfall, a rum tasting and the best view in the west.",
+   "intro": "Chamarel is the classic inland day for a reason. The Seven Coloured Earths are dunes of volcanic soil in reds, purples and ochres that never mix. The waterfall is next door. Then a distillery lunch at the Rhumerie, and Ebony Forest's Sublime Point, where the whole south-west coast lies below you.",
+   "kind": "full",
+   "coast": "south-west",
+   "base": "west",
+   "duration": "6–7 h",
+   "start": "09:00",
+   "intensity": 2,
+   "budget": 2,
+   "best_for": [
+    "first-timers",
+    "families",
+    "couples"
+   ],
+   "tags": [
+    "geopark",
+    "waterfall",
+    "rum",
+    "views"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round. Morning light makes the earths' colours brightest.",
+   "secret": "The free viewpoint just past Le Chamarel restaurant has the same view as the paid terraces.",
+   "rain": "Earths are muted in rain, but the distillery and the Ebony Forest walk are still worth it.",
+   "pairs": [
+    "underwater-waterfall",
+    "west-sunset-crawl"
+   ],
+   "needs_check": false,
+   "sort_order": 350,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Seven Coloured Earths",
+     "body": "The geopark, with giant tortoises too.",
+     "place": "Seven Coloured Earths",
+     "lat": -20.44,
+     "lng": 57.373,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "10:00",
+     "title": "Chamarel Falls",
+     "body": "A 100-metre drop into a green bowl.",
+     "place": "Chamarel Falls",
+     "lat": -20.443,
+     "lng": 57.385,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "12:00",
+     "title": "Rhumerie de Chamarel",
+     "body": "Distillery tour, tasting and lunch on the terrace.",
+     "place": "Rhumerie de Chamarel",
+     "lat": -20.4285,
+     "lng": 57.39,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "15:00",
+     "title": "Ebony Forest, Sublime Point",
+     "body": "A native forest restoration project with a jaw-dropping view.",
+     "place": "Ebony Forest, Chamarel",
+     "lat": -20.433,
+     "lng": 57.401,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "highlands-and-a-volcano",
+   "suit": "roots",
+   "rank": 10,
+   "emoji": "🌋",
+   "title": "Highlands and a Volcano",
+   "hook": "Walk the rim of a dormant crater, then wander a Creole mansion with 109 doors.",
+   "intro": "Most visitors never go up to the cool central plateau. They're missing Trou aux Cerfs, a dormant volcanic crater in the middle of Curepipe that you can walk round in 20 minutes. Down the hill in Moka is Eureka, an 1830s Creole house where lunch is served on the veranda and a river waterfall waits at the bottom of the garden.",
+   "kind": "half",
+   "coast": "central",
+   "base": "any",
+   "duration": "5 h",
+   "start": "09:30",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "culture",
+    "families",
+    "rainy day"
+   ],
+   "tags": [
+    "volcano",
+    "colonial house",
+    "hidden gem"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round. Curepipe is the coolest, rainiest town on the island, so bring a layer.",
+   "secret": "On a clear morning, the crater rim shows you both coasts at once.",
+   "rain": "Eureka is indoors. The crater is moody in mist, which is also nice.",
+   "pairs": [
+    "seven-cascades",
+    "head-that-wont-fall"
+   ],
+   "needs_check": true,
+   "sort_order": 360,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:30",
+     "title": "Trou aux Cerfs crater",
+     "body": "Walk the rim road.",
+     "place": "Trou aux Cerfs crater, Curepipe",
+     "lat": -20.3152,
+     "lng": 57.517,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "10:30",
+     "title": "Curepipe Botanic Garden",
+     "body": "Home to one of the rarest palms in the world.",
+     "place": "Curepipe Botanic Garden",
+     "lat": -20.322,
+     "lng": 57.525,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "12:30",
+     "title": "Eureka House, Moka",
+     "body": "Lunch on the veranda, then the waterfall at the bottom of the garden.",
+     "place": "Eureka House, Moka",
+     "lat": -20.2282,
+     "lng": 57.529,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "ebony-island",
+   "suit": "roots",
+   "rank": 11,
+   "emoji": "🐢",
+   "title": "The Island Time Forgot",
+   "hook": "A nature-reserve islet with giant tortoises and pink pigeons, and the Dutch who landed first.",
+   "intro": "Île aux Aigrettes is a tiny coral island that conservationists turned back into the Mauritius of 400 years ago. It has ebony forest, giant tortoises and endemic birds, seen only on a guided visit. On the mainland, the Frederik Hendrik Museum marks where the Dutch landed in 1598.",
+   "kind": "half",
+   "coast": "east",
+   "base": "south-east",
+   "duration": "4–5 h",
+   "start": "09:30",
+   "intensity": 2,
+   "budget": 1,
+   "best_for": [
+    "families",
+    "wildlife",
+    "culture"
+   ],
+   "tags": [
+    "nature reserve",
+    "tortoises",
+    "history"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. Visits are guided and capped, so book ahead.",
+   "secret": "Wear closed shoes. The coral rock paths are sharp.",
+   "rain": "Guided visits run in light rain.",
+   "pairs": [
+    "glass-bottom-blue-bay",
+    "mahebourg-monday"
+   ],
+   "needs_check": true,
+   "sort_order": 370,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:30",
+     "title": "Île aux Aigrettes guided visit",
+     "body": "Run by the Mauritian Wildlife Foundation from the coast opposite. Message us to book.",
+     "place": "Île aux Aigrettes",
+     "lat": -20.42,
+     "lng": 57.731,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "13:00",
+     "title": "Frederik Hendrik Museum",
+     "body": "Ruins of the first Dutch settlement, at Vieux Grand Port.",
+     "place": "Frederik Hendrik Museum, Vieux Grand Port",
+     "lat": -20.385,
+     "lng": 57.72,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "Optional",
+     "title": "Lion Mountain",
+     "body": "A steep, rewarding hike behind Vieux Grand Port, for the very keen.",
+     "place": "Lion Mountain trailhead",
+     "lat": -20.377,
+     "lng": 57.713,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "flacq-and-the-temples",
+   "suit": "roots",
+   "rank": 12,
+   "emoji": "🌶️",
+   "title": "The East Is Red (Chillies)",
+   "hook": "The island's biggest open-air market, then a white temple floating on the sea.",
+   "intro": "Centre de Flacq's market is where the east does its shopping: mountains of chillies, saris, hardware and roti. Afterwards, Sagar Shiv Mandir sits on a tiny islet joined to the shore by a causeway, white against the lagoon.",
+   "kind": "half",
+   "coast": "east",
+   "base": "east",
+   "duration": "4 h",
+   "start": "09:00",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "culture",
+    "foodies",
+    "photo"
+   ],
+   "tags": [
+    "market",
+    "temple",
+    "local life"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Market days are busiest on Wednesdays and Sundays.",
+   "secret": "Buy a bag of mangoes or lychees in season (December to January) and eat them on the temple causeway.",
+   "rain": "The market is part covered, and the temple is a short visit.",
+   "pairs": [
+    "walk-on-the-seabed",
+    "slow-east"
+   ],
+   "needs_check": true,
+   "sort_order": 380,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Centre de Flacq market",
+     "body": "Go hungry.",
+     "place": "Centre de Flacq market",
+     "lat": -20.19,
+     "lng": 57.715,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "11:30",
+     "title": "Sagar Shiv Mandir",
+     "body": "Shoes off, causeway walk, lagoon views.",
+     "place": "Sagar Shiv Mandir, Poste de Flacq",
+     "lat": -20.164,
+     "lng": 57.746,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "13:00",
+     "title": "Lunch, then Belle Mare beach",
+     "body": "A swim to end the morning.",
+     "place": "Belle Mare public beach",
+     "lat": -20.195,
+     "lng": 57.77,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "day-at-the-races",
+   "suit": "roots",
+   "rank": 13,
+   "emoji": "🏇",
+   "title": "A Day at the Races",
+   "hook": "Saturday at Champ de Mars, one of the oldest racecourses in the southern hemisphere.",
+   "intro": "Since 1812 Port Louis has stopped on race Saturdays. Hats, bets, street food and a crowd that cheers the last furlong like a football final, all under the mountains. Climb up to the Citadel first for the view of the course.",
+   "kind": "half",
+   "coast": "capital",
+   "base": "any",
+   "duration": "5 h",
+   "start": "11:00",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "friends",
+    "culture",
+    "couples"
+   ],
+   "tags": [
+    "horse racing",
+    "local life",
+    "capital"
+   ],
+   "months": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "book_ahead": false,
+   "season": "The racing season runs roughly April to November, on Saturdays. Check the fixture list before you plan.",
+   "secret": "Skip the stands and watch the final bend from the grass with the families.",
+   "rain": "Racing goes ahead in light rain.",
+   "pairs": [
+    "capital-street-food",
+    "after-dark"
+   ],
+   "needs_check": true,
+   "sort_order": 390,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "11:00",
+     "title": "Fort Adelaide, the Citadel",
+     "body": "The best view of Port Louis and the racecourse.",
+     "place": "Fort Adelaide (the Citadel)",
+     "lat": -20.164,
+     "lng": 57.5106,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "12:30",
+     "title": "Champ de Mars",
+     "body": "Race day. Bring cash and sunscreen.",
+     "place": "Champ de Mars racecourse",
+     "lat": -20.168,
+     "lng": 57.51,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "sunday-beach-hop",
+   "suit": "slow",
+   "rank": 1,
+   "emoji": "🏖️",
+   "title": "The Northern Beach Hop",
+   "hook": "Four beaches, two beach clubs and a sunset, without once looking at the time.",
+   "intro": "This is the north's coastline at walking pace. Swim at Pereybère, browse the Grand Baie bazaar, then settle into a beach club for the long afternoon. Finish at Trou aux Biches as the sun drops behind the boats. Weekends are when locals come out, and it's at its best.",
+   "kind": "full",
+   "coast": "north",
+   "base": "north",
+   "duration": "All day",
+   "start": "10:00",
+   "intensity": 1,
+   "budget": 2,
+   "best_for": [
+    "couples",
+    "friends",
+    "first-timers"
+   ],
+   "tags": [
+    "beaches",
+    "beach clubs",
+    "sunset"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round. In winter the north is the most sheltered coast.",
+   "secret": "See our Sun to Late guide for the beach clubs and rooftops worth the sunset.",
+   "rain": "Grand Baie's bazaar and cafés make a fine wet afternoon.",
+   "pairs": [
+    "turtle-morning",
+    "gunners-quoin-run"
+   ],
+   "needs_check": false,
+   "sort_order": 400,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "10:00",
+     "title": "Pereybère",
+     "body": "The morning swim.",
+     "place": "Pereybère beach",
+     "lat": -19.9927,
+     "lng": 57.5892,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "12:00",
+     "title": "Grand Baie bazaar and beach",
+     "body": "Pareos, spices and lunch.",
+     "place": "Grand Baie bazaar",
+     "lat": -20.0136,
+     "lng": 57.5855,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "14:00",
+     "title": "A long beach-club afternoon",
+     "body": "Eden Beach, 2Beach Club or La Plage. Our picks are in Sun to Late.",
+     "place": "Grand Baie public beach",
+     "lat": -20.0083,
+     "lng": 57.5822,
+     "approx": false,
+     "activity_id": null,
+     "link_url": "#sun-to-late",
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "17:30",
+     "title": "Sunset at Trou aux Biches",
+     "body": "Paddle while it happens.",
+     "place": "Trou aux Biches",
+     "lat": -20.0347,
+     "lng": 57.5459,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "slow-east",
+   "suit": "slow",
+   "rank": 2,
+   "emoji": "🌾",
+   "title": "The Slow East",
+   "hook": "Long white beaches, a forest picnic and the wild, windy north-east tip.",
+   "intro": "The east coast is the island's long exhale. Belle Mare's beach goes on for kilometres. Bras d'Eau is a coastal forest park with picnic tables and marked trails. Poste Lafayette is wind-blown and empty, with the lagoon turning silver in the afternoon.",
+   "kind": "full",
+   "coast": "east",
+   "base": "east",
+   "duration": "All day",
+   "start": "10:00",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "couples",
+    "families",
+    "slow"
+   ],
+   "tags": [
+    "beaches",
+    "picnic",
+    "forest"
+   ],
+   "months": [
+    9,
+    10,
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "book_ahead": false,
+   "season": "Best September to May. Winter trade winds hit the east hardest.",
+   "secret": "Buy dholl puri in Centre de Flacq on the way and picnic at Bras d'Eau.",
+   "rain": "Flacq market and the Sagar Shiv Mandir temple (Roots 12).",
+   "pairs": [
+    "flacq-and-the-temples",
+    "five-islands-waterfall"
+   ],
+   "needs_check": false,
+   "sort_order": 410,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "10:00",
+     "title": "Belle Mare public beach",
+     "body": "Swim before the wind picks up.",
+     "place": "Belle Mare public beach",
+     "lat": -20.195,
+     "lng": 57.77,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "13:00",
+     "title": "Bras d'Eau National Park",
+     "body": "Picnic, then a short forest trail.",
+     "place": "Bras d'Eau National Park",
+     "lat": -20.145,
+     "lng": 57.733,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "16:00",
+     "title": "Poste Lafayette",
+     "body": "Wild, windy and almost empty.",
+     "place": "Poste Lafayette",
+     "lat": -20.133,
+     "lng": 57.748,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "south-coast-road-trip",
+   "suit": "slow",
+   "rank": 3,
+   "emoji": "🚗",
+   "title": "The Edge of the Island Road Trip",
+   "hook": "The most beautiful drive in the country: mountain on one side, ocean on the other.",
+   "intro": "Start under Le Morne and drive east along the coast with nowhere to be. Stop at Macondé's bend, the island's most photographed corner. Swim at St Félix, stand over the cliffs at Gris Gris, and wander the old trees of Telfair Garden in Souillac.",
+   "kind": "full",
+   "coast": "south",
+   "base": "south-west",
+   "duration": "6 h",
+   "start": "10:00",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "couples",
+    "first-timers",
+    "photo"
+   ],
+   "tags": [
+    "road trip",
+    "viewpoints",
+    "cliffs"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round. In winter the waves at Gris Gris are huge.",
+   "secret": "Drive it west to east in the morning, so the sun is behind you at Macondé.",
+   "rain": "Gris Gris in a storm is spectacular, viewed from behind the barrier.",
+   "pairs": [
+    "wild-south-quads",
+    "buggy-and-beach-club"
+   ],
+   "needs_check": false,
+   "sort_order": 420,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "10:00",
+     "title": "La Prairie",
+     "body": "The quiet beach looking back at Le Morne.",
+     "place": "La Prairie beach",
+     "lat": -20.476,
+     "lng": 57.35,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "10:45",
+     "title": "Macondé viewpoint",
+     "body": "Climb the little lookout over the road's bend.",
+     "place": "Macondé viewpoint",
+     "lat": -20.4882,
+     "lng": 57.372,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "12:30",
+     "title": "St Félix and Pomponette",
+     "body": "Swim and lunch.",
+     "place": "St Félix beach",
+     "lat": -20.5105,
+     "lng": 57.4705,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "15:00",
+     "title": "Telfair Garden and Gris Gris",
+     "body": "Old banyans, then cliffs and crashing waves.",
+     "place": "Gris Gris cliffs, Souillac",
+     "lat": -20.524,
+     "lng": 57.5325,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "west-sunset-crawl",
+   "suit": "slow",
+   "rank": 4,
+   "emoji": "🔥",
+   "title": "Sunset Crawl and Bonfire",
+   "hook": "Three west-coast beaches, one sunset, then a beach bonfire with the locals.",
+   "intro": "The west gets the sunsets, so make a day of chasing one. Lunch in Flic en Flac, a swim at Tamarin, and drinks at The Bay as the sky goes orange. On Saturdays, Baz Lokal lights a bonfire on the beach and anyone can join. It's the best free night on the island.",
+   "kind": "evening",
+   "coast": "west",
+   "base": "west",
+   "duration": "Afternoon to late",
+   "start": "13:00",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "friends",
+    "couples",
+    "solo"
+   ],
+   "tags": [
+    "sunset",
+    "bonfire",
+    "local",
+    "free"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "The bonfire is on Saturday nights. Sunsets are glorious all year.",
+   "secret": "Find Baz Lokal in Moris Perks in the Moris Diaries app for the location.",
+   "rain": "No bonfire in rain. Go for a long dinner in Flic en Flac instead.",
+   "pairs": [
+    "sega-on-the-sand",
+    "river-at-dawn"
+   ],
+   "needs_check": true,
+   "sort_order": 430,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "13:00",
+     "title": "Flic en Flac beach",
+     "body": "Lunch from the food vans, then a swim.",
+     "place": "Flic en Flac public beach",
+     "lat": -20.2792,
+     "lng": 57.3688,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "15:30",
+     "title": "Tamarin Bay",
+     "body": "Watch the surfers.",
+     "place": "Tamarin Bay",
+     "lat": -20.3262,
+     "lng": 57.371,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "17:30",
+     "title": "Sunset at The Bay, La Preneuse",
+     "body": "Drinks, then dinner.",
+     "place": "The Bay, La Preneuse",
+     "lat": -20.344,
+     "lng": 57.3645,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "20:00",
+     "title": "Baz Lokal bonfire (Saturdays)",
+     "body": "Free to join. See Moris Perks in the app.",
+     "place": "La Preneuse and the Martello Tower",
+     "lat": -20.3418,
+     "lng": 57.3633,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "toes-in-brunch",
+   "suit": "slow",
+   "rank": 5,
+   "emoji": "🥐",
+   "title": "Brunch With Your Toes In",
+   "hook": "A private brunch table, set up for you, followed by an afternoon that asks nothing.",
+   "intro": "La Table Nomade brings the chef, the table and the linen to you. Wake up late, eat well, swim and repeat. It's made for a slow morning after a big boat day.",
+   "kind": "half",
+   "coast": "any",
+   "base": "any",
+   "duration": "3 h",
+   "start": "10:00",
+   "intensity": 1,
+   "budget": 3,
+   "best_for": [
+    "couples",
+    "celebrations",
+    "families"
+   ],
+   "tags": [
+    "private brunch",
+    "food",
+    "romantic"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round.",
+   "secret": "Tell the team about a birthday or anniversary when you book.",
+   "rain": "Brunch moves indoors.",
+   "pairs": [
+    "art-of-nothing",
+    "anniversary-table"
+   ],
+   "needs_check": true,
+   "sort_order": 440,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "10:00",
+     "title": "Private brunch experience",
+     "body": "With La Table Nomade.",
+     "place": null,
+     "lat": null,
+     "lng": null,
+     "approx": false,
+     "activity_id": "ead35495-062d-454a-b653-f1a8488d220c",
+     "link_url": null,
+     "activity": {
+      "title": "Private Brunch Experience",
+      "provider": "La Table Nomade",
+      "url": "https://andeor.travel/service/la-table-nomade-private-brunch-experience?aff=moris-diaries-soqggf&prop=listing%3A6e5b470d-8805-4a51-aedd-c511fe96eaf2",
+      "price": 2150
+     }
+    }
+   ]
+  },
+  {
+   "slug": "anniversary-table",
+   "suit": "slow",
+   "rank": 6,
+   "emoji": "💍",
+   "title": "The Anniversary Table",
+   "hook": "A private sunset boat for two, then a chef-cooked dinner set just for you.",
+   "intro": "When the day matters, take your own boat out for golden hour and come back to a private fine-dining table. Moris Diaries can arrange flowers, a cake or a note on the table. Just tell us.",
+   "kind": "evening",
+   "coast": "any",
+   "base": "any",
+   "duration": "5 h",
+   "start": "16:00",
+   "intensity": 1,
+   "budget": 4,
+   "best_for": [
+    "couples",
+    "celebrations",
+    "honeymoon"
+   ],
+   "tags": [
+    "romantic",
+    "private dinner",
+    "sunset boat"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. Sunset is around 18:45 in summer and 17:45 in winter.",
+   "secret": "Ask the boat to cut the engine at sunset. Silence on the water is the gift.",
+   "rain": "Dinner moves under cover, and boats rebook.",
+   "pairs": [
+    "billionaire-day",
+    "toes-in-brunch"
+   ],
+   "needs_check": false,
+   "sort_order": 450,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "16:00",
+     "title": "Private sunset boat trip",
+     "body": "With One Drop Excursions.",
+     "place": null,
+     "lat": null,
+     "lng": null,
+     "approx": false,
+     "activity_id": "6f6fa1b7-2588-4053-ba2b-4f444c52ba58",
+     "link_url": null,
+     "activity": {
+      "title": "Private Sunset Boat Trip",
+      "provider": "One Drop Excursions",
+      "url": "https://andeor.travel/tour/one-drop-private-sunset-boat-trip?aff=moris-diaries-soqggf&prop=listing%3Aab39b74e-f0d7-4142-9b73-6802617f833d",
+      "price": 31000
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "19:30",
+     "title": "Private fine dining",
+     "body": "La Table Nomade's chef cooks for the two of you.",
+     "place": null,
+     "lat": null,
+     "lng": null,
+     "approx": false,
+     "activity_id": "5d7b93ca-569b-4403-94c6-2b9934f541cb",
+     "link_url": null,
+     "activity": {
+      "title": "Private Fine Dining Experience",
+      "provider": "La Table Nomade",
+      "url": "https://andeor.travel/service/la-table-nomade-private-fine-dining-experience?aff=moris-diaries-soqggf&prop=listing%3A5a156e52-d163-4abe-a182-fe443446b7bd",
+      "price": 3700
+     }
+    }
+   ]
+  },
+  {
+   "slug": "twilight-bonfire",
+   "suit": "slow",
+   "rank": 7,
+   "emoji": "🌘",
+   "title": "Twilight Lagoon",
+   "hook": "Sail into the sunset off Le Morne and land at a beach bonfire.",
+   "intro": "Vitamin Sea's Twilight Bliss times the lagoon for the last light. You snorkel as it fades, watch the sun sink behind Le Morne, then finish by a bonfire on the sand.",
+   "kind": "evening",
+   "coast": "south-west",
+   "base": "south-west",
+   "duration": "3 h",
+   "start": "15:30",
+   "intensity": 1,
+   "budget": 3,
+   "best_for": [
+    "couples",
+    "friends",
+    "celebrations"
+   ],
+   "tags": [
+    "sunset",
+    "bonfire",
+    "lagoon"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round.",
+   "secret": "Bring a long-sleeved layer: the lagoon breeze turns cool after dark.",
+   "rain": "Weather-dependent. The crew will move it to another evening.",
+   "pairs": [
+    "kite-school",
+    "hooves-on-the-sand"
+   ],
+   "needs_check": false,
+   "sort_order": 460,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "15:30",
+     "title": "Twilight Bliss: sunset lagoon and bonfire",
+     "body": "With Vitamin Sea.",
+     "place": "Le Morne public beach",
+     "lat": -20.4555,
+     "lng": 57.3115,
+     "approx": false,
+     "activity_id": "3724d601-c452-451c-a06e-07c7f1dee5d2",
+     "link_url": null,
+     "activity": {
+      "title": "Twilight Bliss: Sunset Lagoon & Bonfire",
+      "provider": "Vitamin Sea Mauritius",
+      "url": "https://andeor.travel/tour/vitamin-sea-twilight-bliss?aff=moris-diaries-soqggf&prop=listing%3A24c20dbb-2084-48cc-be87-33c6dc03b2c2",
+      "price": 26739
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Lagoon sunset cruise",
+     "body": "The same sunset, without the bonfire.",
+     "place": "Le Morne public beach",
+     "lat": -20.4555,
+     "lng": 57.3115,
+     "approx": false,
+     "activity_id": "7c378f72-b0f5-47e2-9864-ec9f5996bb61",
+     "link_url": null,
+     "activity": {
+      "title": "Lagoon Sunset Cruise",
+      "provider": "Vitamin Sea Mauritius",
+      "url": "https://andeor.travel/tour/vitamin-sea-lagoon-sunset-cruise?aff=moris-diaries-soqggf&prop=listing%3A8862adb3-74c0-4ae2-b4d3-c9bffe2a5c63",
+      "price": 23192
+     }
+    }
+   ]
+  },
+  {
+   "slug": "north-sunset-sail",
+   "suit": "slow",
+   "rank": 8,
+   "emoji": "🌇",
+   "title": "Golden Hour, Grand Baie",
+   "hook": "A catamaran sundowner out of Grand Baie, with the whole bay glowing.",
+   "intro": "Grand Baie at sunset is the north's best show. Blue Safari's sunset catamaran slides out past Pointe aux Canonniers with a drink in hand, while the bay lights up behind you. It's an easy add-on to any north-coast day.",
+   "kind": "evening",
+   "coast": "north",
+   "base": "north",
+   "duration": "2½ h",
+   "start": "16:30",
+   "intensity": 1,
+   "budget": 2,
+   "best_for": [
+    "couples",
+    "friends",
+    "families"
+   ],
+   "tags": [
+    "sunset",
+    "catamaran",
+    "easy"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round.",
+   "secret": "Sit on the trampoline net at the front. It's the best seat, and you'll get a little wet.",
+   "rain": "Cancelled in storms. Keep a later night free to rebook.",
+   "pairs": [
+    "sunday-beach-hop",
+    "after-dark"
+   ],
+   "needs_check": false,
+   "sort_order": 470,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "16:30",
+     "title": "North Sunset Catamaran Cruise",
+     "body": "With Blue Safari. Message us to reserve.",
+     "place": "Sunset Boulevard jetty, Grand Baie",
+     "lat": -20.0118,
+     "lng": 57.5806,
+     "approx": false,
+     "activity_id": "a2e1e4e8-25b0-46f6-af27-31d90af1b6bf",
+     "link_url": null,
+     "activity": {
+      "title": "North Sunset Catamaran Cruise",
+      "provider": "Blue Safari",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Grand Baie sunset cruise",
+     "body": "Mauritius Al Ameen Tours, 10% off for app users.",
+     "place": "Sunset Boulevard jetty, Grand Baie",
+     "lat": -20.0118,
+     "lng": 57.5806,
+     "approx": false,
+     "activity_id": "1b7c0fe3-c6de-4222-90e1-5454af9435ec",
+     "link_url": null,
+     "activity": {
+      "title": "Grand Baie Sunset Cruise (10% off)",
+      "provider": "Mauritius Al Ameen Tours",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 30,
+     "time": "19:30",
+     "title": "Dinner in Grand Baie",
+     "body": "Our picks are in Sun to Late.",
+     "place": "Grand Baie public beach",
+     "lat": -20.0083,
+     "lng": 57.5822,
+     "approx": false,
+     "activity_id": null,
+     "link_url": "#sun-to-late",
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "casela-safari",
+   "suit": "slow",
+   "rank": 9,
+   "emoji": "🦒",
+   "title": "Safari Before Lunch",
+   "hook": "Giraffes, zebras and lions in the morning, then the beach in the afternoon.",
+   "intro": "Casela packs a safari park into the foothills above the west coast. Ride the safari truck, walk with lions, or have breakfast with giraffes. Then it's 10 minutes down to Flic en Flac to cool off in the sea.",
+   "kind": "full",
+   "coast": "west",
+   "base": "west",
+   "duration": "6 h",
+   "start": "09:00",
+   "intensity": 1,
+   "budget": 2,
+   "best_for": [
+    "families",
+    "first-timers"
+   ],
+   "tags": [
+    "safari",
+    "wildlife",
+    "family"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. Go early, before the midday heat sends the animals to the shade.",
+   "secret": "Check the minimum ages and heights when you book the lion and giraffe experiences.",
+   "rain": "Most of Casela works in drizzle. Bring a poncho.",
+   "pairs": [
+    "dolphin-crystal-rock",
+    "west-sunset-crawl"
+   ],
+   "needs_check": false,
+   "sort_order": 480,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:00",
+     "title": "Casela Nature Parks",
+     "body": "Book online first: caselaparks.com, +230 401 6500.",
+     "place": "Casela Nature Parks",
+     "lat": -20.2908,
+     "lng": 57.4045,
+     "approx": false,
+     "activity_id": null,
+     "link_url": "https://www.caselaparks.com",
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "14:00",
+     "title": "Flic en Flac beach",
+     "body": "Swim, then sunset from the sand.",
+     "place": "Flic en Flac public beach",
+     "lat": -20.2792,
+     "lng": 57.3688,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "crocs-and-falls",
+   "suit": "slow",
+   "rank": 10,
+   "emoji": "🐊",
+   "title": "Crocs, Tortoises and a Waterfall",
+   "hook": "Feed giant tortoises older than your grandparents, then cool off by a hidden waterfall.",
+   "intro": "La Vanille Nature Park in the green south is home to Nile crocodiles, lemurs and one of the world's largest herds of giant Aldabra tortoises, which you can walk among. Afterwards, Rochester Falls is a short drive away through the cane.",
+   "kind": "half",
+   "coast": "south",
+   "base": "south",
+   "duration": "5 h",
+   "start": "09:30",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "families",
+    "first-timers"
+   ],
+   "tags": [
+    "wildlife",
+    "tortoises",
+    "family",
+    "waterfall"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round.",
+   "secret": "Time it for the crocodile feeding. Ask at the gate when it is.",
+   "rain": "Bring an umbrella. Tortoises don't care.",
+   "pairs": [
+    "tea-route",
+    "wild-south-quads"
+   ],
+   "needs_check": false,
+   "sort_order": 490,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "09:30",
+     "title": "La Vanille Nature Park",
+     "body": "Crocodiles, lemurs and giant tortoises.",
+     "place": "La Vanille Nature Park",
+     "lat": -20.496,
+     "lng": 57.564,
+     "approx": true,
+     "activity_id": null,
+     "link_url": "https://www.lavanillenaturepark.com",
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "13:00",
+     "title": "Rochester Falls",
+     "body": "A short, bumpy track to basalt falls.",
+     "place": "Rochester Falls",
+     "lat": -20.4985,
+     "lng": 57.5205,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "15:00",
+     "title": "Gris Gris",
+     "body": "The wild coast to finish.",
+     "place": "Gris Gris cliffs, Souillac",
+     "lat": -20.524,
+     "lng": 57.5325,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "little-anglers",
+   "suit": "slow",
+   "rank": 11,
+   "emoji": "🎏",
+   "title": "Little Anglers",
+   "hook": "A family fishing trip built for kids, with snorkelling between catches.",
+   "intro": "Fish Whisperer's family trip is fishing made for short attention spans. Lines go down inside the lagoon, a fish comes up every few minutes, and the masks come out whenever the kids get restless. Grill the catch for lunch.",
+   "kind": "half",
+   "coast": "west",
+   "base": "west",
+   "duration": "4 h",
+   "start": "08:30",
+   "intensity": 1,
+   "budget": 3,
+   "best_for": [
+    "families"
+   ],
+   "tags": [
+    "family",
+    "fishing",
+    "snorkelling"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. Mornings are calmest.",
+   "secret": "Bring a waterproof camera for the snorkel. Kids remember the fish they saw more than the ones they caught.",
+   "rain": "Light rain is fine. Rebook in wind.",
+   "pairs": [
+    "casela-safari",
+    "dolphin-crystal-rock"
+   ],
+   "needs_check": false,
+   "sort_order": 500,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "08:30",
+     "title": "Family and kids fishing with snorkelling",
+     "body": "With Fish Whisperer from Black River.",
+     "place": "Black River jetty",
+     "lat": -20.361,
+     "lng": 57.3672,
+     "approx": true,
+     "activity_id": "4f1c0f63-1f3b-4421-a940-d0d609b64cce",
+     "link_url": null,
+     "activity": {
+      "title": "Family and Kids Fishing with Snorkelling",
+      "provider": "Fish Whisperer",
+      "url": "https://andeor.travel/tour/fish-whisperer-family-fishing?aff=moris-diaries-soqggf&prop=listing%3A4fb8f762-0e88-400d-a1ae-79e0b66e5703",
+      "price": 17000
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "13:00",
+     "title": "Lunch in Tamarin",
+     "body": "Ice cream is mandatory.",
+     "place": "Tamarin Bay",
+     "lat": -20.3262,
+     "lng": 57.371,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "magazine-cover",
+   "suit": "slow",
+   "rank": 12,
+   "emoji": "📸",
+   "title": "Your Own Magazine Cover",
+   "hook": "A professional photographer, the island's best light and you, looking very good.",
+   "intro": "You will take a thousand phone photos this trip, and none of you together. Book a photographer for the golden hour at a beach of your choice, or go underwater and aerial with Vitamin Sea's drone and dive team. Proposals encouraged.",
+   "kind": "half",
+   "coast": "any",
+   "base": "any",
+   "duration": "2–4 h",
+   "start": "16:00",
+   "intensity": 1,
+   "budget": 4,
+   "best_for": [
+    "couples",
+    "celebrations",
+    "honeymoon"
+   ],
+   "tags": [
+    "photo shoot",
+    "romantic",
+    "drone"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": true,
+   "season": "Year round. Golden hour is the hour before sunset.",
+   "secret": "Plan outfits in two colours, one light and one bold. Turquoise water flatters both.",
+   "rain": "Photographers reschedule, and stormy skies can be dramatic.",
+   "pairs": [
+    "billionaire-day",
+    "anniversary-table"
+   ],
+   "needs_check": false,
+   "sort_order": 510,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "16:00",
+     "title": "Private photo shoot",
+     "body": "With Dimitri Rault Media, anywhere on the island.",
+     "place": null,
+     "lat": null,
+     "lng": null,
+     "approx": false,
+     "activity_id": "a2ffc5ae-c701-4910-baeb-36fea08860dc",
+     "link_url": null,
+     "activity": {
+      "title": "Private Photo Shoot in Mauritius",
+      "provider": "Dimitri Rault Media",
+      "url": "https://www.andeor.travel/tour/dimitri-rault-media-dimitri-rault-media-photo-video-documentary-films?aff=moris-diaries-soqggf&prop=listing%3A17ccde93-8cf0-45da-a188-8b789e7e93b6",
+      "price": 17100
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "Or",
+     "title": "Underwater and aerial photography",
+     "body": "Vitamin Sea shoots you in the lagoon and from the sky.",
+     "place": "Le Morne public beach",
+     "lat": -20.4555,
+     "lng": 57.3115,
+     "approx": false,
+     "activity_id": "31d3ca33-f0f5-480e-956b-72cabeda756b",
+     "link_url": null,
+     "activity": {
+      "title": "Underwater & Aerial Photography Session",
+      "provider": "Vitamin Sea Mauritius",
+      "url": "https://andeor.travel/tour/vitamin-sea-underwater-aerial-photography?aff=moris-diaries-soqggf&prop=listing%3A808eb0b8-51a1-4301-85fc-561824a0bd4c",
+      "price": 26193
+     }
+    }
+   ]
+  },
+  {
+   "slug": "art-of-nothing",
+   "suit": "slow",
+   "rank": 13,
+   "emoji": "🥥",
+   "title": "The Art of Doing Nothing",
+   "hook": "A day with nothing booked, done properly. Island rule: no alarms.",
+   "intro": "Every great trip needs one day with no plan. Our rules: a late breakfast, a book under the casuarinas, a coconut from a beach vendor, a swim when you're too hot, a nap when you're not, gâteau piment at 4pm and the sunset from wherever you are. That's the whole card.",
+   "kind": "full",
+   "coast": "any",
+   "base": "any",
+   "duration": "As long as it takes",
+   "start": "Whenever",
+   "intensity": 1,
+   "budget": 1,
+   "best_for": [
+    "everyone"
+   ],
+   "tags": [
+    "rest",
+    "beach",
+    "free"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round. Put it in the middle of your trip, not the end.",
+   "secret": "Mont Choisy's casuarina shade is the best free hammock spot on the island.",
+   "rain": "A rainy day of doing nothing is still a day of doing nothing.",
+   "pairs": [
+    "toes-in-brunch",
+    "sunday-beach-hop"
+   ],
+   "needs_check": false,
+   "sort_order": 520,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "Late",
+     "title": "Breakfast, slowly",
+     "body": "No alarms.",
+     "place": null,
+     "lat": null,
+     "lng": null,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "Noon",
+     "title": "A beach, any beach",
+     "body": "Mont Choisy if you're in the north.",
+     "place": "Mont Choisy beach",
+     "lat": -20.0237,
+     "lng": 57.5523,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "16:00",
+     "title": "Gâteau piment and a coconut",
+     "body": "From the nearest beach van.",
+     "place": null,
+     "lat": null,
+     "lng": null,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 40,
+     "time": "Sunset",
+     "title": "Watch it",
+     "body": "From wherever you are.",
+     "place": null,
+     "lat": null,
+     "lng": null,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    }
+   ]
+  },
+  {
+   "slug": "grey-day",
+   "suit": "joker",
+   "rank": 0,
+   "emoji": "☔",
+   "title": "The Rain Joker",
+   "hook": "Play this card on any wet day. It turns a grey sky into a full day out.",
+   "intro": "Mauritius rain usually passes in an hour, but when it settles in, this is the plan. An oceanarium tunnel, an escape room, the world's most valuable stamps, and an immersive experience with a Moris Diaries discount.",
+   "kind": "full",
+   "coast": "capital",
+   "base": "any",
+   "duration": "As needed",
+   "start": "10:00",
+   "intensity": 1,
+   "budget": 2,
+   "best_for": [
+    "everyone",
+    "families"
+   ],
+   "tags": [
+    "rainy day",
+    "indoor",
+    "family"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Most useful January to March, the wettest months.",
+   "secret": "Check the rain radar: it's often sunny on the opposite coast. The west is drier than the east and the plateau.",
+   "rain": "This is the rain card.",
+   "pairs": [
+    "dodo-museum-day",
+    "tea-route"
+   ],
+   "needs_check": false,
+   "sort_order": 530,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "10:00",
+     "title": "Odysseo Oceanarium",
+     "body": "Sharks, turtles and a walk-through tunnel.",
+     "place": "Odysseo Oceanarium",
+     "lat": -20.1567,
+     "lng": 57.4955,
+     "approx": true,
+     "activity_id": "a3c7b40d-0774-42e3-82bb-408572e3e787",
+     "link_url": null,
+     "activity": {
+      "title": "Odysseo Oceanarium Entry Ticket",
+      "provider": "GetYourGuide",
+      "url": "https://www.getyourguide.com/port-louis-l1858/port-louis-odysseo-oceanarium-mauritius-ticket-t572263/?partner_id=QLLRDDE&utm_medium=online_publisher",
+      "price": null
+     }
+    },
+    {
+     "sort_order": 20,
+     "time": "13:00",
+     "title": "Caudan Waterfront and the Blue Penny Museum",
+     "body": "Lunch, then stamps and maps.",
+     "place": "Blue Penny Museum",
+     "lat": -20.1622,
+     "lng": 57.4991,
+     "approx": false,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "15:00",
+     "title": "Escape room",
+     "body": "Turtle Rushh, with 10% off for app users. Message us to book.",
+     "place": null,
+     "lat": null,
+     "lng": null,
+     "approx": false,
+     "activity_id": "54f4cbed-9203-42a2-a2cb-d9bd0e9fbe43",
+     "link_url": null,
+     "activity": {
+      "title": "Escape Room (10% for Moris Diaries users)",
+      "provider": "Turtle Rushh",
+      "url": null,
+      "price": null
+     }
+    },
+    {
+     "sort_order": 40,
+     "time": "Or",
+     "title": "Curious Mauritius",
+     "body": "An immersive experience. Code Dodo10 for 10% off.",
+     "place": null,
+     "lat": null,
+     "lng": null,
+     "approx": false,
+     "activity_id": "cea76da5-d50e-4ff4-8f11-40d525fea681",
+     "link_url": null,
+     "activity": {
+      "title": "Immersive Experience (code Dodo10, 10% off)",
+      "provider": "Curious Mauritius",
+      "url": "https://curiousmauritius.com/",
+      "price": null
+     }
+    }
+   ]
+  },
+  {
+   "slug": "after-dark",
+   "suit": "joker",
+   "rank": 0,
+   "emoji": "🪩",
+   "title": "The Midnight Joker",
+   "hook": "Play this card on the night you want to stay out.",
+   "intro": "Mauritius goes to bed early, except where it doesn't. Grand Baie's strip, Flic en Flac's bars and Tamarin's beach parties run late on Fridays and Saturdays. Start with a rooftop sunset, eat street food at 10pm, and dance until the taxi drivers are yawning.",
+   "kind": "evening",
+   "coast": "north",
+   "base": "north",
+   "duration": "Sunset to late",
+   "start": "17:30",
+   "intensity": 2,
+   "budget": 2,
+   "best_for": [
+    "friends",
+    "solo",
+    "party"
+   ],
+   "tags": [
+    "nightlife",
+    "bars",
+    "rooftops"
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "book_ahead": false,
+   "season": "Year round. Fridays and Saturdays are busiest.",
+   "secret": "Book a taxi home before you go out. Late-night cabs are scarce outside Grand Baie.",
+   "rain": "Bars don't mind.",
+   "pairs": [
+    "north-sunset-sail",
+    "day-at-the-races"
+   ],
+   "needs_check": false,
+   "sort_order": 540,
+   "stops": [
+    {
+     "sort_order": 10,
+     "time": "17:30",
+     "title": "Rooftop or beach club sunset",
+     "body": "Our picks are in Sun to Late.",
+     "place": "Grand Baie public beach",
+     "lat": -20.0083,
+     "lng": 57.5822,
+     "approx": false,
+     "activity_id": null,
+     "link_url": "#sun-to-late",
+     "activity": null
+    },
+    {
+     "sort_order": 20,
+     "time": "22:00",
+     "title": "Late-night street food",
+     "body": "Grand Baie's food vans.",
+     "place": "Grand Baie bazaar",
+     "lat": -20.0136,
+     "lng": 57.5855,
+     "approx": true,
+     "activity_id": null,
+     "link_url": null,
+     "activity": null
+    },
+    {
+     "sort_order": 30,
+     "time": "23:00",
+     "title": "Dance",
+     "body": "Grand Baie's clubs. See Sun to Late for this season's openings.",
+     "place": "Grand Baie public beach",
+     "lat": -20.0083,
+     "lng": 57.5822,
+     "approx": false,
+     "activity_id": null,
+     "link_url": "#sun-to-late",
+     "activity": null
+    }
+   ]
+  }
+ ]
+}
