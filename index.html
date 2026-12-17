@@ -8488,7 +8488,7 @@
       get('web_deck_cards?select=*&is_active=eq.true&order=sort_order.asc'),
       get('web_deck_stops?select=card_slug,sort_order,time_label,title,body,place_name,lat,lng,is_approx,link_url,activity:activities(title,url,adult_price,provider:providers(name))&is_active=eq.true&order=sort_order.asc'),
       // add-ons are extras: if they fail to load, the deck still works without them
-      get('web_deck_addons?select=id,card_slug,note,sort_order,activity:activities(title,url,adult_price,provider:providers(name))&is_active=eq.true&order=sort_order.asc').catch(function () { return []; })
+      get('web_deck_addons?select=id,card_slug,title,note,sort_order,activity:activities(title,url,adult_price,provider:providers(name))&is_active=eq.true&order=sort_order.asc').catch(function () { return []; })
     ]).then(function (r) { return fromRows(r[0], r[1], r[2]); });
   }
   function actOf(a) { return a ? { title: a.title, provider: a.provider && a.provider.name || '', url: a.url || null, price: a.adult_price || null } : null; }
@@ -8496,7 +8496,7 @@
   function fromRows(cards, stops, addons) {
     var by = {}, adds = {};
     (stops || []).forEach(function (s) { (by[s.card_slug] = by[s.card_slug] || []).push(s); });
-    (addons || []).forEach(function (x) { if (x.activity) (adds[x.card_slug] = adds[x.card_slug] || []).push({ id: x.id, note: x.note || '', sort_order: x.sort_order, activity: actOf(x.activity) }); });
+    (addons || []).forEach(function (x) { if (x.activity) (adds[x.card_slug] = adds[x.card_slug] || []).push({ id: x.id, note: x.note || '', sort_order: x.sort_order, activity: Object.assign(actOf(x.activity), x.title ? { title: x.title } : {}) }); });
     return {
       deck: DECK, suits: SUITS_DEF,
       cards: (cards || []).map(function (c) {
@@ -9452,7 +9452,7 @@
       var a = x.activity, u = safeUrl(a.url), price = rupees(a.price), gyg = u && /getyourguide\./i.test(u);
       var btn = u ? '<a class="dk-btn dk-btn-book" href="' + esc(u) + '" target="_blank" rel="noopener sponsored" data-act="addon" data-k="' + k + '" data-slug="' + esc(c.slug) + '">Book' + (a.provider && !gyg ? ' with ' + esc(a.provider) : gyg ? ' on GetYourGuide' : '') + ' ↗</a>' :
         '<a class="dk-btn dk-btn-ask" href="https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('Hi Moris Diaries! I\'m looking at the Island Deck card "' + c.title + '" and would like to add "' + a.title + '"' + (a.provider ? ' (' + a.provider + ')' : '') + '.') + '" target="_blank" rel="noopener" data-act="addon" data-k="' + k + '" data-slug="' + esc(c.slug) + '">' + ICON.wa + 'Ask the team</a>';
-      return '<li class="dk-addon' + (on ? ' dk-on' : '') + '"><span class="dk-addon-plus" aria-hidden="true">' + (on ? '✓' : '+') + '</span><div class="dk-addon-b"><h5>' + esc(a.title) + '</h5>' +
+      return '<li class="dk-addon' + (on ? ' dk-on' : '') + '"><span class="dk-addon-plus" aria-hidden="true">' + (on ? '✓' : '+') + '</span><div class="dk-addon-b"><h5>' + esc(xTitle(x)) + '</h5>' +
         (x.note ? '<p>' + esc(x.note) + '</p>' : '') +
         '<div class="dk-addon-meta">' + [a.provider && !gyg ? esc(a.provider) : '', price ? 'from ' + price : ''].filter(Boolean).join(' · ') + '</div>' +
         '<div class="dk-book">' + tog + btn + (gyg ? '<span class="dk-gyg">5% off in the GYG app with code <button type="button" class="dk-b dk-code" data-act="code" aria-label="Copy code ' + esc(DECK.gyg_code) + '">' + esc(DECK.gyg_code) + '</button></span>' : '') + '</div></div></li>';

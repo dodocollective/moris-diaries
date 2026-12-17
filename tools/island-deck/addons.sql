@@ -3,6 +3,7 @@ create table public.web_deck_addons (
   id           bigint generated always as identity primary key,
   card_slug    text not null references public.web_deck_cards(slug) on update cascade on delete cascade,
   activity_id  uuid not null references public.activities(id) on delete cascade,  -- price, provider and booking link come from here
+  title        text check (char_length(title) <= 90),                             -- optional name shown instead of the activity title
   note         text check (char_length(note) <= 140),                             -- one line: why it fits this day
   sort_order   integer not null default 0,
   is_active    boolean not null default true,
