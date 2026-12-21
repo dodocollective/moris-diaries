@@ -3260,7 +3260,27 @@
 .dk-slot-drop { font-size: 10px !important; flex: none; width: 66px; aspect-ratio: 5 / 7; margin-top: 15px; border-radius: 6px; border: 2px dashed rgba(227,194,126,.5); display: grid; place-items: center; text-align: center; font-size: 11px; font-weight: 700; color: rgba(247,240,222,.7); padding: 6px; line-height: 1.25; }
 .dk-strip.dk-over .dk-slot-drop, .dk-strip.dk-over { box-shadow: inset 0 0 0 2px var(--dk-foil), 0 18px 34px -16px rgba(0,0,0,.8); }
 .dk-ph { flex: none; width: 66px; margin-top: 15px; aspect-ratio: 5 / 7; border-radius: 6px; background: rgba(227,194,126,.22); box-shadow: inset 0 0 0 2px var(--dk-foil); }
-.dk-slot.dk-lifted { opacity: .25; }
+.dk-slot.dk-lifted, .dk-slot-c.dk-lifted { opacity: .25; }
+.dk-slot-cs { display: flex; gap: 5px; }
+.dk-slot-c { position: relative; }
+.dk-slot-c .dk-slot-x { top: -7px; right: -7px; }
+.dk-slot.dk-two { width: auto !important; }
+.dk-slot-2 { margin-top: 2px; min-height: 26px; padding: 0 8px; border-radius: 999px; font: 800 10px/1 'Urbanist', sans-serif; letter-spacing: .04em; color: rgba(247,240,222,.78); background: rgba(0,0,0,.22); border: 1px dashed rgba(227,194,126,.55); cursor: pointer; white-space: nowrap; }
+.dk-slot-2:hover { color: var(--dk-cream); border-style: solid; }
+.dk-slot.dk-picking .dk-slot-2 { background: var(--dk-foil); color: #10262E; border-style: solid; }
+.dk-slot.dk-picking .dk-slot-card, .dk-slot.dk-pairing .dk-slot-card { box-shadow: 0 0 0 3px var(--dk-foil), 0 0 22px rgba(227,194,126,.6); }
+.dk-pairc { display: flex; gap: 6px; width: 100%; max-width: 230px; justify-content: center; }
+.dk-pairc .dk-cardbtn { flex: 1 1 0; min-width: 0; }
+.dk-day.dk-two .dk-deal { max-width: 230px; }
+.dk-mv { min-width: 34px; justify-content: center; padding: 0 8px; }
+.dk-mv svg { width: 15px; height: 15px; }
+.dk-dlrow { display: flex; align-items: stretch; gap: 6px; }
+.dk-dlrow .dk-dl { flex: 1 1 auto; min-width: 0; }
+.dk-dlmv { display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+.dk-dlmv .dk-mini-b { min-height: 30px; padding: 0 9px; }
+.dk-dlmv .dk-mini-b[disabled] { opacity: .3; cursor: default; }
+.dk-pairsel { display: inline-flex; }
+.dk-xtra-2 .dk-xtra-t { font-weight: 800; }
 .dk-strip-hint { display: none; position: relative; font-size: 11px; line-height: 1.35; color: rgba(247,240,222,.6); }
 .dk-ghost { position: fixed; left: 0; top: 0; z-index: 9; pointer-events: none; will-change: transform; filter: drop-shadow(0 22px 26px rgba(0,0,0,.5)); }
 .dk-ghost.dk-bin { opacity: .55; }
@@ -8669,7 +8689,7 @@
   var store = { c: {}, s: {}, hand: null, rules: null };
   try { var sv = JSON.parse(localStorage.getItem(STORE) || '{}'); if (sv && typeof sv === 'object') { store.c = sv.c || {}; store.s = sv.s || {}; store.hand = sv.hand || null; store.rules = sv.rules || null; } } catch (e) {}
   function save() { try { localStorage.setItem(STORE, JSON.stringify(store)); } catch (e) {} }
-  var S = { mode: 'home', extras: {}, hand: [], pocket: ['grey-day', 'after-dark'], from: '', title: '', note: '', team: false, code: '', ranked: null, tried: [], rules: null };
+  var S = { mode: 'home', extras: {}, two: {}, pick: null, hand: [], pocket: ['grey-day', 'after-dark'], from: '', title: '', note: '', team: false, code: '', ranked: null, tried: [], rules: null };
   var F = { suit: 'all', coast: '', kind: '', month: 0, tag: '', view: 'fans' };
   function defaultRules() { var m = new Date().getMonth() + 2; if (m > 12) m -= 12; return { days: 7, month: m, base: 'several', who: 'couple', pace: 3, budget: 2, from: '', arr: true, dep: true }; }
   var R = Object.assign(defaultRules(), store.rules || {});
@@ -8677,7 +8697,7 @@
   function cleanX(x) {
     var o = {};
     if (x && typeof x === 'object') Object.keys(x).forEach(function (s) {
-      if (S.hand.indexOf(s) < 0 || !BY[s]) return;
+      if (dayOf(s) < 0 || !BY[s]) return;
       var ids = BY[s].addons.map(function (a) { return a.id; });
       var v = [].concat(x[s] || []).map(Number).filter(function (id, i, a) { return ids.indexOf(id) >= 0 && a.indexOf(id) === i; });
       if (v.length) o[s] = v;
@@ -8686,10 +8706,51 @@
   }
   function extrasOf(s) { var ids = S.extras[s] || []; return BY[s] ? BY[s].addons.filter(function (a) { return ids.indexOf(a.id) >= 0; }) : []; }
   function xTitle(a) { return String(a.activity.title || '').replace(/^Mauritius:\s*/i, ''); }
-  function saveHand() { S.extras = cleanX(S.extras); store.hand = S.hand.length ? { d: S.hand.slice(), p: S.pocket.slice(), from: S.from, title: S.title, note: S.note, x: S.extras } : null; save(); }
+  // Two cards on one day: S.two[first card of the day] = second card. Keyed by the day's first card, so the pair moves with it.
+  function cleanTwo(x) {
+    var o = {}, seen = {};
+    if (x && typeof x === 'object') S.hand.forEach(function (s) {
+      var t = x[s]; if (!t || !BY[t] || !BY[s] || t === s || S.hand.indexOf(t) >= 0 || seen[t]) return;
+      seen[t] = 1; o[s] = t;
+    });
+    return o;
+  }
+  function dayOf(slug) { var i = S.hand.indexOf(slug); if (i >= 0) return i; for (var k = 0; k < S.hand.length; k++) if (S.two[S.hand[k]] === slug) return k; return -1; }
+  function isSecond(slug) { return S.hand.indexOf(slug) < 0 && dayOf(slug) >= 0; }
+  function dayCards(i) { var s = S.hand[i]; return s ? (S.two[s] ? [s, S.two[s]] : [s]) : []; }
+  function allCards() { var o = []; S.hand.forEach(function (s, i) { o = o.concat(dayCards(i)); }); return o; }
+  function unpair(slug) { Object.keys(S.two).forEach(function (p) { if (S.two[p] === slug) delete S.two[p]; }); }
+  function dayToken(i) { return dayCards(i).join('~'); }
+  function readDays(list) { // ['a', 'b~c'] -> S.hand + S.two
+    var hand = [], two = {}, seen = {};
+    list.forEach(function (tok) {
+      var p = String(tok || '').split('~').filter(function (x) { return BY[x] && !seen[x]; }).slice(0, 2);
+      if (!p.length) return;
+      p.forEach(function (x) { seen[x] = 1; });
+      hand.push(p[0]); if (p[1]) two[p[0]] = p[1];
+    });
+    S.hand = hand.slice(0, 30); S.two = cleanTwo(two);
+  }
+  // add slug to day i as its second card
+  function pairWith(i, slug) {
+    var p = S.hand[i]; if (!p || !BY[slug] || p === slug) return false;
+    if (S.two[p]) { toast('Day ' + (i + 1) + ' already has two cards'); return false; }
+    var at = S.hand.indexOf(slug);
+    if (at >= 0 && S.two[slug]) { toast(BY[slug].title + ' already shares its day. Move its partner out first'); return false; }
+    var isNew = dayOf(slug) < 0;
+    if (at >= 0) S.hand.splice(at, 1);
+    unpair(slug);
+    S.two[p] = slug; S.ranked = null; saveHand();
+    var d = S.hand.indexOf(p) + 1;
+    track('deck_add', slug, { day: d, pair: true, moved: !isNew });
+    say(BY[slug].title + ' added to day ' + d); toast(BY[slug].title + ' shares day ' + d + ' with ' + BY[p].title);
+    return true;
+  }
+  function rerender() { if (S.mode === 'hand') renderHand({}); else refreshBuild(); }
+  function saveHand() { S.two = cleanTwo(S.two); S.extras = cleanX(S.extras); store.hand = S.hand.length ? { d: S.hand.slice(), t: S.two, p: S.pocket.slice(), from: S.from, title: S.title, note: S.note, x: S.extras } : null; save(); }
   function restoreHand() {
     var h = store.hand; if (!h || !h.d) return;
-    S.hand = h.d.filter(function (s) { return BY[s]; }); S.pocket = (h.p || []).filter(function (s) { return BY[s]; });
+    S.hand = h.d.filter(function (s) { return BY[s]; }); S.two = cleanTwo(h.t); S.pocket = (h.p || []).filter(function (s) { return BY[s] && dayOf(s) < 0; });
     S.from = isoOk(h.from) ? h.from : ''; S.title = String(h.title || '').slice(0, 80); S.note = String(h.note || '').slice(0, 200);
     S.extras = cleanX(h.x);
   }
@@ -8793,7 +8854,7 @@
     if (!S.ranked) S.ranked = rankedFor(r);
     var prev = BY[S.hand[i - 1]], next = BY[S.hand[i + 1]];
     var needLight = i === 0 || (prev && isHeavy(prev)) || (next && isHeavy(next));
-    function fits(slug) { var c = BY[slug]; return c && c.suit !== 'joker' && slug !== cur.slug && S.hand.indexOf(slug) < 0 && monthOk(c, r.month) && (!needLight || !isHeavy(c)) && (i !== 0 || isEasy(c)); }
+    function fits(slug) { var c = BY[slug]; return c && c.suit !== 'joker' && slug !== cur.slug && dayOf(slug) < 0 && monthOk(c, r.month) && (!needLight || !isHeavy(c)) && (i !== 0 || isEasy(c)); }
     var cand = S.ranked.filter(function (s) { return fits(s) && S.tried.indexOf(s) < 0; });
     if (!cand.length) { S.tried = []; cand = S.ranked.filter(fits); }
     return cand[0] || null;
@@ -8849,7 +8910,7 @@
   function setMode(m, opts) {
     opts = opts || {};
     if (m === 'hand' && !S.hand.length) m = 'home';
-    S.mode = m;
+    S.mode = m; if (m !== 'build') S.pick = null;
     root.querySelectorAll('.dk-tab').forEach(function (t) { var on = t.getAttribute('data-mode') === m || (m === 'rules' && t.getAttribute('data-mode') === 'home'); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
     var tabOn = root.querySelector('.dk-tab[aria-selected="true"]'); if (tabOn) stage.setAttribute('aria-labelledby', tabOn.id);
     if (fan) { fan.destroy(); fan = null; }
@@ -8981,10 +9042,22 @@
       '<label class="dk-datebox">First day <input type="date" data-in="from" value="' + esc(S.from) + '" aria-label="Date of your first day"></label></div>';
   }
   function endsHTML() {
-    var o = ['arrival-day', 'departure-day'].filter(function (s) { return BY[s] && S.hand.indexOf(s) < 0; }).map(function (s) {
+    var o = ['arrival-day', 'departure-day'].filter(function (s) { return BY[s] && dayOf(s) < 0; }).map(function (s) {
       return '<button type="button" class="dk-btn dk-felt-b dk-endb" data-act="end-add" data-slug="' + s + '"><i aria-hidden="true">' + esc(BY[s].emoji || '') + '</i>' + (ENDS[s].first ? 'Add arrival day' : 'Add departure day') + '</button>';
     });
     return o.length ? '<div class="dk-ends">' + o.join('') + '</div>' : '';
+  }
+  var MV = { l: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', r: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>', u: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>', d: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>' };
+  // move a day earlier or later, right in the hand (the build strip also drags)
+  function mvHTML(i, vert) {
+    var n = S.hand.length; if (n < 2) return '';
+    return '<button type="button" class="dk-b dk-mini-b dk-mv" data-act="mv" data-i="' + i + '" data-d="-1"' + (i === 0 ? ' disabled' : '') + ' aria-label="Move day ' + (i + 1) + ' earlier">' + (vert ? MV.u : MV.l) + '</button>' +
+      '<button type="button" class="dk-b dk-mini-b dk-mv" data-act="mv" data-i="' + i + '" data-d="1"' + (i === n - 1 ? ' disabled' : '') + ' aria-label="Move day ' + (i + 1) + ' later">' + (vert ? MV.d : MV.r) + '</button>';
+  }
+  // the day's second card as a chip (phone list) plus its extras; on wide screens the card itself shows, so only a remove chip
+  function twoHTML(i, phone) {
+    var t = S.two[S.hand[i]]; if (!t || !BY[t]) return '';
+    return '<ul class="dk-xtras" aria-label="Second card on this day"><li class="dk-xtra dk-xtra-2"><button type="button" class="dk-b dk-xtra-t" data-act="open" data-slug="' + esc(t) + '" title="' + esc(BY[t].title) + '"><span aria-hidden="true">' + (phone ? '+' : '✦') + '</span> ' + esc(BY[t].title) + '</button><button type="button" class="dk-b dk-xtra-x" data-act="remove2" data-i="' + i + '" aria-label="' + esc('Take ' + BY[t].title + ' off day ' + (i + 1)) + '">×</button></li></ul>' + xtrasHTML(t);
   }
   function xtrasHTML(s) {
     var ex = extrasOf(s); if (!ex.length) return '';
@@ -8998,9 +9071,10 @@
     if (wide()) {
       body = '<div class="dk-hand-body"><aside class="dk-side">' + pileHTML() + pocketHTML() + '</aside><ol class="dk-days" aria-label="Your days">' +
         S.hand.map(function (s, i) {
-          var c = BY[s];
-          return '<li class="dk-day" data-i="' + i + '">' + dayLabel(i) + '<span class="dk-deal" data-deal="' + i + '">' + cardBtn(c, 'open', ' data-i="' + i + '"') + '</span>' +
-            '<span class="dk-day-acts">' + (isEnd(c) ? '' : '<button type="button" class="dk-b dk-mini-b" data-act="redeal" data-i="' + i + '" aria-label="Re-deal day ' + (i + 1) + '">' + ICON.redeal + 'Re-deal</button>') + '</span>' + warnHTML(i) + xtrasHTML(s) + '</li>';
+          var c = BY[s], t2 = S.two[s] && BY[S.two[s]];
+          return '<li class="dk-day' + (t2 ? ' dk-two' : '') + '" data-i="' + i + '">' + dayLabel(i) + '<span class="dk-deal" data-deal="' + i + '">' + (t2 ? '<span class="dk-pairc">' + cardBtn(c, 'open', ' data-i="' + i + '"') + cardBtn(t2, 'open') + '</span>' : cardBtn(c, 'open', ' data-i="' + i + '"')) + '</span>' +
+            '<span class="dk-day-acts">' + mvHTML(i) + (isEnd(c) ? '' : '<button type="button" class="dk-b dk-mini-b" data-act="redeal" data-i="' + i + '" aria-label="Re-deal day ' + (i + 1) + '">' + ICON.redeal + 'Re-deal</button>') +
+            (t2 ? '' : '<button type="button" class="dk-b dk-mini-b" data-act="pick-h" data-i="' + i + '" aria-label="' + esc('Add a second card to day ' + (i + 1)) + '">+ Card</button>') + '</span>' + warnHTML(i) + xtrasHTML(s) + twoHTML(i) + '</li>';
         }).join('') + '</ol></div>';
     } else {
       body = '<div class="dk-fanwrap"><div class="dk-fan" id="dk-fan" tabindex="0" role="group" aria-roledescription="fan of cards" aria-label="Your hand. Left and right arrows move through the days, Enter opens one." style="--cw:' + Math.min(236, Math.round(window.innerWidth * .6)) + 'px">' +
@@ -9008,7 +9082,7 @@
         '</div><div class="dk-fan-cap" id="dk-fancap"></div><div class="dk-fan-dots" id="dk-fandots" aria-hidden="true">' + S.hand.map(function () { return '<i></i>'; }).join('') + '</div></div>' +
         '<ol class="dk-daylist" aria-label="Your days">' + S.hand.map(function (s, i) {
           var c = BY[s], d = fmtDay(dayDate(S.from, i));
-          return '<li><button type="button" class="dk-b dk-dl" data-act="fan-go" data-i="' + i + '" style="--sc:' + SUITS[c.suit].c + '"><span class="dk-dl-n">Day ' + (i + 1) + '</span><span class="dk-dl-i" aria-hidden="true">' + (c.suit === 'joker' ? '★' : RANK[c.rank]) + g(c.suit === 'joker' ? 'joker' : c.suit) + '</span><span class="dk-dl-t">' + esc(c.title) + (d ? '<small>' + d + '</small>' : '') + '</span>' + warnHTML(i, true) + '</button>' + xtrasHTML(s) + '</li>';
+          return '<li><div class="dk-dlrow"><span class="dk-dlmv">' + mvHTML(i, true) + '</span><button type="button" class="dk-b dk-dl" data-act="fan-go" data-i="' + i + '" style="--sc:' + SUITS[c.suit].c + '"><span class="dk-dl-n">Day ' + (i + 1) + '</span><span class="dk-dl-i" aria-hidden="true">' + (c.suit === 'joker' ? '★' : RANK[c.rank]) + g(c.suit === 'joker' ? 'joker' : c.suit) + '</span><span class="dk-dl-t">' + esc(c.title) + (d ? '<small>' + d + '</small>' : '') + '</span>' + warnHTML(i, true) + '</button></div>' + twoHTML(i, true) + xtrasHTML(s) + '</li>';
         }).join('') + '</ol><div class="dk-side" style="margin-top:26px">' + pileHTML() + pocketHTML() + '</div>';
     }
     stage.innerHTML = '<div class="dk-view dk-hand">' + (S.team ? teamHTML() : '') + handHeadHTML() + body + actionsHTML() + '</div>';
@@ -9166,6 +9240,7 @@
     var oldCard = slot && slot.querySelector('.dk-card');
     track('deck_swap', nx, { from: old, day: i + 1 });
     var p = oldCard ? anim(slot, [{ transform: 'none', opacity: 1 }, { transform: 'translate(40px,-90px) rotate(24deg) scale(.9)', opacity: 0 }], { duration: 320, easing: 'cubic-bezier(.5,0,.8,.4)' }) : Promise.resolve();
+    if (S.two[old]) { S.two[nx] = S.two[old]; delete S.two[old]; }
     S.hand[i] = nx; saveHand();
     return p.then(function () {
       var keepPos = fan ? fan.pos : 0;
@@ -9226,7 +9301,7 @@
     });
   }
   function gcell(c, k, tot) {
-    var at = S.hand.indexOf(c.slug), mid = (tot - 1) / 2, r = tot > 1 ? (k - mid) * 1.7 : 0;
+    var at = dayOf(c.slug), mid = (tot - 1) / 2, r = tot > 1 ? (k - mid) * 1.7 : 0;
     return '<div class="dk-gcell' + (at >= 0 ? ' dk-inhand' : '') + '" style="--r:' + r.toFixed(2) + 'deg;--y:' + ((k - mid) * (k - mid) * 1.1).toFixed(1) + 'px">' + cardBtn(c) +
       (at >= 0 ? '<span class="dk-add dk-in" aria-label="' + esc(c.title + ' is day ' + (at + 1)) + '">D' + (at + 1) + '</span>' : '<button type="button" class="dk-b dk-add" data-act="add" data-slug="' + esc(c.slug) + '" aria-label="' + esc('Add ' + c.title + ' to my days') + '">+</button>') + '</div>';
   }
@@ -9243,12 +9318,15 @@
   function stripHTML() {
     return '<div class="dk-strip" id="dk-strip"><div class="dk-strip-h"><b>Your days</b><span>' + (S.hand.length ? S.hand.length + (S.hand.length === 1 ? ' day' : ' days') : 'Drag cards here, or tap +') + '</span>' +
       '<label class="dk-datebox">First day <input type="date" data-in="from" value="' + esc(S.from) + '" aria-label="Date of your first day"></label>' +
-      (S.hand.length ? '<button type="button" class="dk-btn dk-sm dk-cream dk-strip-go" data-act="mode" data-mode="hand" aria-label="See my hand"><span>See my hand</span>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' : '') + '<p class="dk-strip-hint">Drag to reorder (press and hold on touch). Keyboard: focus a day, Shift + arrows.</p></div>' +
+      (S.hand.length ? '<button type="button" class="dk-btn dk-sm dk-cream dk-strip-go" data-act="mode" data-mode="hand" aria-label="See my hand"><span>See my hand</span>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' : '') + '<p class="dk-strip-hint">Drag to reorder (press and hold on touch). Drop a card onto a day to share it. Keyboard: focus a day, Shift + arrows.</p></div>' +
       '<div class="dk-strip-row" id="dk-strip-row" role="list" aria-label="Your days in order">' + S.hand.map(function (s, i) {
-        var c = BY[s], dd = dayDate(S.from, i), d = dd ? dd.getUTCDate() + ' ' + MON[dd.getUTCMonth()] : '';
-        return '<div class="dk-slot" role="listitem" data-si="' + i + '">' + warnHTML(i, true) + '<span class="dk-slot-l">Day ' + (i + 1) + (d ? '<small>' + d + '</small>' : '') + '</span>' +
-          '<button type="button" class="dk-b dk-slot-card dk-cardbtn" data-act="open" data-slug="' + esc(s) + '" data-i="' + i + '" aria-label="' + esc('Day ' + (i + 1) + ': ' + c.title + '. Shift and arrow keys move it, Delete removes it') + '">' + cardHTML(c) + '</button>' +
-          '<button type="button" class="dk-b dk-slot-x" data-act="remove" data-i="' + i + '" aria-label="' + esc('Remove ' + c.title) + '">✕</button></div>';
+        var c = BY[s], t2 = S.two[s] && BY[S.two[s]], dd = dayDate(S.from, i), d = dd ? dd.getUTCDate() + ' ' + MON[dd.getUTCMonth()] : '';
+        return '<div class="dk-slot' + (t2 ? ' dk-two' : '') + (S.pick === i ? ' dk-picking' : '') + '" role="listitem" data-si="' + i + '">' + warnHTML(i, true) + '<span class="dk-slot-l">Day ' + (i + 1) + (d ? '<small>' + d + '</small>' : '') + '</span>' +
+          '<div class="dk-slot-cs"><div class="dk-slot-c"><button type="button" class="dk-b dk-slot-card dk-cardbtn" data-act="open" data-slug="' + esc(s) + '" data-i="' + i + '" aria-label="' + esc('Day ' + (i + 1) + ': ' + c.title + '. Shift and arrow keys move it, Delete removes it') + '">' + cardHTML(c) + '</button>' +
+          '<button type="button" class="dk-b dk-slot-x" data-act="remove" data-i="' + i + '" aria-label="' + esc('Remove ' + c.title) + '">✕</button></div>' +
+          (t2 ? '<div class="dk-slot-c"><button type="button" class="dk-b dk-slot-card dk-cardbtn dk-slot-card2" data-act="open" data-slug="' + esc(t2.slug) + '" data-i="' + i + '" aria-label="' + esc('Day ' + (i + 1) + ', second card: ' + t2.title + '. Delete takes it off the day') + '">' + cardHTML(t2) + '</button>' +
+            '<button type="button" class="dk-b dk-slot-x" data-act="remove2" data-i="' + i + '" aria-label="' + esc('Take ' + t2.title + ' off day ' + (i + 1)) + '">✕</button></div>' : '') + '</div>' +
+          (t2 ? '' : '<button type="button" class="dk-b dk-slot-2" data-act="pick" data-i="' + i + '" aria-pressed="' + (S.pick === i) + '" aria-label="' + esc(S.pick === i ? 'Cancel adding a second card' : 'Add a second card to day ' + (i + 1)) + '">' + (S.pick === i ? 'Pick a card…' : '+ 2nd card') + '</button>') + '</div>';
       }).join('') + '<div class="dk-slot-drop" aria-hidden="true">Drop a card for Day ' + (S.hand.length + 1) + '</div></div></div>';
   }
   function filtersHTML() {
@@ -9284,6 +9362,7 @@
   }
   function addCard(slug, at) {
     if (!BY[slug]) return;
+    var wasTwo = isSecond(slug); if (wasTwo) unpair(slug);
     var was = S.hand.indexOf(slug);
     if (was >= 0) S.hand.splice(was, 1);
     if (at == null && ENDS[slug] && ENDS[slug].first) at = 0;
@@ -9291,16 +9370,28 @@
     if (was >= 0 && was < at) at--;
     S.hand.splice(Math.max(0, at), 0, slug);
     S.ranked = null; saveHand();
-    if (was < 0) { track('deck_add', slug, { day: at + 1 }); say(BY[slug].title + ' added as day ' + (at + 1)); }
+    if (was < 0 && !wasTwo) { track('deck_add', slug, { day: at + 1 }); say(BY[slug].title + ' added as day ' + (at + 1)); }
+    else if (wasTwo) say(BY[slug].title + ' is now day ' + (at + 1));
   }
   function removeAt(i) {
     var s = S.hand[i]; if (!s) return;
-    S.hand.splice(i, 1); saveHand(); refreshBuild();
-    toast(BY[s].title + ' removed', function () { S.hand.splice(i, 0, s); saveHand(); refreshBuild(); });
+    var was = S.hand.slice(), wasT = Object.assign({}, S.two), wasX = JSON.parse(JSON.stringify(S.extras)), t2 = S.two[s];
+    if (t2) { S.hand[i] = t2; delete S.two[s]; } else S.hand.splice(i, 1); // the second card keeps the day
+    if (S.pick != null && S.pick >= S.hand.length) S.pick = null;
+    saveHand(); rerender();
+    toast(BY[s].title + ' removed', function () { S.hand = was; S.two = wasT; S.extras = wasX; saveHand(); rerender(); });
+  }
+  function removeSecond(i) {
+    var p = S.hand[i], t = p && S.two[p]; if (!t) return;
+    var wasX = JSON.parse(JSON.stringify(S.extras));
+    delete S.two[p]; saveHand(); rerender();
+    toast(BY[t].title + ' taken off day ' + (i + 1), function () { if (S.hand[i] === p && !S.two[p] && dayOf(t) < 0) { S.two[p] = t; S.extras = wasX; saveHand(); rerender(); } });
   }
   function moveDay(i, d) {
     var j = i + d; if (j < 0 || j >= S.hand.length) return;
-    var s = S.hand.splice(i, 1)[0]; S.hand.splice(j, 0, s); saveHand(); refreshBuild(true);
+    var s = S.hand.splice(i, 1)[0]; S.hand.splice(j, 0, s); S.pick = null; saveHand();
+    if (S.mode === 'hand') { renderHand({}); var b = stage.querySelector('.dk-mv[data-i="' + j + '"][data-d="' + d + '"]:not([disabled])') || stage.querySelector('.dk-mv[data-i="' + j + '"]:not([disabled])'); if (b) b.focus({ preventScroll: true }); }
+    else refreshBuild(true);
     say(BY[s].title + ' is now day ' + (j + 1));
   }
   function flyToStrip(slug, fromEl) {
@@ -9318,8 +9409,8 @@
   function onDown(e) {
     if (S.mode !== 'build' || e.button !== 0 || drag) return;
     var src = e.target.closest('.dk-gcell .dk-cardbtn, .dk-slot-card'); if (!src || !root.contains(src)) return;
-    var fromStrip = src.classList.contains('dk-slot-card');
-    drag = { src: src, fromStrip: fromStrip, slug: src.getAttribute('data-slug'), i: fromStrip ? +src.getAttribute('data-i') : -1, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, id: e.pointerId, active: false, touch: e.pointerType !== 'mouse', timer: 0, gx: 0, gy: 0, rot: 0 };
+    var fromStrip = src.classList.contains('dk-slot-card'), second = src.classList.contains('dk-slot-card2');
+    drag = { src: src, fromStrip: fromStrip, second: second, slug: src.getAttribute('data-slug'), i: fromStrip ? +src.getAttribute('data-i') : -1, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, id: e.pointerId, active: false, touch: e.pointerType !== 'mouse', timer: 0, gx: 0, gy: 0, rot: 0 };
     if (drag.touch) drag.timer = setTimeout(function () { if (drag && !drag.active) startDrag(); }, 320);
     document.addEventListener('pointermove', onMove, { passive: false });
     document.addEventListener('pointerup', onUp); document.addEventListener('pointercancel', onCancel);
@@ -9331,7 +9422,7 @@
     var gh = document.createElement('div'); gh.className = 'dk-ghost'; gh.style.width = r.w + 'px'; gh.innerHTML = cardHTML(BY[drag.slug]); gh.firstChild.style.setProperty('--w', r.w + 'px');
     layer.appendChild(gh); drag.g = gh; drag.gx = r.x; drag.gy = r.y;
     gh.style.transform = 'translate(' + r.x + 'px,' + r.y + 'px)';
-    if (drag.fromStrip) drag.src.closest('.dk-slot').classList.add('dk-lifted');
+    if (drag.fromStrip) drag.src.closest(drag.second ? '.dk-slot-c' : '.dk-slot').classList.add('dk-lifted');
     if (navigator.vibrate && drag.touch) try { navigator.vibrate(12); } catch (e) {}
     anim(gh.firstChild, [{ transform: 'scale(1)' }, { transform: 'scale(1.08) rotate(-3deg)' }], { duration: 180, fill: 'forwards', easing: 'ease-out' });
     placeGhost();
@@ -9356,7 +9447,21 @@
     var ph = row.querySelector('.dk-ph');
     var bin = drag.fromStrip && drag.y < sr.top - 70;
     drag.g.classList.toggle('dk-bin', bin);
-    if (over) {
+    // over the card of a day that has room: share that day instead of making a new one
+    var pairEl = null;
+    if (over && !(drag.fromStrip && !drag.second && S.two[drag.slug])) {
+      [].forEach.call(row.querySelectorAll('.dk-slot:not(.dk-lifted):not(.dk-two)'), function (sl) {
+        var cb = sl.querySelector('.dk-slot-card'); if (!cb || +sl.getAttribute('data-si') === (drag.second ? drag.i : -2)) return;
+        var b = cb.getBoundingClientRect();
+        if (drag.x > b.left + b.width * .22 && drag.x < b.right - b.width * .22 && drag.y > b.top - 12 && drag.y < b.bottom + 12) pairEl = sl;
+      });
+    }
+    [].forEach.call(row.querySelectorAll('.dk-pairing'), function (x) { if (x !== pairEl) x.classList.remove('dk-pairing'); });
+    drag.pair = null;
+    if (pairEl) {
+      pairEl.classList.add('dk-pairing'); drag.pair = +pairEl.getAttribute('data-si');
+      if (ph) ph.remove(); drag.idx = null;
+    } else if (over) {
       var slots = [].slice.call(row.querySelectorAll('.dk-slot:not(.dk-lifted)')), idx = slots.length;
       for (var k = 0; k < slots.length; k++) { var b = slots[k].getBoundingClientRect(); if (drag.x < b.left + b.width / 2) { idx = k; break; } }
       var before = slots[idx] || row.querySelector('.dk-slot-drop');
@@ -9380,18 +9485,21 @@
     if (!drag.active) { endDrag(); return; }
     clickBlock = Date.now();
     var d = drag, row = $('dk-strip-row'), ph = row && row.querySelector('.dk-ph');
-    if (d.idx != null && ph) {
+    if (d.pair != null) {
+      d.g.remove(); if (ph) ph.remove();
+      pairWith(d.pair, d.slug); refreshBuild();
+    } else if (d.idx != null && ph) {
       var at = d.idx;
       var pr = rectOf(ph);
       anim(d.g, [{ transform: d.g.style.transform }, { transform: 'translate(' + pr.x + 'px,' + pr.y + 'px) scale(' + (pr.w / d.r.w) + ')' }], { duration: 160, easing: 'ease-out', fill: 'forwards' }).then(function () {
         d.g.remove();
-        if (d.fromStrip) { var s = S.hand.splice(d.i, 1)[0]; S.hand.splice(at, 0, s); saveHand(); say(BY[s].title + ' is now day ' + (at + 1)); }
+        if (d.fromStrip && !d.second) { var s = S.hand.splice(d.i, 1)[0]; S.hand.splice(at, 0, s); saveHand(); say(BY[s].title + ' is now day ' + (at + 1)); }
         else addCard(d.slug, at);
         refreshBuild();
       });
     } else if (d.fromStrip && d.g.classList.contains('dk-bin')) {
       anim(d.g, [{ opacity: .55 }, { opacity: 0, transform: d.g.style.transform + ' translateY(-60px) rotate(30deg)' }], { duration: 260, fill: 'forwards' }).then(function () { d.g.remove(); });
-      removeAt(d.i);
+      if (d.second) removeSecond(d.i); else removeAt(d.i);
     } else {
       anim(d.g, [{ transform: d.g.style.transform }, { transform: 'translate(' + d.r.x + 'px,' + d.r.y + 'px)' }], { duration: 260, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'forwards' }).then(function () { d.g.remove(); if (d.fromStrip) refreshBuild(); });
       if (ph) ph.remove();
@@ -9402,7 +9510,7 @@
   function endDrag(keepGhost) {
     if (!drag) return;
     clearTimeout(drag.timer);
-    var st = $('dk-strip'); if (st) st.classList.remove('dk-over');
+    var st = $('dk-strip'); if (st) { st.classList.remove('dk-over'); [].forEach.call(st.querySelectorAll('.dk-pairing'), function (x) { x.classList.remove('dk-pairing'); }); }
     document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerup', onUp); document.removeEventListener('pointercancel', onCancel);
     document.removeEventListener('touchmove', blockTouch);
     if (!keepGhost && drag.g) drag.g.remove();
@@ -9421,7 +9529,7 @@
   function newCode() { var a = 'abcdefghijkmnpqrstuvwxyz23456789', o = '', b = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(b); for (var i = 0; i < 8; i++) o += a[b[i] % a.length]; return o; }
   function sqlQ(v) { return v === '' || v == null ? 'null' : "'" + String(v).replace(/'/g, "''") + "'"; }
   function teamSQL() {
-    return 'insert into public.web_deck_hands (code, title, note, cards, start_date) values (' + sqlQ(S.code) + ', ' + sqlQ(handTitle()) + ', ' + sqlQ(S.note) + ', array[' + S.hand.map(sqlQ).join(', ') + ']::text[], ' + (S.from ? sqlQ(S.from) + '::date' : 'null') + ');';
+    return 'insert into public.web_deck_hands (code, title, note, cards, start_date) values (' + sqlQ(S.code) + ', ' + sqlQ(handTitle()) + ', ' + sqlQ(S.note) + ', array[' + S.hand.map(function (s, i) { return sqlQ(dayToken(i)); }).join(', ') + ']::text[], ' + (S.from ? sqlQ(S.from) + '::date' : 'null') + ');';
   }
   function refreshTeam() {
     var o = $('dk-tout'); if (!o) return;
@@ -9434,9 +9542,9 @@
   /* ---------------------------------------------------------------- links + sharing */
   function base() { return (location.origin && location.origin !== 'null' ? location.origin + location.pathname : 'https://www.' + SITE + '/'); }
   function handHash() {
-    var h = '#island-deck/hand=' + S.hand.join('.');
+    var h = '#island-deck/hand=' + S.hand.map(function (s, i) { return dayToken(i); }).join('.');
     if (S.pocket.length && S.pocket.join('.') !== 'grey-day.after-dark') h += '&pocket=' + S.pocket.join('.');
-    var xs = []; S.hand.forEach(function (s) { (S.extras[s] || []).forEach(function (id) { xs.push(id); }); });
+    var xs = []; allCards().forEach(function (s) { (S.extras[s] || []).forEach(function (id) { xs.push(id); }); });
     if (xs.length) h += '&add=' + xs.join('.');
     if (S.from) h += '&from=' + S.from;
     if (S.title) h += '&title=' + encodeURIComponent(S.title);
@@ -9444,7 +9552,7 @@
   }
   function handUrl() { return base() + handHash(); }
   function handText() {
-    return S.hand.map(function (s, i) { var d = fmtDay(dayDate(S.from, i)); return 'Day ' + (i + 1) + (d ? ' (' + d + ')' : '') + ': ' + BY[s].title + extrasOf(s).map(function (a) { return '\n   + ' + xTitle(a); }).join(''); }).join('\n');
+    return S.hand.map(function (s, i) { var d = fmtDay(dayDate(S.from, i)); return 'Day ' + (i + 1) + (d ? ' (' + d + ')' : '') + ': ' + dayCards(i).map(function (x) { return BY[x].title; }).join(' + ') + dayCards(i).map(function (x) { return extrasOf(x).map(function (a) { return '\n   + ' + xTitle(a); }).join(''); }).join(''); }).join('\n');
   }
   function waHandUrl() {
     var t = 'Hi Moris Diaries! Here is my Island Deck hand, "' + handTitle() + '":\n' + handText() +
@@ -9496,7 +9604,7 @@
   // Add-ons: optional extras the team attaches to a card (web_deck_addons). Same booking rules as stops.
   function addonsHTML(c) {
     if (!c.addons.length) return '';
-    var at = S.hand.indexOf(c.slug), mine = S.extras[c.slug] || [];
+    var at = dayOf(c.slug), mine = S.extras[c.slug] || [];
     var hint = at >= 0 ? 'Tap + to add one to day ' + (at + 1) + '. It goes with your share link.' : 'Add this card to your days, then pick extras for it.';
     return '<h4 class="dk-sec-h">Add-ons</h4><p class="dk-addons-hint" id="dk-xhint">' + esc(hint) + '</p><ul class="dk-addons">' + c.addons.map(function (x, k) {
       var on = mine.indexOf(x.id) >= 0;
@@ -9551,8 +9659,15 @@
       setTimeout(function () { p.style.opacity = ''; anim(p, [{ transform: 'scale(0)' }, { transform: 'scale(1.35)', offset: .6 }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(.34,1.56,.64,1)' }); }, t);
     });
   }
+  // "Share a day": add this card to a day that has room for a second card
+  function pairSelHTML(c) {
+    var room = []; S.hand.forEach(function (s, k) { if (!S.two[s]) room.push(k); });
+    if (!room.length) return '';
+    return '<span class="dk-sel dk-pairsel"><select data-in="pairday" data-slug="' + esc(c.slug) + '" aria-label="Add this card to one of your days"><option value="">Add to an existing day…</option>' +
+      room.map(function (k) { return '<option value="' + k + '">Day ' + (k + 1) + ', with ' + esc(BY[S.hand[k]].title) + '</option>'; }).join('') + '</select></span>';
+  }
   function detailHTML(c) {
-    var at = S.hand.indexOf(c.slug), rt = rainTarget(c), nowM = R.from ? +R.from.slice(5, 7) : (S.rules ? S.rules.month : 0);
+    var at = dayOf(c.slug), sec = at >= 0 && S.hand[at] !== c.slug, rt = rainTarget(c), nowM = R.from ? +R.from.slice(5, 7) : (S.rules ? S.rules.month : 0);
     var kick = (c.suit === 'joker' ? '<span class="dk-d-rank">★</span>' : '<span class="dk-d-rank">' + RANK[c.rank] + '</span>') + g(c.suit === 'joker' ? 'joker' : c.suit) + esc(cardName(c)) +
       (c.coast ? '<span style="color:' + (COASTC[c.coast] || 'inherit') + '">· ' + esc(COASTN[c.coast] || c.coast) + '</span>' : '');
     var facts = '<span class="dk-fact">' + esc(KIND[c.kind] || c.kind) + (c.duration ? ' · ' + esc(c.duration) : '') + '</span>' +
@@ -9582,10 +9697,10 @@
       '<h4 class="dk-sec-h">The day</h4><ol class="dk-tl">' + stops + '</ol>' + addonsHTML(c) +
       (secret ? '<h4 class="dk-sec-h">Scratch for the local secret</h4>' + secret : '') + rain +
       (pairs.length ? '<h4 class="dk-sec-h">Pairs well with</h4><div class="dk-pairs" id="dk-pairs"><span class="dk-mdeck" aria-hidden="true">' + backCard() + '</span>' + pairs.map(function (p) {
-        return '<div class="dk-pair">' + cardBtn(p, 'open') + (S.hand.indexOf(p.slug) >= 0 ? '<span class="dk-pair-add">In your hand</span>' : '<button type="button" class="dk-b dk-pair-add" data-act="add-d" data-slug="' + esc(p.slug) + '">+ Add to my days</button>') + '</div>';
+        return '<div class="dk-pair">' + cardBtn(p, 'open') + (dayOf(p.slug) >= 0 ? '<span class="dk-pair-add">In your hand</span>' : '<button type="button" class="dk-b dk-pair-add" data-act="add-d" data-slug="' + esc(p.slug) + '">+ Add to my days</button>') + '</div>';
       }).join('') + '</div>' : '') +
-      '<div class="dk-dfoot">' + (at >= 0 ? '<span class="dk-inhand">✓ Day ' + (at + 1) + ' in your hand</span><button type="button" class="dk-btn" data-act="redeal-d" data-i="' + at + '">' + ICON.redeal + 'Re-deal this day</button>' :
-        '<button type="button" class="dk-btn dk-go" data-act="add-d" data-slug="' + esc(c.slug) + '">' + ICON.plus + 'Add to my days</button>') +
+      '<div class="dk-dfoot">' + (at >= 0 ? '<span class="dk-inhand">✓ Day ' + (at + 1) + ' in your hand</span>' + (sec ? '<button type="button" class="dk-btn" data-act="remove2-d" data-i="' + at + '">Take it off day ' + (at + 1) + '</button>' : '<button type="button" class="dk-btn" data-act="redeal-d" data-i="' + at + '">' + ICON.redeal + 'Re-deal this day</button>') :
+        '<button type="button" class="dk-btn dk-go" data-act="add-d" data-slug="' + esc(c.slug) + '">' + ICON.plus + 'Add as a new day</button>' + pairSelHTML(c)) +
       '<button type="button" class="dk-btn" data-act="story-card" data-slug="' + esc(c.slug) + '">' + ICON.story + 'Story image</button>' +
       '<button type="button" class="dk-btn" data-act="copy-card" data-slug="' + esc(c.slug) + '">' + ICON.link + 'Copy link</button></div>' +
       '</div></div></div>';
@@ -9827,8 +9942,8 @@
         x.fillStyle = '#E3C27E'; x.font = '400 ' + (fs * .95) + 'px Starshines, sans-serif'; x.fillText('Day ' + (i + 1), X, Y);
         var dw = x.measureText('Day ' + (i + 1)).width; drawGlyph(x, c.suit === 'joker' ? 'joker' : c.suit, X + dw + fs * .35, Y - fs * .42, fs * .84, c.suit === 'joker' ? '#E3C27E' : mix(SUITS[c.suit].c, '#ffffff', .35));
         x.fillStyle = '#F7F0DE'; x.font = '700 ' + fs + 'px Urbanist, sans-serif';
-        var t = c.title, maxW = colW - dw - fs * 1.7; while (x.measureText(t).width > maxW && t.length > 4) t = t.slice(0, -2);
-        x.fillText(t === c.title ? t : t.replace(/\s+\S*$/, '') + '…', X + dw + fs * 1.55, Y);
+        var t = dayCards(i).map(function (x) { return BY[x].title; }).join(' + '), full = t, maxW = colW - dw - fs * 1.7; while (x.measureText(t).width > maxW && t.length > 4) t = t.slice(0, -2);
+        x.fillText(t === full ? t : t.replace(/\s+\S*$/, '') + '…', X + dw + fs * 1.55, Y);
       });
       storyFoot(x, r[1], SITE + '/#island-deck');
       return cv;
@@ -9875,8 +9990,8 @@
       '<div class="dk-pp-sub">' + (d0 ? esc(fmtDay(d0) + ' to ' + fmtDay(d1)) : n + (n === 1 ? ' day' : ' days') + ', dealt from the Island Deck') + '</div>' +
       (S.note ? '<p class="dk-pp-sub" style="margin-top:4mm">“' + esc(S.note) + '”</p>' : '') +
       '<div class="dk-pp-fan">' + fan.replace(/<span style="position:absolute;left:50%;top:0;transform:rotate\(([-\d.]+)deg\)">/g, function (m, a) { return '<span style="position:absolute;left:50%;top:0;width:34mm;height:47.6mm;margin-left:-17mm;transform-origin:50% 230%;transform:rotate(' + a + 'deg)">'; }) + '</div>' +
-      '<ol class="dk-pp-toc">' + S.hand.map(function (s, i) { var c = BY[s], d = fmtDay(dayDate(S.from, i)); return '<li><b>Day ' + (i + 1) + (d ? ' · ' + d : '') + '</b><span>' + esc(c.title) + '</span></li>'; }).join('') + '</ol></section>';
-    S.hand.forEach(function (s, i) {
+      '<ol class="dk-pp-toc">' + S.hand.map(function (s, i) { var c = BY[s], d = fmtDay(dayDate(S.from, i)); return '<li><b>Day ' + (i + 1) + (d ? ' · ' + d : '') + '</b><span>' + esc(dayCards(i).map(function (x) { return BY[x].title; }).join(' + ')) + '</span></li>'; }).join('') + '</ol></section>';
+    S.hand.forEach(function (s0, i) { dayCards(i).forEach(function (s) {
       var c = BY[s], d = fmtDay(dayDate(S.from, i));
       o += '<section class="dk-pp dk-pp-day" style="--sc:' + (c.suit === 'joker' ? '#10262E' : SUITS[c.suit].c) + '"><div class="dk-pp-dh"><div><small>' + esc(cardName(c)) + ' · ' + esc(KIND[c.kind] || '') + (c.duration ? ' · ' + esc(c.duration) : '') + '</small><h2>' + esc(c.title) + '</h2></div><div class="dk-pp-date">Day ' + (i + 1) + (d ? '<br>' + d : '') + '</div></div>' +
         '<div class="dk-pp-l">' + cardHTML(c) + '<div class="dk-pp-map">' + mapHTML(c, true) + '</div></div><div><p class="dk-pp-intro">' + esc(c.intro) + '</p>' +
@@ -9887,15 +10002,15 @@
         (c.secret ? '<div class="dk-pp-tip"><b>Local secret.</b> ' + esc(c.secret) + '</div>' : '') + (c.rain ? '<div class="dk-pp-tip" style="border-color:#3F6E9C"><b>If it rains.</b> ' + esc(c.rain) + '</div>' : '') +
         (extrasOf(s).length ? '<div class="dk-pp-tip" style="border-color:var(--sc)"><b>Added to this day.</b> ' + extrasOf(s).map(function (x) { var a = x.activity, u = safeUrl(a.url); return esc(a.title) + (a.provider ? ' (' + esc(a.provider) + ')' : '') + (rupees(a.price) ? ', from ' + rupees(a.price) : '') + ' · ' + (u ? esc(u.replace(/\?.*$/, '')) : 'WhatsApp +44 7355 172471'); }).join('<br>') + '</div>' : '') +
         (c.addons.length > extrasOf(s).length ? '<div class="dk-pp-tip"><b>Add-ons.</b> ' + c.addons.filter(function (x) { return extrasOf(s).indexOf(x) < 0; }).map(function (x) { var a = x.activity; return esc(a.title) + (a.provider ? ' (' + esc(a.provider) + (rupees(a.price) ? ', from ' + rupees(a.price) : '') + ')' : ''); }).join(' · ') + '</div>' : '') + '</div></section>';
-    });
+    }); });
     var todo = [];
-    S.hand.forEach(function (s, i) {
+    S.hand.forEach(function (s0, i) { dayCards(i).forEach(function (s) {
       var c = BY[s], d = fmtDay(dayDate(S.from, i)), lab = 'Day ' + (i + 1) + (d ? ' (' + d + ')' : '');
       var acts = c.stops.filter(function (st) { return st.activity; });
       if (c.book_ahead && !acts.length) todo.push('<li><span><b>' + lab + ':</b> ' + esc(c.title) + ' <small>Book ahead. Message us if you need a hand.</small></span></li>');
       extrasOf(s).forEach(function (x) { acts.push({ activity: x.activity, extra: true }); });
       acts.forEach(function (st) { var a = st.activity, u = safeUrl(a.url); if (!c.book_ahead && !u && !st.extra) return; todo.push('<li><span><b>' + lab + ':</b> ' + esc(a.title) + (a.provider ? ' · ' + esc(a.provider) : '') + (rupees(a.price) ? ' · listed from ' + rupees(a.price) : '') + '<br><small>' + (u ? esc(u.replace(/\?.*$/, '')) + (/getyourguide\./i.test(u) ? ' · 5% off in the GYG app with code ' + esc(DECK.gyg_code) : '') : 'WhatsApp the Moris Diaries team: +44 7355 172471') + '</small></span></li>'); });
-    });
+    }); });
     o += '<section class="dk-pp"><h2 class="dk-pp-h">To book ahead</h2><ol class="dk-pp-list">' + (todo.join('') || '<li><span>Nothing to book ahead. Just turn up.</span></li>') + '</ol><p class="dk-pp-foot">Prices are listed prices and can change. Book links can earn Moris Diaries a small commission at no cost to you. ' + esc(handUrl()) + '</p></section>';
     return o;
   }
@@ -9925,9 +10040,15 @@
       case 'redeal': redeal(i); break;
       case 'redeal-d': closeCard().then(function () { if (S.mode !== 'hand') setMode('hand'); return redeal(i); }); break;
       case 'fan-go': if (fan) { fan.to(i); var f = $('dk-fan'); if (f) f.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' }); } break;
-      case 'add': { var cell = t.closest('.dk-gcell'), from = cell && cell.querySelector('.dk-card'); addCard(slug); flyToStrip(slug, from).then(function () { refreshBuild(); }); break; }
+      case 'add': { if (S.pick != null && S.hand[S.pick]) { var pk0 = S.pick; S.pick = null; pairWith(pk0, slug); refreshBuild(); break; }
+        var cell = t.closest('.dk-gcell'), from = cell && cell.querySelector('.dk-card'); addCard(slug); flyToStrip(slug, from).then(function () { refreshBuild(); }); break; }
       case 'add-d': addCard(slug); toast(BY[slug].title + ' is day ' + S.hand.length); if (DLG && !DLG.panel) { var body = $('dk-dbody'); var c0 = BY[DLG.slug]; if (body && c0) { body.innerHTML = detailHTML(c0); animateMap($('dk-map')); setupScratch(c0); } } if (S.mode === 'build') refreshBuild(); else if (S.mode === 'hand') renderHand({}); break;
       case 'remove': removeAt(i); break;
+      case 'remove2': removeSecond(i); break;
+      case 'remove2-d': closeCard().then(function () { removeSecond(i); }); break;
+      case 'mv': moveDay(i, +t.getAttribute('data-d')); break;
+      case 'pick': S.pick = S.pick === i ? null : i; refreshBuild(); if (S.pick != null) toast('Now tap + on any card to add it to day ' + (i + 1)); break;
+      case 'pick-h': S.pick = i; setMode('build', { focus: true }); toast('Tap + on any card to add it to day ' + (i + 1)); break;
       case 'f': F[t.getAttribute('data-k')] = t.getAttribute('data-v'); root.querySelectorAll('.dk-chip[data-act="f"]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === F.suit)); }); refreshBuild(); break;
       case 'view': F.view = t.getAttribute('data-v'); root.querySelectorAll('.dk-seg button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === F.view)); }); refreshBuild(); break;
       case 'close': closeCard(); break;
@@ -9936,7 +10057,7 @@
       case 'book': track('deck_book_click', slug, { provider: t.getAttribute('data-prov') || '' }); break;
       case 'ask': track('deck_ask_team', slug, { provider: t.getAttribute('data-prov') || '' }); break;
       case 'x-tog': {
-        var c1 = BY[slug], id1 = +t.getAttribute('data-id'), at1 = S.hand.indexOf(slug); if (!c1 || at1 < 0) break;
+        var c1 = BY[slug], id1 = +t.getAttribute('data-id'), at1 = dayOf(slug); if (!c1 || at1 < 0) break;
         var l1 = S.extras[slug] = (S.extras[slug] || []).slice(), p1 = l1.indexOf(id1), ad1 = c1.addons.filter(function (a) { return a.id === id1; })[0]; if (!ad1) break;
         if (p1 >= 0) l1.splice(p1, 1); else l1.push(id1);
         saveHand(); var on1 = p1 < 0;
@@ -9953,11 +10074,11 @@
         var ad2 = (BY[slug].addons.filter(function (a) { return a.id === id2; })[0]);
         l2.splice(p2, 1); S.extras[slug] = l2; saveHand(); if (S.mode === 'hand') renderHand({});
         toast(xTitle(ad2) + ' removed', function () { S.extras[slug] = was2; saveHand(); if (S.mode === 'hand') renderHand({}); });
-        track('deck_addon_remove', slug, { activity: ad2.activity.title, provider: ad2.activity.provider, day: S.hand.indexOf(slug) + 1, from: 'hand' });
+        track('deck_addon_remove', slug, { activity: ad2.activity.title, provider: ad2.activity.provider, day: dayOf(slug) + 1, from: 'hand' });
         break;
       }
       case 'rule-t': { var k3 = t.getAttribute('data-k'); R[k3] = !(R[k3] !== false); t.setAttribute('aria-pressed', String(R[k3])); store.rules = R; save(); break; }
-      case 'end-add': { if (!BY[slug] || S.hand.indexOf(slug) >= 0) break; addCard(slug); renderHand({}); toast(BY[slug].title + (ENDS[slug].first ? ' is day 1' : ' is your last day')); break; }
+      case 'end-add': { if (!BY[slug] || dayOf(slug) >= 0) break; addCard(slug); renderHand({}); toast(BY[slug].title + (ENDS[slug].first ? ' is day 1' : ' is your last day')); break; }
       case 'addon': { var ad = BY[slug] && BY[slug].addons[+t.getAttribute('data-k')]; if (ad) track('deck_addon_click', slug, { activity: ad.activity.title, provider: ad.activity.provider, type: safeUrl(ad.activity.url) ? 'book' : 'ask' }); break; }
       case 'anchor': closeCard(); break;
       case 'pdf': track('itinerary_download', ROUTES[i] && ROUTES[i].track); break;
@@ -9967,13 +10088,16 @@
         track('route_select', rt.name); break;
       }
       case 'rain': {
-        var from2 = t.getAttribute('data-slug'), to = t.getAttribute('data-to'), at = S.hand.indexOf(from2); if (at < 0 || !BY[to]) break;
-        var was = S.hand.slice(), wasP = S.pocket.slice();
-        var other = S.hand.indexOf(to);
-        if (other >= 0) { S.hand[other] = from2; } // it was already in the hand: trade places
-        S.hand[at] = to; var pk = S.pocket.indexOf(to); if (pk >= 0) S.pocket.splice(pk, 1);
+        var from2 = t.getAttribute('data-slug'), to = t.getAttribute('data-to'), at = dayOf(from2); if (at < 0 || !BY[to]) break;
+        var was = S.hand.slice(), wasP = S.pocket.slice(), wasT = Object.assign({}, S.two);
+        // swap from2 and to wherever they sit (first or second card of a day); pairs stay with their day
+        var pos = function (x) { var k = S.hand.indexOf(x); if (k >= 0) return { k: k }; var p0 = Object.keys(wasT).filter(function (q) { return wasT[q] === x; })[0]; return p0 ? { p: p0 } : null; };
+        var pa = pos(from2), pb = pos(to), setAt = function (ps, v) { if (ps.k != null) S.hand[ps.k] = v; else S.two[ps.p] = v; };
+        setAt(pa, to); if (pb) setAt(pb, from2); // it was already in the hand: trade places
+        var nt = {}; Object.keys(S.two).forEach(function (q) { nt[q === from2 && pa.k != null ? to : q === to && pb && pb.k != null ? from2 : q] = S.two[q]; }); S.two = nt;
+        var pk = S.pocket.indexOf(to); if (pk >= 0) S.pocket.splice(pk, 1);
         saveHand(); track('deck_swap', to, { from: from2, day: at + 1, reason: 'rain' });
-        closeCard().then(function () { if (S.mode === 'hand') renderHand({}); else refreshBuild(); toast('Day ' + (at + 1) + ' is now ' + BY[to].title, function () { S.hand = was; S.pocket = wasP; saveHand(); if (S.mode === 'hand') renderHand({}); else refreshBuild(); }); });
+        closeCard().then(function () { if (S.mode === 'hand') renderHand({}); else refreshBuild(); toast('Day ' + (at + 1) + ' now has ' + BY[to].title, function () { S.hand = was; S.pocket = wasP; S.two = wasT; saveHand(); if (S.mode === 'hand') renderHand({}); else refreshBuild(); }); });
         break;
       }
       case 'copy': copyText(handUrl()).then(function (ok) { toast(ok ? 'Link copied. Paste it anywhere' : 'Copy failed. The link is in the address bar'); }); track('deck_share', 'copy'); break;
@@ -10026,6 +10150,11 @@
     if (t.id === 'dk-rfrom') { R.from = isoOk(t.value) ? t.value : ''; if (R.from) setRule('month', +R.from.slice(5, 7)); store.rules = R; save(); }
     else if (t.getAttribute('data-in') === 'from') { S.from = isoOk(t.value) ? t.value : ''; saveHand(); if (S.mode === 'hand') { var keep = fan ? fan.pos : 0; renderHand({}); if (fan) { fan.pos = keep; fan.layout(); } } else refreshBuild(); if (S.team) refreshTeam(); }
     else if (t.getAttribute('data-f')) { var k = t.getAttribute('data-f'); F[k] = k === 'month' ? +t.value : t.value; refreshBuild(); }
+    else if (t.getAttribute('data-in') === 'pairday' && t.value !== '') {
+      var ps = t.getAttribute('data-slug');
+      if (pairWith(+t.value, ps)) { if (DLG && !DLG.panel) { var bd = $('dk-dbody'), c9 = BY[DLG.slug]; if (bd && c9) { bd.innerHTML = detailHTML(c9); animateMap($('dk-map')); setupScratch(c9); } } rerender(); }
+      else t.value = '';
+    }
   });
   // tabs: arrow keys move between them; strip: Shift+arrows reorder, Delete removes
   root.addEventListener('keydown', function (e) {
@@ -10036,6 +10165,7 @@
     } else if (t.classList && t.classList.contains('dk-slot-card')) {
       var i = +t.getAttribute('data-i');
       if (e.shiftKey && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); moveDay(i, e.key === 'ArrowLeft' ? -1 : 1); }
+      else if ((e.key === 'Delete' || e.key === 'Backspace') && t.classList.contains('dk-slot-card2')) { e.preventDefault(); removeSecond(i); var nx2 = root.querySelector('#dk-strip .dk-slot-card[data-i="' + i + '"]'); if (nx2) nx2.focus(); }
       else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); removeAt(i); var nx = root.querySelectorAll('#dk-strip .dk-slot-card')[Math.min(i, S.hand.length - 1)]; if (nx) nx.focus(); }
     }
   });
@@ -10068,7 +10198,7 @@
       land();
       loadHand(m[1]).then(function (hd) {
         if (!hd) { toast('That hand has expired. Here is the deck instead'); setMode('home'); return; }
-        S.hand = (hd.cards || []).filter(function (s) { return BY[s]; }); S.extras = {}; S.pocket = ['grey-day', 'after-dark'].filter(function (s) { return BY[s] && S.hand.indexOf(s) < 0; });
+        readDays(hd.cards || []); S.extras = {}; S.pocket = ['grey-day', 'after-dark'].filter(function (s) { return BY[s] && dayOf(s) < 0; });
         S.from = isoOk(hd.start_date) ? hd.start_date : ''; S.title = String(hd.title || '').slice(0, 80); S.note = String(hd.note || '').slice(0, 200); S.code = hd.code; S.ranked = null; S.rules = null;
         saveHand(); track('deck_view', 'team-hand', { code: hd.code });
         setTimeout(function () { setMode('hand', { deal: true }); }, first ? 400 : 0);
@@ -10077,9 +10207,9 @@
     }
     if ((m = /^#island-deck\/(.+)$/.exec(h))) {
       var q = {}; m[1].split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) { try { q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' ')); } catch (e) {} } });
-      var cards = String(q.hand || '').split('.').filter(function (s, i, a) { return BY[s] && a.indexOf(s) === i; }).slice(0, 30);
-      if (!cards.length) return;
-      S.hand = cards; S.extras = {};
+      readDays(String(q.hand || '').split('.'));
+      if (!S.hand.length) return;
+      var cards = allCards(); S.extras = {};
       String(q.add || '').split('.').forEach(function (id) { var sl = ADDID[+id]; if (sl && cards.indexOf(sl) >= 0) (S.extras[sl] = S.extras[sl] || []).push(+id); });
       S.pocket = (q.pocket ? q.pocket.split('.') : ['grey-day', 'after-dark']).filter(function (s) { return BY[s] && cards.indexOf(s) < 0; });
       S.from = isoOk(q.from) ? q.from : ''; S.title = String(q.title || '').slice(0, 80); S.note = ''; S.code = ''; S.ranked = null; S.rules = null; S.tried = [];
