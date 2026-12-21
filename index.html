@@ -3139,7 +3139,12 @@
 .dk-deal { display: block; width: 100%; max-width: 190px; }
 .dk-day-l { display: flex; align-items: baseline; gap: 7px; font: 400 17px/1 'Starshines', sans-serif; color: var(--dk-foil); white-space: nowrap; }
 .dk-day-l small { font: 700 11.5px/1 'Urbanist', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: rgba(247,240,222,.62); }
-.dk-day-acts { display: flex; gap: 4px; }
+.dk-day-acts { display: inline-flex; align-items: stretch; flex-wrap: nowrap; max-width: 100%; border-radius: 999px; background: rgba(0,0,0,.2); border: 1px solid rgba(247,240,222,.16); overflow: hidden; }
+.dk-day-acts .dk-mini-b { min-height: 34px; min-width: 38px; padding: 0 10px; justify-content: center; border: 0; border-radius: 0; background: transparent; }
+.dk-day-acts .dk-mini-b + .dk-mini-b { border-left: 1px solid rgba(247,240,222,.14); }
+.dk-day-acts .dk-mini-b:hover:not([disabled]) { background: rgba(247,240,222,.1); }
+.dk-day-acts .dk-mini-b[disabled] { opacity: .3; cursor: default; }
+.dk-day-acts .dk-mini-b svg { width: 15px; height: 15px; }
 .dk-mini-b { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: rgba(247,240,222,.8); background: rgba(0,0,0,.18); border: 1px solid rgba(247,240,222,.16); cursor: pointer; transition: background .2s, color .2s; }
 .dk-mini-b:hover { background: rgba(0,0,0,.3); color: var(--dk-cream); }
 .dk-mini-b svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -9049,6 +9054,7 @@
   }
   var MV = { l: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', r: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>', u: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>', d: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>' };
   // move a day earlier or later, right in the hand (the build strip also drags)
+  var PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   function mvHTML(i, vert) {
     var n = S.hand.length; if (n < 2) return '';
     return '<button type="button" class="dk-b dk-mini-b dk-mv" data-act="mv" data-i="' + i + '" data-d="-1"' + (i === 0 ? ' disabled' : '') + ' aria-label="Move day ' + (i + 1) + ' earlier">' + (vert ? MV.u : MV.l) + '</button>' +
@@ -9073,8 +9079,8 @@
         S.hand.map(function (s, i) {
           var c = BY[s], t2 = S.two[s] && BY[S.two[s]];
           return '<li class="dk-day' + (t2 ? ' dk-two' : '') + '" data-i="' + i + '">' + dayLabel(i) + '<span class="dk-deal" data-deal="' + i + '">' + (t2 ? '<span class="dk-pairc">' + cardBtn(c, 'open', ' data-i="' + i + '"') + cardBtn(t2, 'open') + '</span>' : cardBtn(c, 'open', ' data-i="' + i + '"')) + '</span>' +
-            '<span class="dk-day-acts">' + mvHTML(i) + (isEnd(c) ? '' : '<button type="button" class="dk-b dk-mini-b" data-act="redeal" data-i="' + i + '" aria-label="Re-deal day ' + (i + 1) + '">' + ICON.redeal + 'Re-deal</button>') +
-            (t2 ? '' : '<button type="button" class="dk-b dk-mini-b" data-act="pick-h" data-i="' + i + '" aria-label="' + esc('Add a second card to day ' + (i + 1)) + '">+ Card</button>') + '</span>' + warnHTML(i) + xtrasHTML(s) + twoHTML(i) + '</li>';
+            '<span class="dk-day-acts" role="group" aria-label="' + esc('Day ' + (i + 1) + ' tools') + '">' + mvHTML(i).replace(/dk-mv" data-act="mv" data-i="(\d+)" data-d="-1"/, 'dk-mv" data-act="mv" data-i="$1" data-d="-1" title="Move earlier"').replace(/dk-mv" data-act="mv" data-i="(\d+)" data-d="1"/, 'dk-mv" data-act="mv" data-i="$1" data-d="1" title="Move later"') + (isEnd(c) ? '' : '<button type="button" class="dk-b dk-mini-b" data-act="redeal" data-i="' + i + '" title="Re-deal this day" aria-label="Re-deal day ' + (i + 1) + '">' + ICON.redeal + '</button>') +
+            (t2 ? '' : '<button type="button" class="dk-b dk-mini-b" data-act="pick-h" data-i="' + i + '" title="Add a second card to this day" aria-label="' + esc('Add a second card to day ' + (i + 1)) + '">' + PLUS + '</button>') + '</span>' + warnHTML(i) + xtrasHTML(s) + twoHTML(i) + '</li>';
         }).join('') + '</ol></div>';
     } else {
       body = '<div class="dk-fanwrap"><div class="dk-fan" id="dk-fan" tabindex="0" role="group" aria-roledescription="fan of cards" aria-label="Your hand. Left and right arrows move through the days, Enter opens one." style="--cw:' + Math.min(236, Math.round(window.innerWidth * .6)) + 'px">' +
