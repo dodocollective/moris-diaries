@@ -3252,6 +3252,7 @@
   .dk-strip-row { padding-top: 16px; }
   .dk-slot, .dk-slot-drop, .dk-ph { width: 58px !important; }
   .dk-slot .dk-card { --w: 58px; }
+  .dk-strip-row .dk-slot-empty { width: 58px; }
   .dk-slot-x { width: 22px; height: 22px; top: 14px; right: -6px; font-size: 10px; }
 }
 .dk-strip-row { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 20px 6px 8px; min-height: 0; scrollbar-width: thin; scrollbar-color: rgba(227,194,126,.5) transparent; scroll-behavior: smooth; }
@@ -3271,6 +3272,19 @@
 .dk-slot-c { position: relative; }
 .dk-slot-c .dk-slot-x { top: -7px; right: -7px; }
 .dk-slot.dk-two { width: auto !important; }
+.dk-slot-free .dk-slot-c { display: block; }
+.dk-slot-empty { width: 66px; aspect-ratio: 5 / 7; border-radius: 6px; border: 2px dashed rgba(227,194,126,.6); background: rgba(0,0,0,.12); display: grid; place-content: center; gap: 3px; text-align: center; color: var(--dk-foil); cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
+.dk-wrap .dk-slot-empty { font: 800 10px/1.15 'Urbanist', sans-serif; letter-spacing: .03em; }
+.dk-slot-empty small { display: block; font: 600 9px/1.2 'Urbanist', sans-serif; color: rgba(247,240,222,.6); }
+.dk-slot-empty:hover, .dk-slot.dk-picking .dk-slot-empty { background: rgba(227,194,126,.14); border-style: solid; }
+.dk-slot-empty.dk-into, .dk-slot-drop.dk-into { background: rgba(227,194,126,.24); border-color: var(--dk-foil); border-style: solid; transform: scale(1.06); }
+.dk-slot-drop { transition: background .2s, border-color .2s, transform .2s; }
+.dk-freecard { display: block; }
+.dk-free { position: absolute; inset: 0; border-radius: 6%; border: 2px dashed rgba(227,194,126,.55); background: #123E43; box-shadow: inset 0 0 0 6px #0F3539; display: grid; place-content: center; gap: 6px; padding: 10%; text-align: center; color: var(--dk-foil); }
+.dk-free b { font: 400 clamp(16px, 13cqw, 30px)/1 'Starshines', sans-serif; }
+.dk-free span { font: 600 clamp(10px, 6.5cqw, 13px)/1.3 'Urbanist', sans-serif; color: rgba(247,240,222,.65); }
+.dk-dl-free .dk-dl-t { font-style: italic; opacity: .75; }
+.dk-dl-free .dk-dl-i { background: transparent !important; border: 1.5px dashed rgba(227,194,126,.6); color: var(--dk-foil); }
 .dk-wrap .dk-slot-2 { margin-top: 2px; min-height: 24px; max-width: 100%; padding: 0 9px; border-radius: 999px; font: 800 10px/1 'Urbanist', sans-serif; letter-spacing: .04em; color: rgba(247,240,222,.78); background: rgba(0,0,0,.22); border: 1px dashed rgba(227,194,126,.55); cursor: pointer; white-space: nowrap; }
 .dk-slot-2:hover { color: var(--dk-cream); border-style: solid; }
 .dk-slot.dk-picking .dk-slot-2 { background: var(--dk-foil); color: #10262E; border-style: solid; }
@@ -3472,6 +3486,7 @@
   .dk-strip-hint { display: block; }
   .dk-strip-row .dk-slot, .dk-strip-row .dk-slot-drop, .dk-ph { width: 76px; }
   .dk-slot .dk-card { --w: 76px; }
+  .dk-strip-row .dk-slot-empty { width: 76px; }
 }
 @media (min-width: 960px) {
   .dk-home { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: 30px 30px 20px; }
@@ -8721,25 +8736,39 @@
     });
     return o;
   }
-  function dayOf(slug) { var i = S.hand.indexOf(slug); if (i >= 0) return i; for (var k = 0; k < S.hand.length; k++) if (S.two[S.hand[k]] === slug) return k; return -1; }
+  function dayOf(slug) { if (!slug) return -1; var i = S.hand.indexOf(slug); if (i >= 0) return i; for (var k = 0; k < S.hand.length; k++) if (S.two[S.hand[k]] === slug) return k; return -1; }
   function isSecond(slug) { return S.hand.indexOf(slug) < 0 && dayOf(slug) >= 0; }
   function dayCards(i) { var s = S.hand[i]; return s ? (S.two[s] ? [s, S.two[s]] : [s]) : []; }
   function allCards() { var o = []; S.hand.forEach(function (s, i) { o = o.concat(dayCards(i)); }); return o; }
   function unpair(slug) { Object.keys(S.two).forEach(function (p) { if (S.two[p] === slug) delete S.two[p]; }); }
-  function dayToken(i) { return dayCards(i).join('~'); }
+  function dayToken(i) { return dayCards(i).join('~') || '_'; } // '_' = a free day
+  function dayNames(i) { var c = dayCards(i); return c.length ? c.map(function (x) { return BY[x].title; }).join(' + ') : 'Free day'; }
+  function trimFree() { while (S.hand.length && !S.hand[S.hand.length - 1]) S.hand.pop(); }
+  // put slug on free day i (or a new last day when i is one past the end); a card moved from another day leaves that day free
+  function fillDay(i, slug) {
+    if (!BY[slug] || i < 0 || i > S.hand.length || S.hand[i]) return false;
+    var w = S.hand.indexOf(slug), isNew = dayOf(slug) < 0;
+    if (w >= 0) S.hand[w] = ''; else unpair(slug);
+    S.hand[i] = slug; S.ranked = null; saveHand();
+    track('deck_add', slug, { day: i + 1, moved: !isNew, free: true });
+    say(BY[slug].title + ' is now day ' + (i + 1));
+    return true;
+  }
   function readDays(list) { // ['a', 'b~c'] -> S.hand + S.two
     var hand = [], two = {}, seen = {};
     list.forEach(function (tok) {
+      if (tok === '_') { hand.push(''); return; }
       var p = String(tok || '').split('~').filter(function (x) { return BY[x] && !seen[x]; }).slice(0, 2);
       if (!p.length) return;
       p.forEach(function (x) { seen[x] = 1; });
       hand.push(p[0]); if (p[1]) two[p[0]] = p[1];
     });
-    S.hand = hand.slice(0, 30); S.two = cleanTwo(two);
+    S.hand = hand.slice(0, 30); trimFree(); S.two = cleanTwo(two);
   }
   // add slug to day i as its second card
   function pairWith(i, slug) {
-    var p = S.hand[i]; if (!p || !BY[slug] || p === slug) return false;
+    var p = S.hand[i]; if (!p) return fillDay(i, slug);
+    if (!BY[slug] || p === slug) return false;
     if (S.two[p]) { toast('Day ' + (i + 1) + ' already has two cards'); return false; }
     var at = S.hand.indexOf(slug);
     if (at >= 0 && S.two[slug]) { toast(BY[slug].title + ' already shares its day. Move its partner out first'); return false; }
@@ -8753,10 +8782,10 @@
     return true;
   }
   function rerender() { if (S.mode === 'hand') renderHand({}); else refreshBuild(); }
-  function saveHand() { S.two = cleanTwo(S.two); S.extras = cleanX(S.extras); store.hand = S.hand.length ? { d: S.hand.slice(), t: S.two, p: S.pocket.slice(), from: S.from, title: S.title, note: S.note, x: S.extras } : null; save(); }
+  function saveHand() { trimFree(); S.two = cleanTwo(S.two); S.extras = cleanX(S.extras); store.hand = S.hand.length ? { d: S.hand.slice(), t: S.two, p: S.pocket.slice(), from: S.from, title: S.title, note: S.note, x: S.extras } : null; save(); }
   function restoreHand() {
     var h = store.hand; if (!h || !h.d) return;
-    S.hand = h.d.filter(function (s) { return BY[s]; }); S.two = cleanTwo(h.t); S.pocket = (h.p || []).filter(function (s) { return BY[s] && dayOf(s) < 0; });
+    S.hand = h.d.filter(function (s) { return s === '' || BY[s]; }); trimFree(); S.two = cleanTwo(h.t); S.pocket = (h.p || []).filter(function (s) { return BY[s] && dayOf(s) < 0; });
     S.from = isoOk(h.from) ? h.from : ''; S.title = String(h.title || '').slice(0, 80); S.note = String(h.note || '').slice(0, 200);
     S.extras = cleanX(h.x);
   }
@@ -8860,7 +8889,7 @@
     if (!S.ranked) S.ranked = rankedFor(r);
     var prev = BY[S.hand[i - 1]], next = BY[S.hand[i + 1]];
     var needLight = i === 0 || (prev && isHeavy(prev)) || (next && isHeavy(next));
-    function fits(slug) { var c = BY[slug]; return c && c.suit !== 'joker' && slug !== cur.slug && dayOf(slug) < 0 && monthOk(c, r.month) && (!needLight || !isHeavy(c)) && (i !== 0 || isEasy(c)); }
+    function fits(slug) { var c = BY[slug]; return c && c.suit !== 'joker' && (!cur || slug !== cur.slug) && dayOf(slug) < 0 && monthOk(c, r.month) && (!needLight || !isHeavy(c)) && (i !== 0 || isEasy(c)); }
     var cand = S.ranked.filter(function (s) { return fits(s) && S.tried.indexOf(s) < 0; });
     if (!cand.length) { S.tried = []; cand = S.ranked.filter(fits); }
     return cand[0] || null;
@@ -8966,7 +8995,7 @@
       '<div class="dk-home-cta"><button type="button" class="dk-btn dk-felt-b" data-act="mode" data-mode="build">Browse all ' + CARDS.length + ' cards</button>' +
       (touch ? '<button type="button" class="dk-btn dk-felt-b" data-act="shake">' + (shakeOn ? 'Shake is on: shake to deal' : 'Shake to deal a day') + '</button>' : '') + '</div>' +
       (hasHand ? '<button type="button" class="dk-b dk-resume" data-act="mode" data-mode="hand"><span class="dk-resume-mini">' +
-        S.hand.slice(0, 3).map(function (s, k) { return '<span style="position:absolute;left:' + (k * 8) + 'px;transform:rotate(' + (k * 8 - 8) + 'deg)">' + cardHTML(BY[s]) + '</span>'; }).join('') +
+        S.hand.filter(Boolean).slice(0, 3).map(function (s, k) { return '<span style="position:absolute;left:' + (k * 8) + 'px;transform:rotate(' + (k * 8 - 8) + 'deg)">' + cardHTML(BY[s]) + '</span>'; }).join('') +
         '</span><span><b>Your hand is still on the table</b><span>' + esc(handTitle()) + '. Pick it up</span></span></button>' : '') +
       '<ol class="dk-steps" aria-label="How it works"><li><b>1</b>Set the house rules</li><li><b>2</b>Shuffle and deal</li><li><b>3</b>Flip to read the day</li><li><b>4</b>Share or print</li></ol>' +
       '</div>' + routesHTML() + '</div>';
@@ -9055,6 +9084,7 @@
   }
   var MV = { l: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', r: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>', u: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>', d: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>' };
   // move a day earlier or later, right in the hand (the build strip also drags)
+  var FREECARD = '<span class="dk-card dk-freecard"><span class="dk-free"><b>Free day</b><span>Deal one ↻ or pick one +</span></span></span>';
   var PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   function mvHTML(i, vert) {
     var n = S.hand.length; if (n < 2) return '';
@@ -9079,16 +9109,19 @@
       body = '<div class="dk-hand-body"><aside class="dk-side">' + pileHTML() + pocketHTML() + '</aside><ol class="dk-days" aria-label="Your days">' +
         S.hand.map(function (s, i) {
           var c = BY[s], t2 = S.two[s] && BY[S.two[s]];
+          if (!c) return '<li class="dk-day dk-day-free" data-i="' + i + '">' + dayLabel(i) + '<span class="dk-deal" data-deal="' + i + '">' + FREECARD + '</span>' +
+            '<span class="dk-day-acts" role="group" aria-label="' + esc('Day ' + (i + 1) + ' tools') + '">' + mvHTML(i) + '<button type="button" class="dk-b dk-mini-b" data-act="redeal" data-i="' + i + '" title="Deal a card for this day" aria-label="Deal a card for day ' + (i + 1) + '">' + ICON.redeal + '</button><button type="button" class="dk-b dk-mini-b" data-act="pick-h" data-i="' + i + '" title="Pick a card for this day" aria-label="' + esc('Pick a card for day ' + (i + 1)) + '">' + PLUS + '</button></span></li>';
           return '<li class="dk-day' + (t2 ? ' dk-two' : '') + '" data-i="' + i + '">' + dayLabel(i) + '<span class="dk-deal" data-deal="' + i + '">' + (t2 ? '<span class="dk-pairc">' + cardBtn(c, 'open', ' data-i="' + i + '"') + cardBtn(t2, 'open') + '</span>' : cardBtn(c, 'open', ' data-i="' + i + '"')) + '</span>' +
             '<span class="dk-day-acts" role="group" aria-label="' + esc('Day ' + (i + 1) + ' tools') + '">' + mvHTML(i).replace(/dk-mv" data-act="mv" data-i="(\d+)" data-d="-1"/, 'dk-mv" data-act="mv" data-i="$1" data-d="-1" title="Move earlier"').replace(/dk-mv" data-act="mv" data-i="(\d+)" data-d="1"/, 'dk-mv" data-act="mv" data-i="$1" data-d="1" title="Move later"') + (isEnd(c) ? '' : '<button type="button" class="dk-b dk-mini-b" data-act="redeal" data-i="' + i + '" title="Re-deal this day" aria-label="Re-deal day ' + (i + 1) + '">' + ICON.redeal + '</button>') +
             (t2 ? '' : '<button type="button" class="dk-b dk-mini-b" data-act="pick-h" data-i="' + i + '" title="Add a second card to this day" aria-label="' + esc('Add a second card to day ' + (i + 1)) + '">' + PLUS + '</button>') + '</span>' + warnHTML(i) + xtrasHTML(s) + twoHTML(i) + '</li>';
         }).join('') + '</ol></div>';
     } else {
       body = '<div class="dk-fanwrap"><div class="dk-fan" id="dk-fan" tabindex="0" role="group" aria-roledescription="fan of cards" aria-label="Your hand. Left and right arrows move through the days, Enter opens one." style="--cw:' + Math.min(236, Math.round(window.innerWidth * .6)) + 'px">' +
-        S.hand.map(function (s, i) { return '<button type="button" class="dk-b dk-fcard" tabindex="-1" data-fi="' + i + '" data-deal="' + i + '" aria-label="' + esc('Day ' + (i + 1) + ': ' + BY[s].title) + '">' + cardHTML(BY[s]) + '</button>'; }).join('') +
+        S.hand.map(function (s, i) { return '<button type="button" class="dk-b dk-fcard" tabindex="-1" data-fi="' + i + '" data-deal="' + i + '" aria-label="' + esc('Day ' + (i + 1) + ': ' + dayNames(i)) + '">' + (BY[s] ? cardHTML(BY[s]) : FREECARD) + '</button>'; }).join('') +
         '</div><div class="dk-fan-cap" id="dk-fancap"></div><div class="dk-fan-dots" id="dk-fandots" aria-hidden="true">' + S.hand.map(function () { return '<i></i>'; }).join('') + '</div></div>' +
         '<ol class="dk-daylist" aria-label="Your days">' + S.hand.map(function (s, i) {
           var c = BY[s], d = fmtDay(dayDate(S.from, i));
+          if (!c) return '<li><div class="dk-dlrow"><span class="dk-dlmv">' + mvHTML(i, true) + '</span><button type="button" class="dk-b dk-dl dk-dl-free" data-act="fan-go" data-i="' + i + '"><span class="dk-dl-n">Day ' + (i + 1) + '</span><span class="dk-dl-i" aria-hidden="true">·</span><span class="dk-dl-t">Free day' + (d ? '<small>' + d + '</small>' : '') + '</span></button></div></li>';
           return '<li><div class="dk-dlrow"><span class="dk-dlmv">' + mvHTML(i, true) + '</span><button type="button" class="dk-b dk-dl" data-act="fan-go" data-i="' + i + '" style="--sc:' + SUITS[c.suit].c + '"><span class="dk-dl-n">Day ' + (i + 1) + '</span><span class="dk-dl-i" aria-hidden="true">' + (c.suit === 'joker' ? '★' : RANK[c.rank]) + g(c.suit === 'joker' ? 'joker' : c.suit) + '</span><span class="dk-dl-t">' + esc(c.title) + (d ? '<small>' + d + '</small>' : '') + '</span>' + warnHTML(i, true) + '</button></div>' + twoHTML(i, true) + xtrasHTML(s) + '</li>';
         }).join('') + '</ol><div class="dk-side" style="margin-top:26px">' + pileHTML() + pocketHTML() + '</div>';
     }
@@ -9189,7 +9222,7 @@
       var cap = $('dk-fancap');
       if (cap && cap.getAttribute('data-c') !== String(cur)) {
         cap.setAttribute('data-c', cur);
-        cap.innerHTML = dayLabel(cur) + '<button type="button" class="dk-b dk-mini-b" data-act="open" data-slug="' + esc(S.hand[cur]) + '">Read the day</button>' + (isEnd(S.hand[cur]) ? '' : '<button type="button" class="dk-b dk-mini-b" data-act="redeal" data-i="' + cur + '">' + ICON.redeal + 'Re-deal</button>') + warnHTML(cur, true);
+        cap.innerHTML = dayLabel(cur) + (!S.hand[cur] ? '<button type="button" class="dk-b dk-mini-b" data-act="redeal" data-i="' + cur + '">' + ICON.redeal + 'Deal one</button><button type="button" class="dk-b dk-mini-b" data-act="pick-h" data-i="' + cur + '">' + PLUS + 'Pick one</button>' + warnHTML(cur, true) : '<button type="button" class="dk-b dk-mini-b" data-act="open" data-slug="' + esc(S.hand[cur]) + '">Read the day</button>' + (isEnd(S.hand[cur]) ? '' : '<button type="button" class="dk-b dk-mini-b" data-act="redeal" data-i="' + cur + '">' + ICON.redeal + 'Re-deal</button>') + warnHTML(cur, true));
         var dots = $('dk-fandots'); if (dots) [].forEach.call(dots.children, function (d, i) { d.className = i === cur ? 'on' : ''; });
         root.querySelectorAll('.dk-dl').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-i') === cur); });
       }
@@ -9325,9 +9358,13 @@
   function stripHTML() {
     return '<div class="dk-strip" id="dk-strip"><div class="dk-strip-h"><b>Your days</b><span>' + (S.hand.length ? S.hand.length + (S.hand.length === 1 ? ' day' : ' days') : 'Drag cards here, or tap +') + '</span>' +
       '<label class="dk-datebox">First day <input type="date" data-in="from" value="' + esc(S.from) + '" aria-label="Date of your first day"></label>' +
-      (S.hand.length ? '<button type="button" class="dk-btn dk-sm dk-cream dk-strip-go" data-act="mode" data-mode="hand" aria-label="See my hand"><span>See my hand</span>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' : '') + '<p class="dk-strip-hint">Drag to reorder (press and hold on touch). Drop a card onto a day to share it. Keyboard: focus a day, Shift + arrows.</p></div>' +
+      (S.hand.length ? '<button type="button" class="dk-btn dk-sm dk-cream dk-strip-go" data-act="mode" data-mode="hand" aria-label="See my hand"><span>See my hand</span>' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>' : '') + '<p class="dk-strip-hint">Drag to reorder (press and hold on touch). Drop a card onto a day to share it, or past the last day to leave a free day. Keyboard: focus a day, Shift + arrows.</p></div>' +
       '<div class="dk-strip-row" id="dk-strip-row" role="list" aria-label="Your days in order">' + S.hand.map(function (s, i) {
         var c = BY[s], t2 = S.two[s] && BY[S.two[s]], dd = dayDate(S.from, i), d = dd ? dd.getUTCDate() + ' ' + MON[dd.getUTCMonth()] : '';
+        if (!c) return '<div class="dk-slot dk-slot-free' + (S.pick === i ? ' dk-picking' : '') + '" role="listitem" data-si="' + i + '"><span class="dk-slot-l">Day ' + (i + 1) + (d ? '<small>' + d + '</small>' : '') + '</span>' +
+          '<div class="dk-slot-cs"><div class="dk-slot-c"><button type="button" class="dk-b dk-slot-empty" data-act="pick" data-i="' + i + '" aria-label="' + esc('Day ' + (i + 1) + ' is free. Pick a card for it, or drop one here') + '">Free day<small>drop a card</small></button>' +
+          '<button type="button" class="dk-b dk-slot-x" data-act="remove" data-i="' + i + '" aria-label="' + esc('Remove day ' + (i + 1)) + '">✕</button></div></div>' +
+          '<button type="button" class="dk-b dk-slot-2" data-act="pick" data-i="' + i + '" aria-pressed="' + (S.pick === i) + '" aria-label="' + esc(S.pick === i ? 'Cancel picking' : 'Pick a card for day ' + (i + 1)) + '">' + (S.pick === i ? 'Pick one…' : '+ Card') + '</button></div>';
         return '<div class="dk-slot' + (t2 ? ' dk-two' : '') + (S.pick === i ? ' dk-picking' : '') + '" role="listitem" data-si="' + i + '">' + warnHTML(i, true) + '<span class="dk-slot-l">Day ' + (i + 1) + (d ? '<small>' + d + '</small>' : '') + '</span>' +
           '<div class="dk-slot-cs"><div class="dk-slot-c"><button type="button" class="dk-b dk-slot-card dk-cardbtn" data-act="open" data-slug="' + esc(s) + '" data-i="' + i + '" aria-label="' + esc('Day ' + (i + 1) + ': ' + c.title + '. Shift and arrow keys move it, Delete removes it') + '">' + cardHTML(c) + '</button>' +
           '<button type="button" class="dk-b dk-slot-x" data-act="remove" data-i="' + i + '" aria-label="' + esc('Remove ' + c.title) + '">✕</button></div>' +
@@ -9373,6 +9410,7 @@
     var was = S.hand.indexOf(slug);
     if (was >= 0) S.hand.splice(was, 1);
     if (at == null && ENDS[slug] && ENDS[slug].first) at = 0;
+    if (at == null && was < 0 && !wasTwo) { var fr = S.hand.indexOf(''); if (fr >= 0) { S.hand[fr] = slug; S.ranked = null; saveHand(); track('deck_add', slug, { day: fr + 1, free: true }); say(BY[slug].title + ' added as day ' + (fr + 1)); return; } }
     if (at == null || at > S.hand.length) at = S.hand.length;
     if (was >= 0 && was < at) at--;
     S.hand.splice(Math.max(0, at), 0, slug);
@@ -9381,6 +9419,7 @@
     else if (wasTwo) say(BY[slug].title + ' is now day ' + (at + 1));
   }
   function removeAt(i) {
+    if (i >= 0 && i < S.hand.length && !S.hand[i]) { var w0 = S.hand.slice(); S.hand.splice(i, 1); if (S.pick != null) S.pick = null; saveHand(); rerender(); toast('Free day ' + (i + 1) + ' removed', function () { S.hand = w0; saveHand(); rerender(); }); return; }
     var s = S.hand[i]; if (!s) return;
     var was = S.hand.slice(), wasT = Object.assign({}, S.two), wasX = JSON.parse(JSON.stringify(S.extras)), t2 = S.two[s];
     if (t2) { S.hand[i] = t2; delete S.two[s]; } else S.hand.splice(i, 1); // the second card keeps the day
@@ -9399,7 +9438,7 @@
     var s = S.hand.splice(i, 1)[0]; S.hand.splice(j, 0, s); S.pick = null; saveHand();
     if (S.mode === 'hand') { renderHand({}); var b = stage.querySelector('.dk-mv[data-i="' + j + '"][data-d="' + d + '"]:not([disabled])') || stage.querySelector('.dk-mv[data-i="' + j + '"]:not([disabled])'); if (b) b.focus({ preventScroll: true }); }
     else refreshBuild(true);
-    say(BY[s].title + ' is now day ' + (j + 1));
+    say((s ? BY[s].title : 'The free day') + ' is now day ' + (j + 1));
   }
   function flyToStrip(slug, fromEl) {
     var row = $('dk-strip-row'); if (!row || still() || !fromEl) return Promise.resolve();
@@ -9463,9 +9502,27 @@
         if (drag.x > b.left + b.width * .22 && drag.x < b.right - b.width * .22 && drag.y > b.top - 12 && drag.y < b.bottom + 12) pairEl = sl;
       });
     }
+    // over a free day, or the "Drop a card for Day N" box: the card moves there and its old day stays free
+    var intoEl = null;
+    if (over && !pairEl) {
+      // measure as if the moving gap were not there, or it pushes the target out from under the pointer
+      var phw = ph && ph.parentNode ? ph.getBoundingClientRect().width + (parseFloat(getComputedStyle(row).columnGap) || 0) : 0;
+      var rNo = function (el) { var b = el.getBoundingClientRect(), sh = phw && (ph.compareDocumentPosition(el) & 4) ? phw : 0; return { left: b.left - sh, right: b.right - sh, top: b.top, bottom: b.bottom }; };
+      [].forEach.call(row.querySelectorAll('.dk-slot-free .dk-slot-empty'), function (el) {
+        var b = rNo(el);
+        if (drag.x > b.left && drag.x < b.right && drag.y > b.top - 40 && drag.y < b.bottom + 12) intoEl = el;
+      });
+      // anywhere right of the last day counts as the "next day" box (the gap that opens would push the box away)
+      var dropEl = row.querySelector('.dk-slot-drop'), allS = row.querySelectorAll('.dk-slot'), lastS = allS[allS.length - 1];
+      if (!intoEl && dropEl && lastS) { var lb = rNo(lastS), db = rNo(dropEl); if (drag.x > lb.right + 4 && drag.y > db.top - 30 && drag.y < db.bottom + 30) intoEl = dropEl; }
+    }
+    [].forEach.call(row.querySelectorAll('.dk-into'), function (x) { if (x !== intoEl) x.classList.remove('dk-into'); });
+    drag.into = null;
+    if (intoEl) { intoEl.classList.add('dk-into'); var sl0 = intoEl.closest('.dk-slot'); drag.into = sl0 ? +sl0.getAttribute('data-si') : S.hand.length; }
     [].forEach.call(row.querySelectorAll('.dk-pairing'), function (x) { if (x !== pairEl) x.classList.remove('dk-pairing'); });
     drag.pair = null;
-    if (pairEl) {
+    if (intoEl) { if (ph) ph.remove(); drag.idx = null; }
+    else if (pairEl) {
       pairEl.classList.add('dk-pairing'); drag.pair = +pairEl.getAttribute('data-si');
       if (ph) ph.remove(); drag.idx = null;
     } else if (over) {
@@ -9492,7 +9549,11 @@
     if (!drag.active) { endDrag(); return; }
     clickBlock = Date.now();
     var d = drag, row = $('dk-strip-row'), ph = row && row.querySelector('.dk-ph');
-    if (d.pair != null) {
+    if (d.into != null) {
+      d.g.remove(); if (ph) ph.remove();
+      fillDay(d.into, d.slug);
+      refreshBuild();
+    } else if (d.pair != null) {
       d.g.remove(); if (ph) ph.remove();
       pairWith(d.pair, d.slug); refreshBuild();
     } else if (d.idx != null && ph) {
@@ -9517,7 +9578,7 @@
   function endDrag(keepGhost) {
     if (!drag) return;
     clearTimeout(drag.timer);
-    var st = $('dk-strip'); if (st) { st.classList.remove('dk-over'); [].forEach.call(st.querySelectorAll('.dk-pairing'), function (x) { x.classList.remove('dk-pairing'); }); }
+    var st = $('dk-strip'); if (st) { st.classList.remove('dk-over'); [].forEach.call(st.querySelectorAll('.dk-pairing, .dk-into'), function (x) { x.classList.remove('dk-pairing', 'dk-into'); }); }
     document.removeEventListener('pointermove', onMove); document.removeEventListener('pointerup', onUp); document.removeEventListener('pointercancel', onCancel);
     document.removeEventListener('touchmove', blockTouch);
     if (!keepGhost && drag.g) drag.g.remove();
@@ -9559,7 +9620,7 @@
   }
   function handUrl() { return base() + handHash(); }
   function handText() {
-    return S.hand.map(function (s, i) { var d = fmtDay(dayDate(S.from, i)); return 'Day ' + (i + 1) + (d ? ' (' + d + ')' : '') + ': ' + dayCards(i).map(function (x) { return BY[x].title; }).join(' + ') + dayCards(i).map(function (x) { return extrasOf(x).map(function (a) { return '\n   + ' + xTitle(a); }).join(''); }).join(''); }).join('\n');
+    return S.hand.map(function (s, i) { var d = fmtDay(dayDate(S.from, i)); return 'Day ' + (i + 1) + (d ? ' (' + d + ')' : '') + ': ' + dayNames(i) + dayCards(i).map(function (x) { return extrasOf(x).map(function (a) { return '\n   + ' + xTitle(a); }).join(''); }).join(''); }).join('\n');
   }
   function waHandUrl() {
     var t = 'Hi Moris Diaries! Here is my Island Deck hand, "' + handTitle() + '":\n' + handText() +
@@ -9671,7 +9732,7 @@
     var room = []; S.hand.forEach(function (s, k) { if (!S.two[s]) room.push(k); });
     if (!room.length) return '';
     return '<span class="dk-sel dk-pairsel"><select data-in="pairday" data-slug="' + esc(c.slug) + '" aria-label="Add this card to one of your days"><option value="">Add to an existing day…</option>' +
-      room.map(function (k) { return '<option value="' + k + '">Day ' + (k + 1) + ', with ' + esc(BY[S.hand[k]].title) + '</option>'; }).join('') + '</select></span>';
+      room.map(function (k) { return '<option value="' + k + '">Day ' + (k + 1) + (S.hand[k] ? ', with ' + esc(BY[S.hand[k]].title) : ' (free)') + '</option>'; }).join('') + '</select></span>';
   }
   function detailHTML(c) {
     var at = dayOf(c.slug), sec = at >= 0 && S.hand[at] !== c.slug, rt = rainTarget(c), nowM = R.from ? +R.from.slice(5, 7) : (S.rules ? S.rules.month : 0);
@@ -9929,7 +9990,7 @@
     return Promise.all([fontsReady(), stampImg()]).then(function (r) {
       var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; var x = cv.getContext('2d');
       storyBg(x, '#13575B', '#072A2E');
-      var n = S.hand.length, show = S.hand.slice(0, 9), m = show.length;
+      var n = S.hand.length, show = S.hand.filter(Boolean).slice(0, 9), m = show.length;
       x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#E3C27E'; x.font = '400 44px Starshines, sans-serif';
       var d0 = dayDate(S.from, 0), d1 = dayDate(S.from, n - 1);
       x.fillText(d0 ? fmtDay(d0) + '  to  ' + fmtDay(d1) : 'Dealt from the Island Deck', 540, 150);
@@ -9947,9 +10008,11 @@
         var X = two ? 80 + col * 480 : 120, Y = top + row * lh;
         x.textAlign = 'left'; x.textBaseline = 'middle';
         x.fillStyle = '#E3C27E'; x.font = '400 ' + (fs * .95) + 'px Starshines, sans-serif'; x.fillText('Day ' + (i + 1), X, Y);
-        var dw = x.measureText('Day ' + (i + 1)).width; drawGlyph(x, c.suit === 'joker' ? 'joker' : c.suit, X + dw + fs * .35, Y - fs * .42, fs * .84, c.suit === 'joker' ? '#E3C27E' : mix(SUITS[c.suit].c, '#ffffff', .35));
+        var dw = x.measureText('Day ' + (i + 1)).width;
+        if (!c) { x.fillStyle = 'rgba(247,240,222,.55)'; x.font = 'italic 600 ' + fs + 'px Urbanist, sans-serif'; x.fillText('Free day', X + dw + fs * 1.55, Y); return; }
+        drawGlyph(x, c.suit === 'joker' ? 'joker' : c.suit, X + dw + fs * .35, Y - fs * .42, fs * .84, c.suit === 'joker' ? '#E3C27E' : mix(SUITS[c.suit].c, '#ffffff', .35));
         x.fillStyle = '#F7F0DE'; x.font = '700 ' + fs + 'px Urbanist, sans-serif';
-        var t = dayCards(i).map(function (x) { return BY[x].title; }).join(' + '), full = t, maxW = colW - dw - fs * 1.7; while (x.measureText(t).width > maxW && t.length > 4) t = t.slice(0, -2);
+        var t = dayNames(i), full = t, maxW = colW - dw - fs * 1.7; while (x.measureText(t).width > maxW && t.length > 4) t = t.slice(0, -2);
         x.fillText(t === full ? t : t.replace(/\s+\S*$/, '') + '…', X + dw + fs * 1.55, Y);
       });
       storyFoot(x, r[1], SITE + '/#island-deck');
@@ -9992,12 +10055,12 @@
   /* ---------------------------------------------------------------- print / save as PDF */
   function printHTML() {
     var n = S.hand.length, d0 = dayDate(S.from, 0), d1 = dayDate(S.from, n - 1);
-    var fan = S.hand.slice(0, 9).map(function (s, k, a) { var m = a.length, ang = m > 1 ? -28 + 56 * k / (m - 1) : 0; return '<span style="position:absolute;left:50%;top:0;transform:rotate(' + ang + 'deg)">' + cardHTML(BY[s]) + '</span>'; }).join('');
+    var fan = S.hand.filter(Boolean).slice(0, 9).map(function (s, k, a) { var m = a.length, ang = m > 1 ? -28 + 56 * k / (m - 1) : 0; return '<span style="position:absolute;left:50%;top:0;transform:rotate(' + ang + 'deg)">' + cardHTML(BY[s]) + '</span>'; }).join('');
     var o = '<section class="dk-pp dk-pp-cover"><div class="dk-pp-brand">Moris Diaries · The Island Deck</div><h1>' + esc(handTitle()) + '</h1>' +
       '<div class="dk-pp-sub">' + (d0 ? esc(fmtDay(d0) + ' to ' + fmtDay(d1)) : n + (n === 1 ? ' day' : ' days') + ', dealt from the Island Deck') + '</div>' +
       (S.note ? '<p class="dk-pp-sub" style="margin-top:4mm">“' + esc(S.note) + '”</p>' : '') +
       '<div class="dk-pp-fan">' + fan.replace(/<span style="position:absolute;left:50%;top:0;transform:rotate\(([-\d.]+)deg\)">/g, function (m, a) { return '<span style="position:absolute;left:50%;top:0;width:34mm;height:47.6mm;margin-left:-17mm;transform-origin:50% 230%;transform:rotate(' + a + 'deg)">'; }) + '</div>' +
-      '<ol class="dk-pp-toc">' + S.hand.map(function (s, i) { var c = BY[s], d = fmtDay(dayDate(S.from, i)); return '<li><b>Day ' + (i + 1) + (d ? ' · ' + d : '') + '</b><span>' + esc(dayCards(i).map(function (x) { return BY[x].title; }).join(' + ')) + '</span></li>'; }).join('') + '</ol></section>';
+      '<ol class="dk-pp-toc">' + S.hand.map(function (s, i) { var c = BY[s], d = fmtDay(dayDate(S.from, i)); return '<li><b>Day ' + (i + 1) + (d ? ' · ' + d : '') + '</b><span>' + esc(dayNames(i)) + '</span></li>'; }).join('') + '</ol></section>';
     S.hand.forEach(function (s0, i) { dayCards(i).forEach(function (s) {
       var c = BY[s], d = fmtDay(dayDate(S.from, i));
       o += '<section class="dk-pp dk-pp-day" style="--sc:' + (c.suit === 'joker' ? '#10262E' : SUITS[c.suit].c) + '"><div class="dk-pp-dh"><div><small>' + esc(cardName(c)) + ' · ' + esc(KIND[c.kind] || '') + (c.duration ? ' · ' + esc(c.duration) : '') + '</small><h2>' + esc(c.title) + '</h2></div><div class="dk-pp-date">Day ' + (i + 1) + (d ? '<br>' + d : '') + '</div></div>' +
@@ -10047,9 +10110,9 @@
       case 'redeal': redeal(i); break;
       case 'redeal-d': closeCard().then(function () { if (S.mode !== 'hand') setMode('hand'); return redeal(i); }); break;
       case 'fan-go': if (fan) { fan.to(i); var f = $('dk-fan'); if (f) f.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' }); } break;
-      case 'add': { if (S.pick != null && S.hand[S.pick]) { var pk0 = S.pick; S.pick = null; pairWith(pk0, slug); refreshBuild(); break; }
+      case 'add': { if (S.pick != null && S.pick < S.hand.length) { var pk0 = S.pick; S.pick = null; pairWith(pk0, slug); refreshBuild(); break; }
         var cell = t.closest('.dk-gcell'), from = cell && cell.querySelector('.dk-card'); addCard(slug); flyToStrip(slug, from).then(function () { refreshBuild(); }); break; }
-      case 'add-d': addCard(slug); toast(BY[slug].title + ' is day ' + S.hand.length); if (DLG && !DLG.panel) { var body = $('dk-dbody'); var c0 = BY[DLG.slug]; if (body && c0) { body.innerHTML = detailHTML(c0); animateMap($('dk-map')); setupScratch(c0); } } if (S.mode === 'build') refreshBuild(); else if (S.mode === 'hand') renderHand({}); break;
+      case 'add-d': addCard(slug); toast(BY[slug].title + ' is day ' + (dayOf(slug) + 1)); if (DLG && !DLG.panel) { var body = $('dk-dbody'); var c0 = BY[DLG.slug]; if (body && c0) { body.innerHTML = detailHTML(c0); animateMap($('dk-map')); setupScratch(c0); } } if (S.mode === 'build') refreshBuild(); else if (S.mode === 'hand') renderHand({}); break;
       case 'remove': removeAt(i); break;
       case 'remove2': removeSecond(i); break;
       case 'remove2-d': closeCard().then(function () { removeSecond(i); }); break;
