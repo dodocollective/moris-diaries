@@ -3145,6 +3145,7 @@
 .dk-day-acts .dk-mini-b:hover:not([disabled]) { background: rgba(247,240,222,.1); }
 .dk-day-acts .dk-mini-b[disabled] { opacity: .3; cursor: default; }
 .dk-day-acts .dk-mini-b svg { width: 15px; height: 15px; }
+.dk-wrap .dk-mini-b { font-size: 12px; font-weight: 700; }
 .dk-mini-b { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 700; color: rgba(247,240,222,.8); background: rgba(0,0,0,.18); border: 1px solid rgba(247,240,222,.16); cursor: pointer; transition: background .2s, color .2s; }
 .dk-mini-b:hover { background: rgba(0,0,0,.3); color: var(--dk-cream); }
 .dk-mini-b svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -3270,7 +3271,7 @@
 .dk-slot-c { position: relative; }
 .dk-slot-c .dk-slot-x { top: -7px; right: -7px; }
 .dk-slot.dk-two { width: auto !important; }
-.dk-slot-2 { margin-top: 2px; min-height: 26px; padding: 0 8px; border-radius: 999px; font: 800 10px/1 'Urbanist', sans-serif; letter-spacing: .04em; color: rgba(247,240,222,.78); background: rgba(0,0,0,.22); border: 1px dashed rgba(227,194,126,.55); cursor: pointer; white-space: nowrap; }
+.dk-wrap .dk-slot-2 { margin-top: 2px; min-height: 24px; max-width: 100%; padding: 0 9px; border-radius: 999px; font: 800 10px/1 'Urbanist', sans-serif; letter-spacing: .04em; color: rgba(247,240,222,.78); background: rgba(0,0,0,.22); border: 1px dashed rgba(227,194,126,.55); cursor: pointer; white-space: nowrap; }
 .dk-slot-2:hover { color: var(--dk-cream); border-style: solid; }
 .dk-slot.dk-picking .dk-slot-2 { background: var(--dk-foil); color: #10262E; border-style: solid; }
 .dk-slot.dk-picking .dk-slot-card, .dk-slot.dk-pairing .dk-slot-card { box-shadow: 0 0 0 3px var(--dk-foil), 0 0 22px rgba(227,194,126,.6); }
@@ -9332,7 +9333,7 @@
           '<button type="button" class="dk-b dk-slot-x" data-act="remove" data-i="' + i + '" aria-label="' + esc('Remove ' + c.title) + '">✕</button></div>' +
           (t2 ? '<div class="dk-slot-c"><button type="button" class="dk-b dk-slot-card dk-cardbtn dk-slot-card2" data-act="open" data-slug="' + esc(t2.slug) + '" data-i="' + i + '" aria-label="' + esc('Day ' + (i + 1) + ', second card: ' + t2.title + '. Delete takes it off the day') + '">' + cardHTML(t2) + '</button>' +
             '<button type="button" class="dk-b dk-slot-x" data-act="remove2" data-i="' + i + '" aria-label="' + esc('Take ' + t2.title + ' off day ' + (i + 1)) + '">✕</button></div>' : '') + '</div>' +
-          (t2 ? '' : '<button type="button" class="dk-b dk-slot-2" data-act="pick" data-i="' + i + '" aria-pressed="' + (S.pick === i) + '" aria-label="' + esc(S.pick === i ? 'Cancel adding a second card' : 'Add a second card to day ' + (i + 1)) + '">' + (S.pick === i ? 'Pick a card…' : '+ 2nd card') + '</button>') + '</div>';
+          (t2 ? '' : '<button type="button" class="dk-b dk-slot-2" data-act="pick" data-i="' + i + '" aria-pressed="' + (S.pick === i) + '" aria-label="' + esc(S.pick === i ? 'Cancel adding a second card' : 'Add a second card to day ' + (i + 1)) + '">' + (S.pick === i ? 'Pick one…' : '+ 2nd') + '</button>') + '</div>';
       }).join('') + '<div class="dk-slot-drop" aria-hidden="true">Drop a card for Day ' + (S.hand.length + 1) + '</div></div></div>';
   }
   function filtersHTML() {
