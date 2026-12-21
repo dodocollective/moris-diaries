@@ -381,7 +381,7 @@ ${feltTop('', o.topRight)}
 <div class="h1">Have the trip.<br>We’ll handle the rest.</div>
 <div class="lead">Everything here is a suggestion, not a schedule. The best days on this island are usually the ones where you stop somewhere that wasn’t on the list. Drop anything that isn’t working. If you’d like something changed while you’re here, we’re a message away.</div>
 <div class="steps"><div class="step"><span class="n">1</span><h4>Download the app</h4><p>Get Moris Diaries at <a class="u" href="https://www.morisdiaries.com/">www.morisdiaries.com</a></p></div>
-<div class="step"><span class="n">2</span><h4>Ask us for your trip code</h4><p>Message us and we’ll send it over. Enter it in the app to open this itinerary on your phone: maps, stops and all.</p><p style="margin-top:1.6mm"><a class="u" href="${URL.wa}">WhatsApp +44 7507 822532</a></p></div></div>
+<div class="step"><span class="n">2</span><h4>Ask us for your trip code</h4><p>Message us and we’ll send it over. Enter it in the app to open this itinerary on your phone: maps, stops and all.</p><p style="margin-top:1.6mm"><a class="u" href="${URL.wa}">WhatsApp +44 7355 172471</a></p></div></div>
 <div class="legal"><div class="brand">Moris Diaries</div><div class="co">The Dodo Collective Co Ltd</div>
 <div class="ct"><a href="${URL.mail}">hello@thedodocollective.com</a> · <a href="${URL.site}">morisdiaries.com</a> · <a href="${URL.ig}">@mauritiusedits</a> on Instagram</div>
 <div class="fine">Prepared December 2026 · Recommendations only.<br>All bookings are contracted directly between you and the supplier.</div></div>

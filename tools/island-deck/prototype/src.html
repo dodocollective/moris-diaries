@@ -775,7 +775,7 @@ body { overflow-x: hidden; }
   var USE_SUPABASE = false;   // false reads #dkData (prototype); true reads web_deck_* from Supabase
   var SUPABASE_URL = 'https://uyavmmgignbwbfhzwyjl.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_LIKG4Yp7PQ7oCHPzGepuBA_aBsHvsN8';
-  var WA_NUMBER = '447507822532';
+  var WA_NUMBER = '447355172471';
   var STORE = 'dk_deck_v1';
   var SITE = 'morisdiaries.com';
   var LONG_KM = 35;
@@ -2164,7 +2164,7 @@ body { overflow-x: hidden; }
       o += '<section class="dk-pp dk-pp-day" style="--sc:' + (c.suit === 'joker' ? '#10262E' : SUITS[c.suit].c) + '"><div class="dk-pp-dh"><div><small>' + esc(cardName(c)) + ' · ' + esc(KIND[c.kind] || '') + (c.duration ? ' · ' + esc(c.duration) : '') + '</small><h2>' + esc(c.title) + '</h2></div><div class="dk-pp-date">Day ' + (i + 1) + (d ? '<br>' + d : '') + '</div></div>' +
         '<div class="dk-pp-l">' + cardHTML(c) + '<div class="dk-pp-map">' + mapHTML(c, true) + '</div></div><div><p class="dk-pp-intro">' + esc(c.intro) + '</p>' +
         c.stops.map(function (st) {
-          var a = st.activity, u = a && safeUrl(a.url), bk = a ? (u ? 'Book: ' + esc(a.title) + (a.provider ? ' (' + esc(a.provider) + ')' : '') + (rupees(a.price) ? ', listed from ' + rupees(a.price) : '') + ' · ' + esc(u.replace(/\?.*$/, '')) : 'Ask the team on WhatsApp +44 7507 822532: ' + esc(a.title) + (a.provider ? ' (' + esc(a.provider) + ')' : '')) : 'Just turn up';
+          var a = st.activity, u = a && safeUrl(a.url), bk = a ? (u ? 'Book: ' + esc(a.title) + (a.provider ? ' (' + esc(a.provider) + ')' : '') + (rupees(a.price) ? ', listed from ' + rupees(a.price) : '') + ' · ' + esc(u.replace(/\?.*$/, '')) : 'Ask the team on WhatsApp +44 7355 172471: ' + esc(a.title) + (a.provider ? ' (' + esc(a.provider) + ')' : '')) : 'Just turn up';
           return '<div class="dk-pp-stop"><b>' + esc(st.time || '') + '</b><div><h4>' + esc(st.title) + '</h4>' + (st.body ? '<p>' + esc(st.body) + '</p>' : '') + (st.place ? '<p>📍 ' + esc(st.place) + '</p>' : '') + '<p class="dk-pp-bk">' + bk + '</p></div></div>';
         }).join('') +
         (c.secret ? '<div class="dk-pp-tip"><b>Local secret.</b> ' + esc(c.secret) + '</div>' : '') + (c.rain ? '<div class="dk-pp-tip" style="border-color:#3F6E9C"><b>If it rains.</b> ' + esc(c.rain) + '</div>' : '') + '</div></section>';
@@ -2174,7 +2174,7 @@ body { overflow-x: hidden; }
       var c = BY[s], d = fmtDay(dayDate(S.from, i)), lab = 'Day ' + (i + 1) + (d ? ' (' + d + ')' : '');
       var acts = c.stops.filter(function (st) { return st.activity; });
       if (c.book_ahead && !acts.length) todo.push('<li><span><b>' + lab + ':</b> ' + esc(c.title) + ' <small>Book ahead. Message us if you need a hand.</small></span></li>');
-      acts.forEach(function (st) { var a = st.activity, u = safeUrl(a.url); if (!c.book_ahead && !u) return; todo.push('<li><span><b>' + lab + ':</b> ' + esc(a.title) + (a.provider ? ' · ' + esc(a.provider) : '') + (rupees(a.price) ? ' · listed from ' + rupees(a.price) : '') + '<br><small>' + (u ? esc(u.replace(/\?.*$/, '')) + (/getyourguide\./i.test(u) ? ' · 5% off in the GYG app with code ' + esc(DECK.gyg_code) : '') : 'WhatsApp the Moris Diaries team: +44 7507 822532') + '</small></span></li>'); });
+      acts.forEach(function (st) { var a = st.activity, u = safeUrl(a.url); if (!c.book_ahead && !u) return; todo.push('<li><span><b>' + lab + ':</b> ' + esc(a.title) + (a.provider ? ' · ' + esc(a.provider) : '') + (rupees(a.price) ? ' · listed from ' + rupees(a.price) : '') + '<br><small>' + (u ? esc(u.replace(/\?.*$/, '')) + (/getyourguide\./i.test(u) ? ' · 5% off in the GYG app with code ' + esc(DECK.gyg_code) : '') : 'WhatsApp the Moris Diaries team: +44 7355 172471') + '</small></span></li>'); });
     });
     o += '<section class="dk-pp"><h2 class="dk-pp-h">To book ahead</h2><ol class="dk-pp-list">' + (todo.join('') || '<li><span>Nothing to book ahead. Just turn up.</span></li>') + '</ol><p class="dk-pp-foot">Prices are listed prices and can change. Book links can earn Moris Diaries a small commission at no cost to you. ' + esc(handUrl()) + '</p></section>';
     return o;

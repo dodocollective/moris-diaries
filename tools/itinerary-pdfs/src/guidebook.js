@@ -247,7 +247,7 @@ ${sheetTop('How it works')}
 <div class="how">
 ${it('water', 'water', 'GetYourGuide', [`Download the app: ${u('gyg.me/mauritiusedits-app', URL.app)}`, `Use code ${T.codeStamp()} for an additional 5% off`, 'The code is valid for first-time bookings only', 'Every link in this guide opens in the app'])}
 ${it('roots', 'roots', 'Hire a car', [`Hertz Mauritius: ${u('hertz.mu', URL.hertz)}`, 'Use code <span class="stamp">MORISD</span> for 15% off', 'Left-hand drive on the island. Mountain roads are narrow and unlit after dark'])}
-${it('wild', 'wild', 'Private guided tours', ['From Rs 5,500 per day', 'Airport transfers and day transfers available', `Contact the Moris Diaries team: ${u('WhatsApp +44 7507 822532', URL.wa)}`])}
+${it('wild', 'wild', 'Private guided tours', ['From Rs 5,500 per day', 'Airport transfers and day transfers available', `Contact the Moris Diaries team: ${u('WhatsApp +44 7355 172471', URL.wa)}`])}
 ${it('slow', 'joker', 'Private boat trips', ['Our own Island Vibes boats, on pages 6 and 7', 'Reserve with us and pay on the day', 'Shared options on GetYourGuide too'])}
 </div>
 <div class="pins-note"><div class="box info" style="--sc:#C9551F"><h5>Tags and map pins</h5><div class="txt2">Tags like Honeymoon, Adrenaline and Child friendly show who a day suits. Always check minimum ages and heights with the operator.</div></div>

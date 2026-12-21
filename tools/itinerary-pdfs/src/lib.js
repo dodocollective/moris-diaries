@@ -36,7 +36,7 @@ const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g,
 
 const URL = {
   app: 'https://gyg.me/mauritiusedits-app',
-  wa: 'https://wa.me/447507822532',
+  wa: 'https://wa.me/447355172471',
   mail: 'mailto:hello@thedodocollective.com',
   site: 'https://morisdiaries.com/',
   ig: 'https://www.instagram.com/mauritiusedits/',
