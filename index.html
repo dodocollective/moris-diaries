@@ -3511,43 +3511,82 @@
   .dk-wrap *, .dk-wrap *::before, .dk-wrap *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
 }
 .dk-print { display: none; }
+/* the itinerary sheet: on screen it is a full-page overlay, in print it is the whole document */
+.dk-print.dk-itin { display: block; position: fixed; inset: 0; width: auto; max-width: none; margin: 0; padding: 0; scroll-margin-top: 0; z-index: 2147483000; overflow: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; background: #E9E0CB; color: #10262E; font-family: 'Urbanist', sans-serif; }
+:root.dk-itin-open, :root.dk-itin-open body { overflow: hidden; }
+.dk-itin-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 14px; background: #10262E; box-shadow: 0 8px 22px -12px rgba(0,0,0,.7); }
+.dk-itin-t { font: 400 19px/1 'Starshines', sans-serif; color: #E3C27E; margin-right: auto; }
+.dk-itin-bar .dk-btn { min-height: 40px; padding: 0 14px; font-size: 14px; }
+.dk-itin-paper { max-width: 210mm; margin: 22px auto 48px; padding: 14mm; background: #FFFDF7; box-shadow: 0 24px 60px -30px rgba(16,38,46,.55); border-radius: 4px; }
+.dk-itin .dk-pp + .dk-pp { margin-top: 12mm; padding-top: 10mm; border-top: .5mm dashed #DCD1B5; }
+.dk-itin ol { list-style: none; padding: 0; margin: 0; }
+.dk-itin a { color: inherit; }
+.dk-itin h1 { text-align: center; }
+.dk-itin .dk-pp.dk-pp-cover { padding-top: 8mm; }
+.dk-print .dk-pp-cover { text-align: center; padding-top: 30mm; }
+.dk-print .dk-pp-brand { font: 400 14pt 'Starshines', sans-serif; color: #C9551F; }
+.dk-print h1 { font: 400 34pt/1.05 'Oliver', serif; margin: 6mm 0 3mm; }
+.dk-print .dk-pp-sub { font: italic 13pt 'Fraunces', serif; color: #334D55; }
+.dk-print .dk-pp-fan { position: relative; height: 72mm; margin: 14mm auto 10mm; width: 160mm; }
+.dk-print .dk-pp-fan .dk-card { --w: 34mm; }
+.dk-print .dk-pp-fan .dk-face { box-shadow: 0 0 0 .3mm rgba(16,38,46,.25); }
+.dk-print .dk-pp-toc { max-width: 120mm; margin: 0 auto; text-align: left; font-size: 11pt; }
+.dk-print .dk-pp-toc li { display: flex; gap: 4mm; padding: 1.6mm 0; border-bottom: .2mm dotted #9DB2B6; }
+.dk-print .dk-pp-toc b { min-width: 28mm; color: #C9551F; }
+.dk-print .dk-pp-day { display: grid; grid-template-columns: 70mm 1fr; gap: 8mm; }
+.dk-print .dk-pp-dh { grid-column: 1 / -1; border-bottom: .5mm solid #10262E; padding-bottom: 3mm; display: flex; justify-content: space-between; align-items: flex-end; }
+.dk-print .dk-pp-dh h2 { font: 400 24pt/1.05 'Oliver', serif; margin: 1mm 0 0; }
+.dk-print .dk-pp-dh small { font-size: 9pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sc); }
+.dk-print .dk-pp-dh .dk-pp-date { font: 400 16pt 'Starshines', sans-serif; color: #C9551F; text-align: right; }
+.dk-print .dk-pp-l .dk-card { --w: 70mm; }
+.dk-print .dk-pp-l .dk-face { box-shadow: 0 0 0 .3mm rgba(16,38,46,.25); }
+.dk-print .dk-pp-map { margin-top: 5mm; aspect-ratio: 5 / 4; position: relative; border-radius: 3mm; overflow: hidden; background: #DDF1F2; }
+.dk-print .dk-pp-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dk-print .dk-pp-intro { font: italic 11pt/1.5 'Fraunces', serif; color: #334D55; margin-bottom: 4mm; }
+.dk-print .dk-pp-stop { display: grid; grid-template-columns: 16mm 1fr; gap: 3mm; padding: 2.4mm 0; border-top: .2mm solid #DCD1B5; break-inside: avoid; }
+.dk-print .dk-pp-stop b { font-size: 9.5pt; color: var(--sc); letter-spacing: .06em; }
+.dk-print .dk-pp-stop h4 { font: 600 11.5pt/1.25 'Fraunces', serif; margin: 0; }
+.dk-print .dk-pp-stop p { font-size: 9.5pt; line-height: 1.45; color: #334D55; margin: .8mm 0 0; }
+.dk-print .dk-pp-stop .dk-pp-bk { font-size: 8.5pt; color: #1F7C80; word-break: break-all; }
+.dk-print .dk-pp-tip { margin-top: 3mm; padding: 2.5mm 3mm; border: .3mm dashed #C9551F; border-radius: 2mm; font-size: 9.5pt; line-height: 1.45; }
+.dk-print .dk-pp-list li { display: grid; grid-template-columns: 6mm 1fr; gap: 2mm; padding: 2.2mm 0; border-bottom: .2mm dotted #9DB2B6; font-size: 10pt; line-height: 1.4; break-inside: avoid; }
+.dk-print .dk-pp-list li::before { content: ''; width: 4mm; height: 4mm; border: .4mm solid #10262E; border-radius: .8mm; margin-top: .5mm; }
+.dk-print .dk-pp-list small { color: #5D7177; word-break: break-all; }
+.dk-print h2.dk-pp-h { font: 400 22pt 'Oliver', serif; margin: 0 0 5mm; }
+.dk-print .dk-pp-foot { margin-top: 8mm; font-size: 9pt; color: #5D7177; }
+@media (max-width: 720px) {
+  .dk-itin-bar { padding: 8px 10px; gap: 6px; }
+  .dk-itin-t { width: 100%; margin: 2px 0 4px; }
+  .dk-itin-bar .dk-btn { min-height: 38px; padding: 0 12px; font-size: 13px; }
+  .dk-itin-paper { margin: 0; padding: 20px 16px 48px; border-radius: 0; box-shadow: none; }
+  .dk-itin .dk-pp-cover { padding-top: 4mm; }
+  .dk-itin h1 { font-size: 32px; }
+  .dk-itin .dk-pp-fan { zoom: .52; margin-top: 8mm; }
+  .dk-itin .dk-pp-toc { max-width: none; font-size: 15px; }
+  .dk-itin .dk-pp-day { grid-template-columns: 1fr; gap: 4mm; }
+  .dk-itin .dk-pp-dh h2 { font-size: 27px; }
+  .dk-itin .dk-pp-l { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; align-items: start; }
+  .dk-itin .dk-pp-l .dk-card { --w: 34mm; }
+  .dk-itin .dk-pp-map { margin-top: 0; }
+  .dk-itin .dk-pp-intro { font-size: 16px; }
+  .dk-itin .dk-pp-stop h4 { font-size: 16.5px; }
+  .dk-itin .dk-pp-stop p, .dk-itin .dk-pp-tip, .dk-itin .dk-pp-list li { font-size: 14px; }
+  .dk-itin .dk-pp-stop .dk-pp-bk { font-size: 12.5px; }
+}
 @media print {
   :root.dk-printing body > :not(.dk-print) { display: none !important; }
   :root.dk-printing .dk-print { display: block !important; color: #10262E; font-family: 'Urbanist', sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .dk-print .dk-pp { break-after: page; page-break-after: always; position: relative; padding: 0; min-height: 0; }
   .dk-print .dk-pp:last-child { break-after: auto; page-break-after: auto; }
-  .dk-print .dk-pp-cover { text-align: center; padding-top: 30mm; }
-  .dk-print .dk-pp-brand { font: 400 14pt 'Starshines', sans-serif; color: #C9551F; }
-  .dk-print h1 { font: 400 34pt/1.05 'Oliver', serif; margin: 6mm 0 3mm; }
-  .dk-print .dk-pp-sub { font: italic 13pt 'Fraunces', serif; color: #334D55; }
-  .dk-print .dk-pp-fan { position: relative; height: 72mm; margin: 14mm auto 10mm; width: 160mm; }
-  .dk-print .dk-pp-fan .dk-card { --w: 34mm; }
-  .dk-print .dk-pp-fan .dk-face { box-shadow: 0 0 0 .3mm rgba(16,38,46,.25); }
-  .dk-print .dk-pp-toc { max-width: 120mm; margin: 0 auto; text-align: left; font-size: 11pt; }
-  .dk-print .dk-pp-toc li { display: flex; gap: 4mm; padding: 1.6mm 0; border-bottom: .2mm dotted #9DB2B6; }
-  .dk-print .dk-pp-toc b { min-width: 28mm; color: #C9551F; }
-  .dk-print .dk-pp-day { display: grid; grid-template-columns: 70mm 1fr; gap: 8mm; }
-  .dk-print .dk-pp-dh { grid-column: 1 / -1; border-bottom: .5mm solid #10262E; padding-bottom: 3mm; display: flex; justify-content: space-between; align-items: flex-end; }
-  .dk-print .dk-pp-dh h2 { font: 400 24pt/1.05 'Oliver', serif; margin: 1mm 0 0; }
-  .dk-print .dk-pp-dh small { font-size: 9pt; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--sc); }
-  .dk-print .dk-pp-dh .dk-pp-date { font: 400 16pt 'Starshines', sans-serif; color: #C9551F; text-align: right; }
-  .dk-print .dk-pp-l .dk-card { --w: 70mm; }
-  .dk-print .dk-pp-l .dk-face { box-shadow: 0 0 0 .3mm rgba(16,38,46,.25); }
-  .dk-print .dk-pp-map { margin-top: 5mm; aspect-ratio: 5 / 4; position: relative; border-radius: 3mm; overflow: hidden; background: #DDF1F2; }
-  .dk-print .dk-pp-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .dk-print .dk-pp-intro { font: italic 11pt/1.5 'Fraunces', serif; color: #334D55; margin-bottom: 4mm; }
-  .dk-print .dk-pp-stop { display: grid; grid-template-columns: 16mm 1fr; gap: 3mm; padding: 2.4mm 0; border-top: .2mm solid #DCD1B5; break-inside: avoid; }
-  .dk-print .dk-pp-stop b { font-size: 9.5pt; color: var(--sc); letter-spacing: .06em; }
-  .dk-print .dk-pp-stop h4 { font: 600 11.5pt/1.25 'Fraunces', serif; margin: 0; }
-  .dk-print .dk-pp-stop p { font-size: 9.5pt; line-height: 1.45; color: #334D55; margin: .8mm 0 0; }
-  .dk-print .dk-pp-stop .dk-pp-bk { font-size: 8.5pt; color: #1F7C80; word-break: break-all; }
-  .dk-print .dk-pp-tip { margin-top: 3mm; padding: 2.5mm 3mm; border: .3mm dashed #C9551F; border-radius: 2mm; font-size: 9.5pt; line-height: 1.45; }
-  .dk-print .dk-pp-list li { display: grid; grid-template-columns: 6mm 1fr; gap: 2mm; padding: 2.2mm 0; border-bottom: .2mm dotted #9DB2B6; font-size: 10pt; line-height: 1.4; break-inside: avoid; }
-  .dk-print .dk-pp-list li::before { content: ''; width: 4mm; height: 4mm; border: .4mm solid #10262E; border-radius: .8mm; margin-top: .5mm; }
-  .dk-print .dk-pp-list small { color: #5D7177; word-break: break-all; }
-  .dk-print h2.dk-pp-h { font: 400 22pt 'Oliver', serif; margin: 0 0 5mm; }
-  .dk-print .dk-pp-foot { margin-top: 8mm; font-size: 9pt; color: #5D7177; }
   @page { size: A4; margin: 14mm; }
+  :root.dk-printing .dk-print { position: static !important; overflow: visible !important; background: none !important; }
+  :root.dk-itin-open, :root.dk-itin-open body { overflow: visible !important; }
+  .dk-itin-bar { display: none !important; }
+  :root.dk-printing .dk-print.dk-itin { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+  .dk-itin-paper { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+  .dk-itin .dk-pp + .dk-pp { margin-top: 0; padding-top: 0; border-top: 0; }
+  .dk-itin .dk-pp-fan { zoom: 1; }
+  .dk-itin .dk-pp.dk-pp-cover { padding-top: 30mm; }
 }
 </style>
 <!-- END ISLAND DECK CSS -->
@@ -9067,7 +9106,7 @@
       (canShare ? '<button type="button" class="dk-btn dk-felt-b" data-act="share">' + ICON.share + 'Share</button>' : '') +
       '<a class="dk-btn dk-wa" data-act="wa" href="' + esc(waHandUrl()) + '" target="_blank" rel="noopener">' + ICON.wa + 'Send my hand to the team</a>' +
       '<button type="button" class="dk-btn dk-felt-b" data-act="story-hand">' + ICON.story + 'Story image</button>' +
-      '<button type="button" class="dk-btn dk-felt-b" data-act="print">' + ICON.print + 'Print or PDF</button>' +
+      '<button type="button" class="dk-btn dk-felt-b" data-act="print">' + ICON.print + 'Full itinerary / PDF</button>' +
       '<button type="button" class="dk-btn dk-felt-b" data-act="mode" data-mode="build">' + ICON.edit + 'Edit days</button>' +
       '<button type="button" class="dk-btn dk-felt-b" data-act="rules">' + ICON.shuffle + 'Deal again</button></div>';
   }
@@ -9632,9 +9671,34 @@
     return Promise.resolve(legacyCopy(t));
   }
   function legacyCopy(t) { var a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0;top:0;left:0'; layer.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok; }
+  function listUrl() { return handUrl() + '&view=list'; }
+  // the whole trip as plain text: every day, its stops and times, what to book and where
+  function handTextFull() {
+    var n = S.hand.length, d0 = dayDate(S.from, 0), d1 = dayDate(S.from, n - 1), L = [handTitle()];
+    if (d0) L.push(fmtDay(d0) + ' to ' + fmtDay(d1));
+    if (S.note) L.push('“' + S.note + '”');
+    S.hand.forEach(function (s0, i) {
+      var d = fmtDay(dayDate(S.from, i)), cs = dayCards(i);
+      L.push('', '━━ DAY ' + (i + 1) + (d ? ' · ' + d : '') + ' ━━');
+      if (!cs.length) { L.push('Free day. Nothing planned yet.'); return; }
+      cs.forEach(function (s, k) {
+        var c = BY[s];
+        if (k) L.push('');
+        L.push('★ ' + c.title + ' (' + (KIND[c.kind] || '') + (c.duration ? ', ' + c.duration : '') + ')');
+        c.stops.forEach(function (st) {
+          var a = st.activity, u = a && safeUrl(a.url);
+          L.push('• ' + (st.time ? st.time + '  ' : '') + st.title + (st.place ? ' · ' + st.place : ''));
+          if (a) L.push('   Book: ' + a.title + (a.provider ? ' (' + a.provider + ')' : '') + (rupees(a.price) ? ', from ' + rupees(a.price) : '') + (u ? '\n   ' + u : ', WhatsApp us on +44 7355 172471'));
+        });
+        extrasOf(s).forEach(function (x) { var a = x.activity, u = safeUrl(a.url); L.push('+ Added: ' + xTitle(x) + (rupees(a.price) ? ', from ' + rupees(a.price) : '') + (u ? '\n   ' + u : '')); });
+        if (c.secret) L.push('Local secret: ' + c.secret);
+      });
+    });
+    return L.join('\n');
+  }
   function shareHand() {
     if (!navigator.share) return;
-    navigator.share({ title: handTitle() + ' · The Island Deck', text: handTitle() + '\n' + handText(), url: handUrl() }).then(function () { track('deck_share', 'native'); }, function () {});
+    navigator.share({ title: handTitle() + ' · The Island Deck', text: handTextFull() + '\n\nFull itinerary with maps:', url: listUrl() }).then(function () { track('deck_share', 'native'); }, function () {});
   }
 
   /* ---------------------------------------------------------------- detail dialog: flip to read */
@@ -10084,15 +10148,40 @@
     o += '<section class="dk-pp"><h2 class="dk-pp-h">To book ahead</h2><ol class="dk-pp-list">' + (todo.join('') || '<li><span>Nothing to book ahead. Just turn up.</span></li>') + '</ol><p class="dk-pp-foot">Prices are listed prices and can change. Book links can earn Moris Diaries a small commission at no cost to you. ' + esc(handUrl()) + '</p></section>';
     return o;
   }
-  function doPrint() {
+  // The full itinerary opens as a page of its own: readable on any phone (in-app browsers have no print),
+  // with Save as PDF / Print, Share and Copy. It stays until closed, so mobile print never races it.
+  var SHEET = null;
+  function doPrint() { openSheet(); }
+  function openSheet() {
     if (!S.hand.length) return;
-    var old = document.querySelector('body > .dk-print'); if (old) old.remove();
-    var p = document.createElement('div'); p.className = 'dk-wrap dk-print'; p.innerHTML = printHTML(); document.body.appendChild(p);
-    document.documentElement.classList.add('dk-printing');
-    function done() { document.documentElement.classList.remove('dk-printing'); p.remove(); window.removeEventListener('afterprint', done); }
-    window.addEventListener('afterprint', done);
-    track('deck_print', String(S.hand.length));
-    setTimeout(function () { window.print(); }, 80);
+    closeSheet();
+    var p = document.createElement('div'); p.className = 'dk-wrap dk-print dk-itin'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-label', 'Your full itinerary'); p.tabIndex = -1;
+    p.innerHTML = '<div class="dk-itin-bar"><span class="dk-itin-t">Your full itinerary</span>' +
+      '<button type="button" class="dk-btn dk-cream" data-sheet="print">' + ICON.print + 'Save as PDF / Print</button>' +
+      (navigator.share ? '<button type="button" class="dk-btn dk-felt-b" data-sheet="share">' + ICON.share + 'Share</button>' : '') +
+      '<button type="button" class="dk-btn dk-felt-b" data-sheet="copy">' + ICON.link + 'Copy as text</button>' +
+      '<button type="button" class="dk-btn dk-felt-b" data-sheet="close" aria-label="Close the itinerary">✕ Close</button></div>' +
+      '<div class="dk-itin-paper">' + printHTML() + '</div>';
+    document.body.appendChild(p);
+    document.documentElement.classList.add('dk-printing', 'dk-itin-open');
+    SHEET = { el: p, back: document.activeElement };
+    p.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sheet]'); if (!b) return;
+      var k = b.getAttribute('data-sheet');
+      if (k === 'close') closeSheet();
+      else if (k === 'print') { track('deck_print', String(S.hand.length)); try { window.print(); } catch (er) {} }
+      else if (k === 'share') shareHand();
+      else if (k === 'copy') copyText(handTextFull() + '\n\n' + listUrl()).then(function () { var t = b.lastChild; if (t && t.nodeType === 3) { t.nodeValue = 'Copied'; setTimeout(function () { t.nodeValue = 'Copy as text'; }, 1800); } track('deck_share', 'copy-text'); });
+    });
+    p.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+    try { p.focus({ preventScroll: true }); } catch (er) {}
+    track('deck_sheet', String(S.hand.length));
+  }
+  function closeSheet() {
+    if (!SHEET) return;
+    var b = SHEET.back; SHEET.el.remove(); SHEET = null;
+    document.documentElement.classList.remove('dk-printing', 'dk-itin-open');
+    try { if (b && b.focus) b.focus({ preventScroll: true }); } catch (er) {}
   }
 
   /* ---------------------------------------------------------------- clicks (one delegated handler) */
@@ -10284,10 +10373,10 @@
       S.pocket = (q.pocket ? q.pocket.split('.') : ['grey-day', 'after-dark']).filter(function (s) { return BY[s] && cards.indexOf(s) < 0; });
       S.from = isoOk(q.from) ? q.from : ''; S.title = String(q.title || '').slice(0, 80); S.note = ''; S.code = ''; S.ranked = null; S.rules = null; S.tried = [];
       saveHand(); land();
-      setTimeout(function () { setMode('hand', { deal: true }); }, first ? 400 : 0);
+      setTimeout(function () { setMode('hand', { deal: !q.view }); if (q.view === 'list') setTimeout(openSheet, 300); }, first ? 400 : 0);
     }
   }
-  window.addEventListener('hashchange', function () { if (/^#island-deck/.test(location.hash)) { if (DLG) closeCard(); route(false); } });
+  window.addEventListener('hashchange', function () { if (/^#island-deck/.test(location.hash)) { if (DLG) closeCard(); closeSheet(); route(false); } });
 
   /* ---------------------------------------------------------------- boot */
   load().then(function (j) {
